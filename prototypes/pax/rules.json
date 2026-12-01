@@ -1,5 +1,5 @@
 {
-  "_about": "REKHA policy rules. These are checked by a fixed policy layer in the payments app, never by the AI. Limits follow NPCI's October 2025 UPI Circle circular for IoT/software profiles as summarised in 'Designing for AI That Can Spend' (Molades); verify against the circular before any real use.",
+  "_about": "PAX policy rules. These are checked by a fixed policy layer in the payments app, never by the AI. Limits follow NPCI's October 2025 UPI Circle circular for IoT/software profiles as summarised in 'Designing for AI That Can Spend' (Molades); verify against the circular before any real use.",
   "limits": {
     "perPaymentINR": 5000,
     "perMonthINR": 15000,

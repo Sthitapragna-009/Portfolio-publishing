@@ -1,10 +1,10 @@
-/* Rekha case study. Loaded after styles.css; everything is scoped to <main>,
+/* PAX case study. Loaded after styles.css; everything is scoped to <main>,
    so the site header and footer keep the portfolio type and colours.
    Google Pay–inspired: Roboto Flex, big rounded cards, colour only as meaning
    (blue act, amber ask, red stop, green done). Tinted tiles stay light in both themes,
    like the phone screens they describe. */
 
-[data-page="rekha"] main {
+[data-page="pax"] main {
   --rk-font: "Roboto Flex", Roboto, system-ui, "Segoe UI", sans-serif;
   --rk-bg: #0e0f11;
   --rk-card: #1a1c1f;
@@ -26,7 +26,7 @@
   color: var(--rk-ink);
   font-family: var(--rk-font);
 }
-[data-page="rekha"][data-theme="light"] main {
+[data-page="pax"][data-theme="light"] main {
   --rk-bg: #f8fafd;
   --rk-card: #ffffff;
   --rk-card-2: #f0f4f9;
@@ -37,11 +37,11 @@
   --rk-acc: #0b57d0;
   --rk-acc-ink: #ffffff;
 }
-[data-page="rekha"] main .section { background: var(--rk-bg); }
-[data-page="rekha"] main *, [data-page="rekha"] main *::before { box-sizing: border-box; min-width: 0; }
-[data-page="rekha"] main a { color: var(--rk-acc); }
-[data-page="rekha"] main img { display: block; max-width: 100%; height: auto; }
-[data-page="rekha"] main :focus-visible { outline: 3px solid var(--rk-acc); outline-offset: 3px; }
+[data-page="pax"] main .section { background: var(--rk-bg); }
+[data-page="pax"] main *, [data-page="pax"] main *::before { box-sizing: border-box; min-width: 0; }
+[data-page="pax"] main a { color: var(--rk-acc); }
+[data-page="pax"] main img { display: block; max-width: 100%; height: auto; }
+[data-page="pax"] main :focus-visible { outline: 3px solid var(--rk-acc); outline-offset: 3px; }
 .rk-top .case-back { font-family: var(--rk-font); color: var(--rk-dim); }
 
 /* ---------- hero ---------- */
@@ -499,7 +499,7 @@
   .rk-xray { border-radius: 28px; }
 }
 
-[data-page="rekha"] .rk-top { padding-bottom: 0; }
-[data-page="rekha"] .rk-story { padding-top: 0; }
-[data-page="rekha"] main .rk-table { min-width: 640px; }
-[data-page="rekha"] main .rk-jgrid { min-width: 960px; }
+[data-page="pax"] .rk-top { padding-bottom: 0; }
+[data-page="pax"] .rk-story { padding-top: 0; }
+[data-page="pax"] main .rk-table { min-width: 640px; }
+[data-page="pax"] main .rk-jgrid { min-width: 960px; }
