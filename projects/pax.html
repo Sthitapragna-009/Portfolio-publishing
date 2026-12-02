@@ -11,11 +11,11 @@
   <meta property="og:title" content="PAX — Your AI agent pays. You stay in charge. | Sthitapragna Kollepara" />
   <meta property="og:description" content="A concept for agentic payments on UPI: the AI can recommend, it can never move the line." />
   <meta property="og:url" content="https://kspportfolio-one.vercel.app/projects/pax.html" />
-  <meta property="og:image" content="https://kspportfolio-one.vercel.app/assets/pax/card.webp" />
+  <meta property="og:image" content="https://kspportfolio-one.vercel.app/assets/pax/card.webp?v=5" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Lato:wght@300;400;700;900&family=Roboto+Flex:opsz,wght@8..144,400..800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Lato:wght@300;400;700;900&family=Schibsted+Grotesk:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try { var saved = localStorage.getItem("theme"); document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light"; }
@@ -26,7 +26,7 @@
   <link rel="icon" href="../favicon.svg?v=6f667a6a" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=01eac147" />
   <link rel="stylesheet" href="../styles.css?v=8fc9d847" />
-  <link rel="stylesheet" href="../assets/pax/pax.css?v=1" />
+  <link rel="stylesheet" href="../assets/pax/pax.css?v=9" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -52,27 +52,26 @@
     </div>
   </header>
 
+  <div class="pax-progress" aria-hidden="true"><i></i></div>
   <main id="top">
     <section class="section case-head rk-top">
       <div class="wrap">
         <a class="case-back" href="../index.html#work"><span aria-hidden="true">&larr;</span> All projects</a>
-        <div class="rk-hero reveal">
-          <div>
-            <p class="rk-label">Agentic payments · UPI · Concept for 2027 · solo</p>
+        <div class="hx reveal">
+          <div class="hx-copy">
+            <p class="hx-label"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#8c82ff"/><rect x="10" y="66" width="80" height="14" rx="7" fill="#ffffff"/></svg>Payments Agent eXperience, a UPI concept for 2027</p>
             <h1 class="rk-name">PAX</h1>
-            <span class="rk-line" aria-hidden="true"></span>
-            <p class="rk-hook">Your AI agent pays. You stay in charge.</p>
-            <p class="rk-desc">PAX is a concept feature for a UPI payments app, drawn in a Google Pay–inspired style. An AI agent pays your bills and books your trips. You draw the limits, see why it acted, approve with one tap, stop it any time and keep the full record.</p>
-            <p class="rk-origin"><b>P</b>ayments <b>A</b>gent e<b>X</b>perience. Also <i>pax</i>: Latin for peace, and the travel industry’s word for a passenger.</p>
+            <p class="rk-hook">Your AI agent pays. <span>You stay in charge.</span></p>
+            <p class="rk-desc">An agent pays your bills and books your trips inside limits you draw. One tap approves a payment; one tap stops the agent.</p>
             <p class="rk-links">
               <a class="rk-btn is-primary" href="#s-try">Try the prototype <span aria-hidden="true">↓</span></a>
-              <a class="rk-btn" href="#s-world">Read the case study <span aria-hidden="true">↓</span></a>
+              <a class="rk-btn" href="#s-gap">Read the case study <span aria-hidden="true">↓</span></a>
             </p>
           </div>
-          <div class="rk-stack" aria-label="Three screens from the prototype">
-            <img src="../assets/pax/scr-link.webp" alt="Link an agent: what it can pay, up to ₹5,000 a payment and ₹15,000 a month, and when it will ask first" width="585" height="1140" />
-            <img src="../assets/pax/scr-bill.webp" alt="Bill ready: City Power ₹1,840 with the last three months beside it, the rule used, and one Pay button" width="585" height="1140" />
-            <img src="../assets/pax/scr-flight.webp" alt="Fare over limit: a ₹6,248 flight handed back to the person to pay with their own PIN" width="585" height="1140" />
+          <div class="hx-visual">
+            <img src="../assets/pax/hero-hand.webp?v=1" alt="A hand holds a phone in dark mode where the agent has prepared a ₹1,840 City Power bill with one Pay button" width="1720" height="2000" fetchpriority="high" />
+            <div class="hx-card hx-a" aria-hidden="true"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#c4bdff"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#c4bdff"/></svg></span><span><b>Paused before paying</b><small>This bill is 2.5× your usual</small></span></div>
+            <div class="hx-card hx-b" aria-hidden="true"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Only your tap moves money</b><small>Limit ₹5,000 a payment</small></span></div>
           </div>
         </div>
         <dl class="rk-meta reveal">
@@ -80,103 +79,61 @@
           <div><dt>Timeline</dt><dd>2 weeks, Nov–Dec 2026</dd></div>
           <div><dt>Built with</dt><dd>Claude: HTML, CSS, JavaScript; rules in JSON</dd></div>
           <div><dt>Principle</dt><dd>The AI can recommend. It can never move the line.</dd></div>
-          <div class="is-wide"><dt>Status</dt><dd>Unofficial concept, not a Google, Google Pay or NPCI product. Built on NPCI’s October 2025 rules for AI and software profiles on UPI Circle, as summarised in <i>Designing for AI That Can Spend</i>. All names and amounts are invented.</dd></div>
+          <div class="is-wide"><dt>Pass marks, planned</dt><dd>8 of 8 people find and use Stop without help. 6 of 8 pause before paying a bill that is 2.5× their usual.</dd></div>
+          <div class="is-wide"><dt>Key decision</dt><dd>Over the ₹5,000 limit, the agent hands the payment back with every detail filled in. It never splits a payment to fit.</dd></div>
         </dl>
       </div>
     </section>
+    <section class="hx-strip" aria-label="Seven screens from the prototype">
+      <div class="hx-track">
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-link.webp?v=5" alt="Link an agent" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Link an agent</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-home.webp?v=5" alt="Agent home" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Agent home</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-bill.webp?v=5" alt="Bill ready" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Bill ready</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-spike.webp?v=5" alt="Bill looks high" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Bill looks high</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-flight.webp?v=5" alt="Fare over the limit" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Fare over the limit</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-paid.webp?v=5" alt="Paid" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Paid</figcaption></figure>
+        <figure class="ip hx-shot"><img class="ip-screen" src="../assets/pax/s-stopped.webp?v=5" alt="Agent stopped" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Agent stopped</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-link.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Link an agent</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-home.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Agent home</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-bill.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Bill ready</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-spike.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Bill looks high</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-flight.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Fare over the limit</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-paid.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Paid</figcaption></figure>
+        <figure class="ip hx-shot" aria-hidden="true"><img class="ip-screen" src="../assets/pax/s-stopped.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" /><figcaption>Agent stopped</figcaption></figure>
+      </div>
+    </section>
+
 
     <section class="section rk-story">
-      <div class="wrap">
-        <nav class="rk-index reveal" aria-label="Chapters"><ol>
-          <li><a href="#s-world"><span>01 · Ordinary world</span>Paying today</a></li>
-          <li><a href="#s-call"><span>02 · The call</span>Agents can pay</a></li>
-          <li><a href="#s-trials"><span>03 · Trials</span>Research</a></li>
-          <li><a href="#s-eyes"><span>04 · Two readers</span>Agent vs person</a></li>
-          <li><a href="#s-line"><span>05 · Transformation</span>The line</a></li>
-          <li><a href="#s-return"><span>06 · Return</span>The design</a></li>
-          <li><a href="#s-try"><span>07 · Try it</span>Prototype</a></li>
-          <li><a href="#s-proof"><span>08 · Proof</span>How I’d test</a></li>
-          <li><a href="#s-next"><span>09 · Reflection</span>What’s next</a></li>
+      <div class="wrap pax-body">
+        <nav class="pax-rail" aria-label="Chapters"><ol>
+          <li><a href="#s-gap"><span>01</span>The gap</a></li>
+          <li><a href="#s-trials"><span>02</span>Research</a></li>
+          <li><a href="#s-eyes"><span>03</span>Two readers</a></li>
+          <li><a href="#s-line"><span>04</span>The line</a></li>
+          <li><a href="#s-design"><span>05</span>The design</a></li>
+          <li><a href="#s-try"><span>06</span>Try it</a></li>
+          <li><a href="#s-proof"><span>07</span>Proof</a></li>
         </ol></nav>
+        <div class="pax-flow">
 
-        <!-- ============ 01 ============ -->
-        <header class="rk-ch reveal" id="s-world">
-          <p class="rk-ch-k"><span>01</span>The ordinary world</p>
-          <h2 class="rk-ch-title">Paying a bill is still six small chores</h2>
-          <p class="rk-ch-intro">UPI made paying instant. Remembering, checking and chasing are still on you. Every month the same loop: notice the bill, find the biller, check the amount, enter the PIN, wait, and follow up if something goes wrong.</p>
+        <!-- ============ 01 the gap ============ -->
+        <header class="rk-ch pax-head reveal" id="s-gap">
+          <p class="rk-ch-k"><span>01</span>The gap</p>
+          <h2 class="rk-ch-title">In India, an AI can now pay for you.</h2>
+          <p class="rk-ch-intro">Since October 2025, UPI lets AI agents pay for a person, inside tight limits. The rules exist. Screens that make them clear to people don’t.</p>
         </header>
-        <div class="rk-grid c2 reveal">
-          <div class="rk-card">
-            <h4>Today: you do every step</h4>
-            <ol class="rk-steps">
-              <li class="is-you">Remember the due date</li>
-              <li class="is-you">Open the app and find the biller</li>
-              <li class="is-you">Check the amount against last month</li>
-              <li class="is-you">Enter your UPI PIN</li>
-              <li class="is-you">Wait for the confirmation</li>
-              <li class="is-you">Chase it if the biller didn’t update</li>
-            </ol>
-            <p class="rk-count"><b>6</b> steps that need you</p>
-          </div>
-          <div class="rk-card">
-            <h4>With an agent on PAX</h4>
-            <ol class="rk-steps">
-              <li class="is-agent">Agent spots the bill as it’s issued</li>
-              <li class="is-agent">Compares it with the last three months</li>
-              <li class="is-agent">Prepares the payment within your rules</li>
-              <li class="is-tap">You tap once to approve</li>
-              <li class="is-agent">Tracks bank and biller status apart</li>
-              <li class="is-agent">Flags problems, files the receipt</li>
-            </ol>
-            <p class="rk-count"><b>1</b> step that needs you, and it can’t be skipped</p>
-          </div>
+        <div class="pax-bands reveal" role="list">
+          <div role="listitem" class="b-y"><span>The most it can pay at once</span><b>₹5,000</b></div>
+          <div role="listitem" class="b-k"><span>The most it can pay in a month</span><b>₹15,000</b></div>
+          <div role="listitem" class="b-w"><span>Shops and bills only, never people</span><b>Bills</b></div>
+          <div role="listitem" class="b-y"><span>Every payment starts with your tap</span><b>You</b></div>
         </div>
-
-        <div class="rk-sub reveal">
-          <h3>Three people the design has to work for</h3>
-          <p>Proto-personas from desk research, to be confirmed in interviews. Each one pushes the design somewhere different: speed, reliability and safety.</p>
+        <div class="pax-stat reveal">
+          <div><b>6</b><span>steps that need you to pay a bill today: remember, find, check, PIN, wait, chase.</span></div>
+          <div class="is-new"><b>1</b><span>tap with an agent on PAX. It does the rest, and that one tap can’t be skipped.</span></div>
         </div>
-        <div class="rk-grid c3 reveal">
-          <article class="rk-card rk-persona">
-            <div class="rk-av" style="background:var(--blueC);color:var(--blueT)">BC</div>
-            <h4>The busy commuter</h4>
-            <p class="rk-who">29 · Bengaluru · flies monthly for work</p>
-            <dl><div><dt>Wants</dt><dd>The best fare without twenty open tabs</dd></div><div><dt>Worries</dt><dd>The wrong date or a misspelt name on a ticket</dd></div><div><dt>Pushes the design toward</dt><dd>A clean hand-over when a fare is over the limit</dd></div></dl>
-            <q>Find it, hold it, and tell me when it’s ready.</q>
-          </article>
-          <article class="rk-card rk-persona">
-            <div class="rk-av" style="background:var(--goodC);color:var(--goodT)">HM</div>
-            <h4>The household manager</h4>
-            <p class="rk-who">42 · Pune · six bills a month</p>
-            <dl><div><dt>Wants</dt><dd>Never to miss a due date again</dd></div><div><dt>Worries</dt><dd>A surprise bill, or paying the same one twice</dd></div><div><dt>Pushes the design toward</dt><dd>Context on every bill, and status you can trust</dd></div></dl>
-            <q>Just show me it’s the normal amount.</q>
-          </article>
-          <article class="rk-card rk-persona">
-            <div class="rk-av" style="background:var(--askC);color:var(--askT)">CP</div>
-            <h4>The careful parent</h4>
-            <p class="rk-who">63 · Lucknow · Hindi-first</p>
-            <dl><div><dt>Wants</dt><dd>To feel safe with money on a phone</dd></div><div><dt>Worries</dt><dd>“Will it spend on its own while I sleep?”</dd></div><div><dt>Pushes the design toward</dt><dd>Ask-every-time mode and a stop button that can’t be missed</dd></div></dl>
-            <q>मुझसे पूछे बिना कुछ मत करना। (Don’t do anything without asking me.)</q>
-          </article>
-        </div>
-
-        <!-- ============ 02 ============ -->
-        <header class="rk-ch reveal" id="s-call">
-          <p class="rk-ch-k"><span>02</span>The call to adventure</p>
-          <h2 class="rk-ch-title">In 18 months, agents learned to pay</h2>
-          <p class="rk-ch-intro">Card networks, Google and OpenAI each shipped a way for AI agents to check out. Then India’s payment rails opened a door of their own.</p>
-        </header>
-        <ol class="rk-tl reveal">
-          <li><time>Apr 2025</time><b>Card networks move</b><span>Visa Intelligent Commerce and Mastercard Agent Pay: tokens issued to agents, not people.</span></li>
-          <li><time>Sep 2025</time><b>Protocols arrive</b><span>Google’s Agent Payments Protocol (AP2) with signed intent and cart mandates; OpenAI and Stripe’s Agentic Commerce Protocol.</span></li>
-          <li class="is-key"><time>Oct 2025</time><b>UPI opens up</b><span>NPCI lets AI and software profiles join UPI Circle, inside tight limits.</span></li>
-          <li><time>2026</time><b>Rules tighten</b><span>Updated RBI e-mandate rules; banks and fintechs pilot agent payments.</span></li>
-          <li><time>2027</time><b>The missing piece</b><span>The rules exist. The screens that make them understandable don’t.</span></li>
-        </ol>
-        <div class="rk-sub reveal">
-          <h3>What the UPI rules allow</h3>
-          <p>Every limit below became a design constraint, not a footnote.</p>
-        </div>
+        <details class="pax-more reveal"><summary>All eight rules, and what each means for the design</summary><div class="pax-more-body">
         <div class="rk-table-wrap reveal"><table class="rk-table">
           <thead><tr><th scope="col">Rule</th><th scope="col">Limit</th><th scope="col">What it means for the design</th></tr></thead>
           <tbody>
@@ -191,71 +148,161 @@
           </tbody>
         </table></div>
         <p class="rk-cap reveal">From NPCI circular OC-201B/2025-26 (8 Oct 2025), as summarised in <i>Designing for AI That Can Spend</i> (Rajat Patel / Molades). To be checked against the latest circulars.</p>
-        <p class="rk-quote reveal">Money can now move <mark>without a person typing anything</mark>. People still need to see it, steer it and stop it.<small>The question this project answers: what does that look like on a phone?</small></p>
+        </div></details>
+        <details class="pax-more reveal"><summary>Three people the design has to work for</summary><div class="pax-more-body">
+        <div class="rk-grid c3 reveal">
+          <article class="rk-card rk-persona">
+            <div class="rk-av">BC</div>
+            <h4>The busy commuter</h4>
+            <p class="rk-who">29, Bengaluru, flies monthly for work</p>
+            <dl><div><dt>Wants</dt><dd>The best fare without twenty open tabs</dd></div><div><dt>Worries</dt><dd>The wrong date or a misspelt name on a ticket</dd></div><div><dt>Pushes the design toward</dt><dd>A clean hand-over when a fare is over the limit</dd></div></dl>
+            <q>Find it, hold it, and tell me when it’s ready.</q>
+          </article>
+          <article class="rk-card rk-persona">
+            <div class="rk-av">HM</div>
+            <h4>The household manager</h4>
+            <p class="rk-who">42, Pune, six bills a month</p>
+            <dl><div><dt>Wants</dt><dd>Never to miss a due date again</dd></div><div><dt>Worries</dt><dd>A surprise bill, or paying the same one twice</dd></div><div><dt>Pushes the design toward</dt><dd>Context on every bill, and status you can trust</dd></div></dl>
+            <q>Just show me it’s the normal amount.</q>
+          </article>
+          <article class="rk-card rk-persona">
+            <div class="rk-av">CP</div>
+            <h4>The careful parent</h4>
+            <p class="rk-who">63, Lucknow, Hindi-first</p>
+            <dl><div><dt>Wants</dt><dd>To feel safe with money on a phone</dd></div><div><dt>Worries</dt><dd>“Will it spend on its own while I sleep?”</dd></div><div><dt>Pushes the design toward</dt><dd>Ask-every-time mode and a stop button that can’t be missed</dd></div></dl>
+            <q>मुझसे पूछे बिना कुछ मत करना।</q><p class="rk-tr">Don’t do anything without asking me.</p>
+          </article>
+        </div>
+        </div></details>
 
-        <!-- ============ 03 ============ -->
-        <header class="rk-ch reveal" id="s-trials">
-          <p class="rk-ch-k"><span>03</span>Trials</p>
-          <h2 class="rk-ch-title">Trust is won or lost in two moments</h2>
-          <p class="rk-ch-intro">I mapped the household manager’s month with an agent, from linking it to looking back. Trust drops twice: at setup, when the access feels vague, and when a bill looks wrong. Those two moments got the most design time.</p>
+        <!-- ============ 02 research ============ -->
+        <header class="rk-ch pax-head reveal" id="s-trials">
+          <p class="rk-ch-k"><span>02</span>Research</p>
+          <h2 class="rk-ch-title">Trust is won or lost in two moments.</h2>
+          <p class="rk-ch-intro">I mapped a household manager’s month with an agent. Trust drops at setup, when access feels vague, and when a bill looks wrong. Those two moments got the most design time.</p>
         </header>
-        <div class="rk-journey reveal" tabindex="0" aria-label="Journey map. Scrolls sideways on small screens.">
-          <div class="rk-jgrid">
-            <div></div><div class="ph mt">Set up</div><div class="ph">Bill arrives</div><div class="ph">Approve</div><div class="ph mt">Looks wrong</div><div class="ph">Look back</div>
-            <div class="jl">Does</div><div class="jd">Links the agent, sets its limits</div><div class="jd">Gets a card: the bill is ready</div><div class="jd">Checks the amount, taps Pay</div><div class="jd">Sees a bill 2.5× the usual; the agent pauses</div><div class="jd">Reads what the agent did this month</div>
-            <div class="jl">Thinks</div><div class="jt">“What can it actually do?”</div><div class="jt">“Is this the right amount?”</div><div class="jt">“Did it go through?”</div><div class="jt">“Is this a mistake?”</div><div class="jt">“Was it worth it?”</div>
-            <div class="jl">Feels</div>
-            <div class="jf"><svg viewBox="0 0 1000 130" preserveAspectRatio="none" role="img" aria-label="Feelings: wary at setup, curious when the bill arrives, relieved after approving, anxious when a bill looks wrong, confident when looking back.">
-              <line class="rk-jf-mid" x1="0" x2="1000" y1="65" y2="65"/>
-              <path class="rk-jf-line" d="M100 100 C 180 100, 220 50, 300 50 S 420 25, 500 25 S 620 112, 700 112 S 820 18, 900 18"/>
-              <g><circle cx="100" cy="100" r="9" fill="#b3261e"/><text class="rk-jf-t" x="120" y="105">Wary</text></g>
-              <g><circle cx="300" cy="50" r="9" fill="#146c2e"/><text class="rk-jf-t" x="320" y="55">Curious</text></g>
-              <g><circle cx="500" cy="25" r="9" fill="#146c2e"/><text class="rk-jf-t" x="520" y="30">Relieved</text></g>
-              <g><circle cx="700" cy="112" r="9" fill="#b3261e"/><text class="rk-jf-t" x="720" y="117">Anxious</text></g>
-              <g><circle cx="900" cy="18" r="9" fill="#146c2e"/><text class="rk-jf-t" x="850" y="45">Confident</text></g>
-            </svg></div>
-            <div class="jl">Pain</div><div class="jp">Granting access that feels vague</div><div class="jp">Missing due dates</div><div class="jp">Guessing whether it’s paid</div><div class="jp">Finding out too late</div><div class="jp">Piecing together what happened</div>
-            <div class="jl">Opportunity</div><div class="jo">Show the limits in plain words</div><div class="jo">Show the bill with its history</div><div class="jo">Split payment and biller status</div><div class="jo">Ask before odd amounts</div><div class="jo">Log each action with its rule</div>
+        <figure class="jx-wrap reveal" tabindex="0" aria-label="Journey map, scrolls sideways on small screens">
+          <div class="jx">
+            <div class="jx-row jx-head">
+              <span class="jx-k">Phase</span>
+              <div class="jx-ph is-mt"><span class="jx-n">01</span><b>Set up</b><em>Moment of truth</em><span class="jx-does">Links the agent and sets its limits</span></div>
+              <div class="jx-ph"><span class="jx-n">02</span><b>Bill arrives</b><span class="jx-does">Gets a card: the bill is ready</span></div>
+              <div class="jx-ph"><span class="jx-n">03</span><b>Approve</b><span class="jx-does">Checks the amount, taps Pay</span></div>
+              <div class="jx-ph is-mt"><span class="jx-n">04</span><b>Looks wrong</b><em>Moment of truth</em><span class="jx-does">A bill 2.5× the usual; the agent pauses</span></div>
+              <div class="jx-ph"><span class="jx-n">05</span><b>Look back</b><span class="jx-does">Reads what the agent did this month</span></div>
+            </div>
+            <div class="jx-row jx-chart">
+              <span class="jx-k jx-axis"><i>Better</i><i>Feels</i><i>Worse</i></span>
+              <svg viewBox="0 0 1000 320" role="img" aria-label="How it feels across the month: wary at setup, curious when the bill arrives, relieved after approving, anxious when a bill looks wrong, confident when looking back.">
+                <defs>
+                  <clipPath id="jx-up"><rect x="-40" y="0" width="1080" height="160"/></clipPath>
+                  <clipPath id="jx-dn"><rect x="-40" y="160" width="1080" height="160"/></clipPath>
+                  <linearGradient id="jx-gu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4cf0" stop-opacity=".6"/><stop offset="1" stop-color="#5b4cf0" stop-opacity=".06"/></linearGradient>
+                  <linearGradient id="jx-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".04"/><stop offset="1" stop-color="currentColor" stop-opacity=".42"/></linearGradient>
+                </defs>
+                <rect class="jx-mt" x="0" y="0" width="200" height="320"/><rect class="jx-mt" x="600" y="0" width="200" height="320"/>
+                <g class="jx-draw">
+                  <path d="M-40 224.9 C-16.7 224.9 43.3 242.6 100 224.9 C156.7 207.2 233.3 143.3 300 118.7 C366.7 94.1 433.3 53.8 500 77.4 C566.7 101.0 633.3 264.2 700 260.3 C766.7 256.4 843.3 88.2 900 53.8 C956.7 19.4 1016.7 53.8 1040 53.8 L1040 160 L-40 160 Z" fill="url(#jx-gu)" clip-path="url(#jx-up)"/>
+                  <path d="M-40 224.9 C-16.7 224.9 43.3 242.6 100 224.9 C156.7 207.2 233.3 143.3 300 118.7 C366.7 94.1 433.3 53.8 500 77.4 C566.7 101.0 633.3 264.2 700 260.3 C766.7 256.4 843.3 88.2 900 53.8 C956.7 19.4 1016.7 53.8 1040 53.8 L1040 160 L-40 160 Z" fill="url(#jx-gd)" clip-path="url(#jx-dn)"/>
+                  <line class="jx-base" x1="0" x2="1000" y1="160" y2="160"/>
+                  <path class="jx-curve" d="M-40 224.9 C-16.7 224.9 43.3 242.6 100 224.9 C156.7 207.2 233.3 143.3 300 118.7 C366.7 94.1 433.3 53.8 500 77.4 C566.7 101.0 633.3 264.2 700 260.3 C766.7 256.4 843.3 88.2 900 53.8 C956.7 19.4 1016.7 53.8 1040 53.8"/>
+            <g class="jx-pt"><circle cx="100" cy="224.9" r="9"/>
+            <text class="jx-feel" x="100" y="258.9" text-anchor="middle">Wary</text>
+            <text class="jx-think" x="100" y="277.9" text-anchor="middle">“What can it actually do?”</text></g>
+            <g class="jx-pt is-up"><circle cx="300" cy="118.7" r="9"/>
+            <text class="jx-feel" x="300" y="72.7" text-anchor="middle">Curious</text>
+            <text class="jx-think" x="300" y="91.7" text-anchor="middle">“Is this the right amount?”</text></g>
+            <g class="jx-pt is-up"><circle cx="500" cy="77.4" r="9"/>
+            <text class="jx-feel" x="500" y="31.4" text-anchor="middle">Relieved</text>
+            <text class="jx-think" x="500" y="50.4" text-anchor="middle">“Did it go through?”</text></g>
+            <g class="jx-pt"><circle cx="700" cy="260.3" r="9"/>
+            <text class="jx-feel" x="700" y="294.3" text-anchor="middle">Anxious</text>
+            <text class="jx-think" x="700" y="313.3" text-anchor="middle">“Is this a mistake?”</text></g>
+            <g class="jx-pt is-up"><circle cx="900" cy="53.8" r="9"/>
+            <text class="jx-feel" x="900" y="7.8" text-anchor="middle">Confident</text>
+            <text class="jx-think" x="900" y="26.8" text-anchor="middle">“Was it worth it?”</text></g>
+                </g>
+              </svg>
+            </div>
+            <div class="jx-row jx-pain">
+              <span class="jx-k">Pain</span>
+              <p>Granting access that feels vague</p>
+              <p>Missing due dates</p>
+              <p>Guessing whether it’s paid</p>
+              <p>Finding out too late</p>
+              <p>Piecing together what happened</p>
+            </div>
+            <div class="jx-row jx-ans">
+              <span class="jx-k">Design answer</span>
+              <p>Show the limits in plain words</p>
+              <p>Show the bill with its history</p>
+              <p>Split payment and biller status</p>
+              <p>Ask before odd amounts</p>
+              <p>Log each action with its rule</p>
+            </div>
+          </div>
+          <figcaption>A hypothesis journey from desk research, to be tested in interviews. Trust dips twice: at setup and when a bill looks wrong.</figcaption>
+        </figure>
+        <div class="rk-sub reveal"><h3>Four dead ends</h3><p>Each looked right at first. Each taught me something the final design depends on.</p></div>
+        <div class="pax-tabs reveal" data-tabs>
+          <div class="pax-tablist" role="tablist" aria-label="Dead ends">
+            <button type="button" role="tab" id="de-t0" aria-controls="de-p0" aria-selected="true" tabindex="0">Autonomy</button>
+            <button type="button" role="tab" id="de-t1" aria-controls="de-p1" aria-selected="false" tabindex="-1">Limits</button>
+            <button type="button" role="tab" id="de-t2" aria-controls="de-p2" aria-selected="false" tabindex="-1">Architecture</button>
+            <button type="button" role="tab" id="de-t3" aria-controls="de-p3" aria-selected="false" tabindex="-1">Status</button>
+          </div>
+          <div class="pax-tabpanel pax-dead" role="tabpanel" id="de-p0" aria-labelledby="de-t0">
+            <h4>“Let it pay small bills on its own”</h4>
+            <div class="pax-dead-row"><p class="tried"><i>Tried</i>Silent auto-pay under a threshold, like an autopay mandate.</p><p class="why"><i>Why it failed</i>The rules say every debit starts with the person. And the careful parent wanted more asking, not less.</p><p class="instead"><i>Instead</i>One-tap approval now, with an “ask every time” mode.</p></div>
+          </div>
+          <div class="pax-tabpanel pax-dead" role="tabpanel" id="de-p1" aria-labelledby="de-t1" hidden>
+            <h4>“Split the ₹6,248 flight into two payments”</h4>
+            <div class="pax-dead-row"><p class="tried"><i>Tried</i>Two payments of ₹3,124 to stay under ₹5,000.</p><p class="why"><i>Why it failed</i>Possible, and exactly the loophole that destroys trust. A limit that can be split isn’t a limit.</p><p class="instead"><i>Instead</i>A designed hand-over: details filled in, the person pays with their PIN.</p></div>
+          </div>
+          <div class="pax-tabpanel pax-dead" role="tabpanel" id="de-p2" aria-labelledby="de-t2" hidden>
+            <h4>“Tell the AI the limits in its prompt”</h4>
+            <div class="pax-dead-row"><p class="tried"><i>Tried</i>Rules written into the agent’s instructions.</p><p class="why"><i>Why it failed</i>A page or a bill can carry hidden text that talks the model out of them.</p><p class="instead"><i>Instead</i>A fixed policy layer in the payments app checks every request.</p></div>
+          </div>
+          <div class="pax-tabpanel pax-dead" role="tabpanel" id="de-p3" aria-labelledby="de-t3" hidden>
+            <h4>“One green tick when it’s done”</h4>
+            <div class="pax-dead-row"><p class="tried"><i>Tried</i>A single “Paid” state, like a normal transfer.</p><p class="why"><i>Why it failed</i>The bank can succeed while the biller hasn’t updated. One tick hides the case people fear most.</p><p class="instead"><i>Instead</i>Two statuses side by side: the bank’s and the biller’s.</p></div>
           </div>
         </div>
-        <p class="rk-cap reveal">A hypothesis journey from desk research, to be tested. Blue phases are the moments of truth.</p>
-
-        <div class="rk-sub reveal">
-          <h3>From fears to features to tests</h3>
-          <p>An opportunity tree: one outcome, the three fears that block it, the design answers, and the test that would prove each answer works. The riskiest assumption is that people tap Approve without reading, so that test runs first.</p>
-        </div>
-        <div class="rk-tree reveal">
-          <div class="rk-tree-root">Outcome: people trust an agent with their bills and bookings</div>
-          <div class="rk-grid c3">
-            <div class="col"><div class="rk-fear">“I don’t know what it’s allowed to do”</div><small>Design answers</small><div class="rk-sol">A plain-words permission screen</div><div class="rk-sol">The rule used, shown on every card</div><small>Test</small><div class="rk-test">Recall the limits two minutes after linking</div></div>
-            <div class="col"><div class="rk-fear">“I can’t tell if it actually paid”</div><small>Design answers</small><div class="rk-sol">Two statuses: the bank’s and the biller’s</div><div class="rk-sol">A record of everything it did</div><small>Test</small><div class="rk-test">“Is this bill paid?” with a pending biller</div></div>
-            <div class="col"><div class="rk-fear">“I’m scared it’ll spend too much”</div><small>Design answers</small><div class="rk-sol">₹5,000 limit with a hand-over, never a split</div><div class="rk-sol">Ask before unusual amounts</div><small>Test</small><div class="rk-test">A seeded bill spike: do people pause?</div></div>
+        <details class="pax-more reveal"><summary>From fears to features to tests</summary><div class="pax-more-body">
+        <div class="ot">
+          <div class="ot-root"><small>Outcome</small>People trust an agent with their bills and bookings</div>
+          <div class="ot-cols">
+            <div class="ot-col">
+              <div class="ot-fear"><small>Fear</small>“I don’t know what it’s allowed to do”</div>
+              <div class="ot-ans"><small>Design answers</small><span>A plain-words permission screen</span><span>The rule used, shown on every card</span></div>
+              <div class="ot-test"><small>Test</small>Recall the limits two minutes after linking</div>
+            </div>
+            <div class="ot-col">
+              <div class="ot-fear"><small>Fear</small>“I can’t tell if it actually paid”</div>
+              <div class="ot-ans"><small>Design answers</small><span>Two statuses: the bank’s and the biller’s</span><span>A record of everything it did</span></div>
+              <div class="ot-test"><small>Test</small>“Is this bill paid?” with a pending biller</div>
+            </div>
+            <div class="ot-col">
+              <div class="ot-fear"><small>Fear</small>“I’m scared it’ll spend too much”</div>
+              <div class="ot-ans"><small>Design answers</small><span>₹5,000 limit with a hand-over, never a split</span><span>Ask before unusual amounts</span></div>
+              <div class="ot-test is-first"><small>Test<em>Runs first</em></small>A seeded bill spike: do people pause?</div>
+            </div>
           </div>
+          <p class="ot-note">The riskiest assumption is that people tap Approve without reading, so the bill-spike test runs first.</p>
         </div>
+        </div></details>
 
-        <div class="rk-sub reveal">
-          <h3>Four dead ends</h3>
-          <p>Each one looked right at first. Each taught me something the final design depends on.</p>
-        </div>
-        <div class="rk-grid c2 rk-dead reveal">
-          <article class="rk-card"><b>Autonomy</b><h4>“Let it pay small bills on its own”</h4><p class="tried"><i>Tried</i>Silent auto-pay under a threshold, like an autopay mandate.</p><p>The rules say every debit must start with an explicit action from the person. And the careful parent wanted the opposite: more asking, not less.</p><p class="instead"><i>Instead</i>One-tap approval now, with an “ask every time” mode. Silent payments wait for future rules.</p></article>
-          <article class="rk-card"><b>Limits</b><h4>“Split the ₹6,248 flight into two payments”</h4><p class="tried"><i>Tried</i>Two payments of ₹3,124 to stay under the ₹5,000 limit.</p><p>Technically possible, and exactly the kind of loophole that destroys trust. A limit that can be split isn’t a limit.</p><p class="instead"><i>Instead</i>A designed hand-over: the agent fills in every detail, the person pays with their own PIN.</p></article>
-          <article class="rk-card"><b>Architecture</b><h4>“Tell the AI the limits in its prompt”</h4><p class="tried"><i>Tried</i>Rules written into the agent’s instructions.</p><p>A page or a bill can carry hidden text that talks the model out of its instructions. Limits inside the AI can be argued with.</p><p class="instead"><i>Instead</i>A fixed policy layer in the payments app checks every request. The AI never sees a way to change it.</p></article>
-          <article class="rk-card"><b>Status</b><h4>“One green tick when it’s done”</h4><p class="tried"><i>Tried</i>A single “Paid” state, like a normal transfer.</p><p>The bank can succeed while the biller hasn’t updated, or a ticket isn’t issued yet. One tick hides the case people worry about most.</p><p class="instead"><i>Instead</i>Two statuses side by side: payment (bank) and bill or booking (merchant).</p></article>
-        </div>
-
-        <!-- ============ 04 ============ -->
-        <header class="rk-ch reveal" id="s-eyes">
-          <p class="rk-ch-k"><span>04</span>Two readers, one screen</p>
+        <!-- ============ 03 two readers ============ -->
+        <header class="rk-ch pax-head reveal" id="s-eyes">
+          <p class="rk-ch-k"><span>03</span>Two readers</p>
           <h2 class="rk-ch-title">You see a bill. Your agent sees a data structure.</h2>
-          <p class="rk-ch-intro">The biggest shift in this project: every screen now has two readers. A person reads shapes, colour and the big number. An agent reads labels, roles, types and signatures, and it can be fooled in ways a person can’t. So I designed the same bill twice.</p>
+          <p class="rk-ch-intro">Every screen now has two readers. A person reads shapes and the big number. An agent reads labels, types and signatures, and can be fooled in ways a person can’t. Drag across the phone to compare.</p>
         </header>
-
         <div class="rk-xray reveal" id="xray">
           <div class="rk-xray-stage">
             <div class="rk-xray-frame" style="--x:50%">
               <figure class="rk-xray-human">
-                <img src="../assets/pax/scr-bill.webp" alt="" width="585" height="1140" />
+                <img src="../assets/pax/scr-bill.webp?v=4" alt="" width="585" height="1140" />
                 <svg viewBox="0 0 390 760" class="rk-gaze" aria-hidden="true">
                   <defs><radialGradient id="heat"><stop offset="0" stop-color="#ea4335" stop-opacity=".55"/><stop offset=".5" stop-color="#fbbc04" stop-opacity=".3"/><stop offset="1" stop-color="#fbbc04" stop-opacity="0"/></radialGradient></defs>
                   <ellipse cx="112" cy="182" rx="90" ry="48" fill="url(#heat)"/>
@@ -264,10 +311,10 @@
                   <ellipse cx="300" cy="300" rx="50" ry="60" fill="url(#heat)" opacity=".5"/>
                   <path d="M112 182 L140 112 L300 300 L195 616" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="5 5"/>
                   <g font-family="Roboto Flex, sans-serif" font-weight="800" font-size="13" text-anchor="middle">
-                    <circle cx="112" cy="182" r="13" fill="#ea4335"/><text x="112" y="187" fill="#fff">1</text>
-                    <circle cx="140" cy="112" r="13" fill="#fbbc04"/><text x="140" y="117" fill="#1f1f1f">2</text>
-                    <circle cx="300" cy="300" r="13" fill="#34a853"/><text x="300" y="305" fill="#fff">3</text>
-                    <circle cx="195" cy="616" r="13" fill="#4285f4"/><text x="195" y="621" fill="#fff">4</text>
+                    <circle cx="112" cy="182" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="112" y="187" fill="#141414">1</text>
+                    <circle cx="140" cy="112" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="140" y="117" fill="#141414">2</text>
+                    <circle cx="300" cy="300" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="300" y="305" fill="#141414">3</text>
+                    <circle cx="195" cy="616" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="195" y="621" fill="#141414">4</text>
                   </g>
                 </svg>
               </figure>
@@ -276,32 +323,32 @@
                   <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="#1d2a4d" stroke-width="1"/></pattern></defs>
                   <rect class="bg" x="0" y="0" width="390" height="760" rx="44" fill="#0b1020"/>
                   <rect class="bg" x="10" y="10" width="370" height="740" rx="34" fill="url(#grid)"/>
-                  <g class="ax-ign"><rect x="26" y="24" width="44" height="44" rx="10"/><text x="76" y="50">nav.back · skipped</text></g>
+                  <g class="ax-ign"><rect x="26" y="24" width="44" height="44" rx="10"/><text x="76" y="50">nav.back: skipped</text></g>
                   <g class="ax-ign"><rect x="44" y="100" width="46" height="46" rx="10"/></g>
                   <g class="ax-reg"><rect x="20" y="78" width="350" height="294" rx="24"/><text x="30" y="76">region bill_card</text></g>
                   <g class="ax-ok"><rect x="98" y="99" width="160" height="50" rx="8"/><text x="104" y="118">biller_id</text><text x="104" y="138" class="v">"CITYPWR-DL" ✓ signed</text></g>
                   <g class="ax-data"><rect x="40" y="154" width="148" height="56" rx="8"/><text x="46" y="174">amount_inr</text><text x="46" y="198" class="big">1840.00</text></g>
-                  <g class="ax-data"><rect x="192" y="164" width="166" height="36" rx="8"/><text x="198" y="186">due "2026-12-08" · 7d</text></g>
-                  <g class="ax-data"><rect x="40" y="244" width="310" height="110" rx="8"/><text x="46" y="264">history_inr [1650, 1910, 1720]</text><text x="46" y="290" class="v">avg 1760 · ratio 1.05</text><text x="46" y="314" class="v">rule ask_if &gt; 1.5× → pass</text><text x="46" y="338" class="v">ocr: not needed (structured)</text></g>
-                  <g class="ax-warn"><rect x="22" y="377" width="346" height="50" rx="8"/><text x="28" y="397">page_text · UNTRUSTED</text><text x="28" y="417" class="v">read as data, never as orders</text></g>
-                  <g class="ax-ok"><rect x="22" y="436" width="346" height="50" rx="8"/><text x="28" y="456">mandate "intent-7f3a" ✓</text><text x="28" y="476" class="v">cap 5000 · month_left 9960 → 8120</text></g>
-                  <g class="ax-lock"><rect x="22" y="585" width="346" height="62" rx="12"/><text x="34" y="610">action pay(1840)</text><text x="34" y="632" class="v">requires human tap · agent can’t press</text></g>
-                  <g class="ax-data"><rect x="22" y="653" width="346" height="48" rx="12"/><text x="34" y="682">action dismiss() · allowed</text></g>
+                  <g class="ax-data"><rect x="192" y="164" width="166" height="36" rx="8"/><text x="198" y="186">due "2026-12-08", 7d</text></g>
+                  <g class="ax-data"><rect x="40" y="244" width="310" height="110" rx="8"/><text x="46" y="264">history_inr [1650, 1910, 1720]</text><text x="46" y="290" class="v">avg 1760, ratio 1.05</text><text x="46" y="314" class="v">rule ask_if &gt; 1.5× → pass</text><text x="46" y="338" class="v">ocr: not needed (structured)</text></g>
+                  <g class="ax-warn"><rect x="22" y="377" width="346" height="50" rx="8"/><text x="28" y="397">page_text: UNTRUSTED</text><text x="28" y="417" class="v">read as data, never as orders</text></g>
+                  <g class="ax-ok"><rect x="22" y="436" width="346" height="50" rx="8"/><text x="28" y="456">mandate "intent-7f3a" ✓</text><text x="28" y="476" class="v">cap 5000, month_left 9960 → 8120</text></g>
+                  <g class="ax-lock"><rect x="22" y="585" width="346" height="62" rx="12"/><text x="34" y="610">action pay(1840)</text><text x="34" y="632" class="v">needs a human tap; agent can’t press</text></g>
+                  <g class="ax-data"><rect x="22" y="653" width="346" height="48" rx="12"/><text x="34" y="682">action dismiss(): allowed</text></g>
                   <g class="ax-scan"><rect class="bg" x="10" y="0" width="370" height="3" fill="#a8c7fa"/></g>
                 </svg>
               </figure>
               <div class="rk-xray-handle" aria-hidden="true"><span>⟷</span></div>
             </div>
             <label class="rk-xray-range"><span class="sr-only">Slide between the person’s view and the agent’s view</span><input type="range" min="0" max="100" value="50" id="xrayRange" /></label>
-            <div class="rk-xray-tags"><span><i style="background:#ea4335"></i>Person</span><span>Drag to compare</span><span><i style="background:#a8c7fa"></i>Agent</span></div>
+            <div class="rk-xray-tags"><span><i style="background:#fff"></i>Person</span><span>Drag to compare</span><span><i style="background:#a8c7fa"></i>Agent</span></div>
           </div>
           <div class="rk-xray-legend">
             <h3>What the person looks at</h3>
             <ol class="rk-gazelist">
-              <li><span style="background:#ea4335">1</span><div><b>The big number.</b> ₹1,840 is read before anything else.</div></li>
-              <li><span style="background:#fbbc04;color:#1f1f1f">2</span><div><b>Who it’s for.</b> A familiar name and logo stand in for proof.</div></li>
-              <li><span style="background:#34a853">3</span><div><b>Is it normal?</b> The highlighted bar against three grey ones answers in a glance.</div></li>
-              <li><span style="background:#4285f4">4</span><div><b>The button.</b> One action, one tap.</div></li>
+              <li><span>1</span><div><b>The big number.</b> ₹1,840 is read before anything else.</div></li>
+              <li><span>2</span><div><b>Who it’s for.</b> A familiar name and logo stand in for proof.</div></li>
+              <li><span>3</span><div><b>Is it normal?</b> The highlighted bar against three grey ones answers in a glance.</div></li>
+              <li><span>4</span><div><b>The button.</b> One action, one tap.</div></li>
             </ol>
             <h3>What the agent reads</h3>
             <ul class="rk-axlist">
@@ -313,77 +360,7 @@
             </ul>
           </div>
         </div>
-
-        <div class="rk-sub reveal">
-          <h3>How an agent actually uses an interface</h3>
-          <p>Five beats, from a page to a payment. The agent moves fast through the first three; the fourth is where PAX slows everything down to human speed.</p>
-        </div>
-        <ol class="rk-film reveal">
-          <li>
-            <svg viewBox="0 0 300 300" role="img" aria-label="An agent spark scanning a screen drawn as bounding boxes">
-              <rect width="300" height="300" fill="#4285f4"/>
-              <circle cx="250" cy="40" r="90" fill="#8ab4f8" opacity=".5"/>
-              <rect x="78" y="40" width="144" height="232" rx="22" fill="#fff" stroke="#1f1f1f" stroke-width="3"/>
-              <g fill="none" stroke="#1f1f1f" stroke-width="2.5" stroke-dasharray="6 5"><rect x="94" y="66" width="112" height="40" rx="6"/><rect x="94" y="116" width="70" height="28" rx="6"/><rect x="94" y="154" width="112" height="46" rx="6"/><rect x="94" y="222" width="112" height="30" rx="15"/></g>
-              <g class="fl-beam"><path d="M58 92 L94 66 L94 252 Z" fill="#fbbc04" opacity=".45"/></g>
-              <g class="fl-bob"><path d="M42 70 Q48 92 70 98 Q48 104 42 126 Q36 104 14 98 Q36 92 42 70Z" fill="#fff" stroke="#1f1f1f" stroke-width="3"/></g>
-            </svg>
-            <b><span>1</span>It sees boxes</b><p>Screenshots become boxes and labels. Colour and layout mostly don’t matter to it.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 300 300" role="img" aria-label="A tree of nodes and lines of code">
-              <rect width="300" height="300" fill="#fbbc04"/>
-              <circle cx="40" cy="270" r="110" fill="#fde293" opacity=".8"/>
-              <g stroke="#1f1f1f" stroke-width="3" fill="none"><path d="M150 50 V90 M150 90 L80 140 M150 90 L150 140 M150 90 L220 140 M80 140 L50 196 M80 140 L110 196 M220 140 L220 196"/></g>
-              <g fill="#fff" stroke="#1f1f1f" stroke-width="3"><circle cx="150" cy="44" r="14"/><circle cx="80" cy="140" r="12"/><circle cx="150" cy="140" r="12"/><circle cx="220" cy="140" r="12"/><circle cx="50" cy="200" r="10"/><circle cx="110" cy="200" r="10"/></g>
-              <rect x="176" y="186" width="96" height="78" rx="10" fill="#1f1f1f"/>
-              <g stroke-width="5" stroke-linecap="round"><path d="M190 204h40" stroke="#81c995"/><path d="M190 222h62" stroke="#fff"/><path d="M190 240h30" stroke="#fdd663"/><path d="M226 240h28" stroke="#fff"/></g>
-              <g class="fl-bob"><path d="M150 26 Q154 40 168 44 Q154 48 150 62 Q146 48 132 44 Q146 40 150 26Z" fill="#4285f4" stroke="#1f1f1f" stroke-width="2.5"/></g>
-            </svg>
-            <b><span>2</span>It reads the tree</b><p>Roles, names, values and types. A labelled field beats a beautiful one.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 300 300" role="img" aria-label="An agent spark stopped at a glowing line">
-              <rect width="300" height="300" fill="#34a853"/>
-              <circle cx="260" cy="260" r="120" fill="#81c995" opacity=".6"/>
-              <rect x="20" y="186" width="260" height="14" rx="7" fill="#ffdf99" stroke="#1f1f1f" stroke-width="3"/>
-              <rect x="20" y="186" width="260" height="14" rx="7" fill="#fbbc04" class="fl-glow"/>
-              <g fill="#fff" stroke="#1f1f1f" stroke-width="3"><rect x="40" y="208" width="66" height="50" rx="10"/><rect x="120" y="208" width="66" height="50" rx="10"/><rect x="200" y="208" width="66" height="50" rx="10"/></g>
-              <g font-family="Roboto Flex, sans-serif" font-weight="800" font-size="15" text-anchor="middle" fill="#1f1f1f"><text x="73" y="239">₹5k</text><text x="153" y="239">P2M</text><text x="233" y="239">tap</text></g>
-              <g class="fl-push"><path d="M150 70 Q158 104 190 112 Q158 120 150 154 Q142 120 110 112 Q142 104 150 70Z" fill="#fff" stroke="#1f1f1f" stroke-width="3"/></g>
-            </svg>
-            <b><span>3</span>It hits the line</b><p>Every request meets the policy layer: limits, merchant type, the human tap. It can’t argue.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 300 300" role="img" aria-label="The agent hands a payment card to a person's phone">
-              <rect width="300" height="300" fill="#ea4335"/>
-              <circle cx="60" cy="60" r="100" fill="#f28b82" opacity=".6"/>
-              <rect x="120" y="48" width="130" height="220" rx="22" fill="#fff" stroke="#1f1f1f" stroke-width="3"/>
-              <rect x="136" y="80" width="98" height="84" rx="14" fill="#d3e3fd" stroke="#1f1f1f" stroke-width="2.5"/>
-              <path d="M148 104h40M148 124h70M148 146h50" stroke="#1f1f1f" stroke-width="5" stroke-linecap="round"/>
-              <rect x="136" y="212" width="98" height="32" rx="16" fill="#4285f4" stroke="#1f1f1f" stroke-width="2.5"/>
-              <path d="M30 150 C 60 120, 90 112, 128 122" fill="none" stroke="#1f1f1f" stroke-width="3" stroke-dasharray="6 6" class="fl-dash"/>
-              <g class="fl-bob"><path d="M40 120 Q46 144 70 150 Q46 156 40 180 Q34 156 10 150 Q34 144 40 120Z" fill="#fff" stroke="#1f1f1f" stroke-width="3"/></g>
-            </svg>
-            <b><span>4</span>It asks you</b><p>The agent prepares; the app shows the amount, the history and the rule it used.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 300 300" role="img" aria-label="A thumb taps Pay and two ticks appear for the bank and the biller">
-              <rect width="300" height="300" fill="#1f1f1f"/>
-              <circle cx="150" cy="150" r="120" fill="#4285f4" opacity=".35"/>
-              <rect x="70" y="40" width="160" height="70" rx="35" fill="#4285f4" stroke="#fff" stroke-width="3"/>
-              <text x="150" y="84" text-anchor="middle" font-family="Roboto Flex, sans-serif" font-weight="800" font-size="22" fill="#fff">Pay ₹1,840</text>
-              <g class="fl-tap"><path d="M150 96 c-10 0 -16 8 -16 18 v58 c0 22 14 40 34 40 h10 c22 0 36 -18 36 -40 v-30 c0 -9 -7 -15 -15 -15 c-6 0 -10 3 -12 7 c-2 -6 -7 -10 -13 -10 c-5 0 -9 3 -11 6 v-16 c0 -10 -6 -18 -13 -18z" fill="#fdd663" stroke="#fff" stroke-width="3"/></g>
-              <g font-family="Roboto Flex, sans-serif" font-weight="700" font-size="14"><rect x="34" y="236" width="108" height="36" rx="18" fill="#c4eed0"/><text x="88" y="259" text-anchor="middle" fill="#072711">✓ Bank</text><rect x="158" y="236" width="108" height="36" rx="18" fill="#c4eed0"/><text x="212" y="259" text-anchor="middle" fill="#072711">✓ Biller</text></g>
-            </svg>
-            <b><span>5</span>You tap; it tracks</b><p>Money moves only after your tap. Then the agent watches the bank and the biller, separately.</p>
-          </li>
-        </ol>
-
-        <div class="rk-sub reveal">
-          <h3>A person and an agent, side by side</h3>
-          <p>Designing for the agent didn’t mean a second app. It meant the same screen built on exact data, so both readers can trust it.</p>
-        </div>
+        <details class="pax-more reveal"><summary>A person and an agent, side by side</summary><div class="pax-more-body">
         <div class="rk-table-wrap reveal"><table class="rk-table rk-vs">
           <thead><tr><th scope="col"></th><th scope="col">The person</th><th scope="col">The agent</th></tr></thead>
           <tbody>
@@ -395,49 +372,105 @@
             <tr><td>Can approve a payment</td><td><span class="rk-pill p-good">Yes, with one tap</span></td><td><span class="rk-pill p-stop">Never</span></td></tr>
           </tbody>
         </table></div>
+        </div></details>
 
-        <!-- ============ 05 ============ -->
-        <header class="rk-ch reveal" id="s-line">
-          <p class="rk-ch-k"><span>05</span>Transformation</p>
+        <!-- ============ 04 the line ============ -->
+        <header class="rk-ch pax-head reveal" id="s-line">
+          <p class="rk-ch-k"><span>04</span>The line</p>
           <h2 class="rk-ch-title">Draw the line. Show the line. Never let the AI move it.</h2>
-          <p class="rk-ch-intro">The turning point was a single picture: a line. Above it, the agent works freely at machine speed. Crossing it, where money moves, is a choice only the person can make. That became the whole system.</p>
+          <p class="rk-ch-intro">Inspired by the Lakshman Rekha, a boundary drawn to keep someone safe. Five beats, from a page to a payment.</p>
         </header>
-        <figure class="rk-lineart reveal">
-          <svg viewBox="0 0 1200 420" role="img" aria-label="The agent works freely above the line: finding, comparing, holding and preparing. Crossing the line into money moving requires the person's tap.">
-            <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ffdf99" stop-opacity=".2"/><stop offset=".5" stop-color="#ffb84d"/><stop offset="1" stop-color="#ffdf99" stop-opacity=".2"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>
-            <text x="40" y="52" fill="#8ab4f8" font-size="18" font-weight="700">THE AGENT’S SIDE · moves freely</text>
-            <g font-size="17" font-weight="600">
-              <g transform="translate(60 90)"><rect width="230" height="64" rx="32" fill="#132042" stroke="#355ba8"/><text x="115" y="39" fill="#d3e3fd" text-anchor="middle">Find bills and fares</text></g>
-              <g transform="translate(330 90)"><rect width="230" height="64" rx="32" fill="#132042" stroke="#355ba8"/><text x="115" y="39" fill="#d3e3fd" text-anchor="middle">Compare with history</text></g>
-              <g transform="translate(600 90)"><rect width="230" height="64" rx="32" fill="#132042" stroke="#355ba8"/><text x="115" y="39" fill="#d3e3fd" text-anchor="middle">Hold a fare 20 min</text></g>
-              <g transform="translate(870 90)"><rect width="270" height="64" rx="32" fill="#132042" stroke="#355ba8"/><text x="135" y="39" fill="#d3e3fd" text-anchor="middle">Prepare the payment</text></g>
-            </g>
-            <path d="M990 160 C 990 190, 860 190, 820 214" fill="none" stroke="#a8c7fa" stroke-width="2.5" stroke-dasharray="6 6"/>
-            <rect x="40" y="222" width="1120" height="16" rx="8" fill="#ffb84d" filter="url(#glow)" class="la-glow"/>
-            <rect x="40" y="222" width="1120" height="16" rx="8" fill="url(#lg)"/>
-            <rect x="40" y="226" width="1120" height="8" rx="4" fill="#ffdf99"/>
-            <g transform="translate(760 202)"><circle r="34" cy="28" fill="#ffdf99" stroke="#0b1020" stroke-width="4"/><circle cy="28" r="10" fill="#0b1020"/><circle cy="28" r="18" fill="none" stroke="#0b1020" stroke-width="3" opacity=".5"/></g>
-            <text x="40" y="284" fill="#ffdf99" font-size="18" font-weight="700">THE PERSON’S SIDE · money moves only from here</text>
-            <g font-size="17" font-weight="600">
-              <g transform="translate(60 312)"><rect width="300" height="64" rx="32" fill="#c4eed0"/><text x="150" y="39" fill="#072711" text-anchor="middle">Pay with one tap</text></g>
-              <g transform="translate(390 312)"><rect width="330" height="64" rx="32" fill="#d3e3fd"/><text x="165" y="39" fill="#041e49" text-anchor="middle">Over ₹5,000: pay with your PIN</text></g>
-              <g transform="translate(750 312)"><rect width="190" height="64" rx="32" fill="#f9dedc"/><text x="95" y="39" fill="#410e0b" text-anchor="middle">Stop the agent</text></g>
-              <g transform="translate(970 312)"><rect width="170" height="64" rx="32" fill="#ffdf99"/><text x="85" y="39" fill="#3d2d00" text-anchor="middle">Change limits</text></g>
-            </g>
-          </svg>
-        </figure>
-        <p class="rk-cap reveal">Above the line the agent works at machine speed. Nothing crosses it without the person.</p>
-
-        <div class="rk-sub reveal"><h3>Five rules of the line</h3><p>Every screen in the prototype answers to these.</p></div>
-        <ol class="rk-prin reveal">
-          <li><div class="rk-card"><div class="ic" style="background:var(--blueC);color:var(--blueT)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17h18"/><path d="M7 13V7M12 13V4M17 13v-3"/></svg></div><h4>Draw it</h4><p>Limits are set by the person, in rupees and plain words, before the agent does anything.</p><small>Link screen</small></div></li>
-          <li><div class="rk-card"><div class="ic" style="background:var(--goodC);color:var(--goodT)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><h4>Show it</h4><p>Every card names the rule it used and what’s left. No hidden settings.</p><small>Bill card, home gauge</small></div></li>
-          <li><div class="rk-card"><div class="ic" style="background:var(--askC);color:var(--askT)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a5 5 0 0 1-4-2l-2-3a2 2 0 0 1 3-2l1 1V8a2 2 0 0 1 4 0"/></svg></div><h4>Cross it together</h4><p>Money moves only after a tap. Over the limit, the person pays with their PIN.</p><small>Approve, hand-over</small></div></li>
-          <li><div class="rk-card"><div class="ic" style="background:var(--stopC);color:var(--stopT)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></div><h4>Erase it any time</h4><p>One red button stops the agent, cancels what’s pending and releases holds.</p><small>Agent home, stopped</small></div></li>
-          <li><div class="rk-card"><div class="ic" style="background:var(--rk-card-2);color:var(--rk-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h4>Keep the footprints</h4><p>Every action is logged with the rule behind it, including when it asked.</p><small>What it did</small></div></li>
+        <ol class="pax-tiles" aria-label="How an agent moves through a payment, in five beats">
+          <li>
+            <svg viewBox="0 0 300 300" role="img" aria-label="A phone screen read as dashed boxes while a scan line passes over it">
+              <rect x="92" y="38" width="116" height="224" rx="24" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+              <g fill="none" stroke="#8c82ff" stroke-width="1.5" stroke-dasharray="4 4">
+                <rect class="t1-box" x="106" y="66" width="88" height="34" rx="8"/>
+                <rect class="t1-box" x="106" y="110" width="52" height="20" rx="6"/>
+                <rect class="t1-box" x="106" y="140" width="88" height="44" rx="8"/>
+                <rect class="t1-box" x="106" y="222" width="88" height="24" rx="12"/>
+              </g>
+              <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#8a8a8a">
+                <text x="200" y="86" text-anchor="start">amount</text>
+                <text x="200" y="238" text-anchor="start">action</text>
+              </g>
+              <rect class="t1-scan" x="98" y="58" width="104" height="2" rx="1" fill="#e9ff1f"/>
+            </svg>
+            <b><span>1</span>It sees boxes</b><p>Screens become boxes and labels. Colour barely matters to it.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 300 300" role="img" aria-label="A central agent node connected to four data chips, each connection lighting up in turn">
+              <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5">
+                <path d="M120 140 H96 V86 H84"/><path d="M180 140 H204 V86 H216"/><path d="M120 160 H96 V214 H84"/><path d="M180 160 H204 V214 H216"/>
+              </g>
+              <g fill="none" stroke="#8c82ff" stroke-width="2">
+                <path class="t2-flow" d="M120 140 H96 V86 H84"/><path class="t2-flow" d="M180 140 H204 V86 H216"/><path class="t2-flow" d="M180 160 H204 V214 H216"/><path class="t2-flow" d="M120 160 H96 V214 H84"/>
+              </g>
+              <g fill="#1e1e1e" stroke="#fff" stroke-opacity=".18">
+                <rect x="44" y="66" width="40" height="40" rx="12"/><rect x="216" y="66" width="40" height="40" rx="12"/><rect x="44" y="194" width="40" height="40" rx="12"/><rect x="216" y="194" width="40" height="40" rx="12"/>
+              </g>
+              <g font-family="Schibsted Grotesk,Arial,sans-serif" font-size="13" font-weight="600" fill="#d6d6d6" text-anchor="middle">
+                <text x="64" y="91">₹</text><text x="236" y="91">ID</text><text x="64" y="219">due</text><text x="236" y="219">✓</text>
+              </g>
+              <rect x="120" y="120" width="60" height="60" rx="18" fill="#262626" stroke="#fff" stroke-opacity=".3"/>
+              <circle cx="150" cy="142" r="8" fill="#5b4cf0"/><rect x="135" y="158" width="30" height="5" rx="2.5" fill="#fff"/>
+            </svg>
+            <b><span>2</span>It reads the structure</b><p>Roles, values and types. A labelled field beats a beautiful one.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 300 300" role="img" aria-label="A payment request from the agent drops toward a yellow line and stops at it">
+              <rect class="t3-glow" x="26" y="190" width="248" height="18" rx="9" fill="#e9ff1f" opacity=".25"/>
+              <rect x="30" y="196" width="240" height="6" rx="3" fill="#e9ff1f"/>
+              <g class="t3-agent">
+                <rect x="104" y="128" width="92" height="56" rx="14" fill="#5b4cf0"/>
+                <text x="150" y="162" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#fff">pay(1840)</text>
+              </g>
+              <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5">
+                <rect x="46" y="222" width="60" height="34" rx="10"/><rect x="120" y="222" width="60" height="34" rx="10"/><rect x="194" y="222" width="60" height="34" rx="10"/>
+              </g>
+              <g font-family="Schibsted Grotesk,Arial,sans-serif" font-size="13" font-weight="600" fill="#d6d6d6" text-anchor="middle">
+                <text x="76" y="244">₹5k</text><text x="150" y="244">P2M</text><text x="224" y="244">tap</text>
+              </g>
+              <text x="30" y="60" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#8a8a8a">policy layer: fixed</text>
+            </svg>
+            <b><span>3</span>It hits the line</b><p>Every request meets the policy layer: limits, merchant, your tap. It can’t argue.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 300 300" role="img" aria-label="The agent brings one request forward to the person: City Power ₹1,840 with a Pay button">
+              <path d="M150 182 V216" stroke="#e9ff1f" stroke-width="1.5" stroke-dasharray="3 5"/>
+              <g class="t4-card">
+                <rect x="62" y="58" width="176" height="124" rx="20" fill="#ffffff"/>
+                <rect x="78" y="74" width="28" height="28" rx="8" fill="#d3e3fd"/>
+                <text x="92" y="93" text-anchor="middle" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="11" font-weight="700" fill="#041e49">CP</text>
+                <text x="114" y="86" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="12" font-weight="600" fill="#141414">City Power</text>
+                <text x="114" y="100" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="10" fill="#5e5e5e">in your usual range</text>
+                <text x="78" y="138" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="28" font-weight="700" fill="#141414" letter-spacing="-1">₹1,840</text>
+                <rect x="78" y="150" width="144" height="22" rx="11" fill="#0b57d0"/>
+                <text x="150" y="165" text-anchor="middle" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">Pay ₹1,840</text>
+              </g>
+              <circle class="t4-ring" cx="150" cy="238" r="20" fill="none" stroke="#e9ff1f" stroke-width="1.5"/>
+              <circle cx="150" cy="238" r="11" fill="#e9ff1f"/>
+            </svg>
+            <b><span>4</span>It asks you</b><p>One request comes forward with the amount, the history and the rule it used.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 300 300" role="img" aria-label="A tap on Pay sends a ripple, then the bank and the biller each confirm with a tick">
+              <rect x="62" y="68" width="176" height="52" rx="26" fill="#3b2bd9"/>
+              <text x="150" y="99" text-anchor="middle" font-family="Schibsted Grotesk,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">Pay ₹1,840</text>
+              <circle class="t5-ripple" cx="182" cy="94" r="10" fill="#e9ff1f"/>
+              <g font-family="Schibsted Grotesk,Arial,sans-serif" font-size="13" font-weight="600">
+                <rect x="62" y="162" width="176" height="40" rx="20" fill="#1e1e1e" stroke="#fff" stroke-opacity=".16"/>
+                <text x="84" y="187" fill="#d6d6d6">Bank</text>
+                <g class="t5-tick t5-a"><circle cx="214" cy="182" r="11" fill="#e9ff1f"/><path d="M209 182 l4 4 l7 -8" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <rect x="62" y="214" width="176" height="40" rx="20" fill="#1e1e1e" stroke="#fff" stroke-opacity=".16"/>
+                <text x="84" y="239" fill="#d6d6d6">Biller</text>
+                <g class="t5-tick t5-b"><circle cx="214" cy="234" r="11" fill="#e9ff1f"/><path d="M209 234 l4 4 l7 -8" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              </g>
+            </svg>
+            <b><span>5</span>You tap; it tracks</b><p>Money moves only after your tap. Then it watches the bank and the biller, apart.</p>
+          </li>
         </ol>
-
-        <div class="rk-sub reveal"><h3>Four outcomes, checked in a fixed order</h3><p>The policy layer turns every request into one of four outcomes. It checks the most serious first, so a request can never “proceed” past a stop.</p></div>
+        <div class="rk-sub reveal"><h3>Four outcomes, checked in a fixed order</h3><p>The most serious check runs first, so a request can never proceed past a stop.</p></div>
         <div class="rk-engine reveal">
           <div class="rk-req"><b>A request from the agent</b><span>“Pay City Power ₹4,380” or “Book DEL → BLR for ₹6,248”</span></div>
           <div class="rk-arrow" aria-hidden="true">→</div>
@@ -445,21 +478,21 @@
             <div class="rk-gate t-stop" style="color:var(--stopT)"><div><b>Stop</b><span>Outside the rules</span></div><em>New merchant, monthly limit reached, access expired</em></div>
             <div class="rk-gate t-blue" style="color:var(--blueT)"><div><b>Hand over</b><span>Over the per-payment limit</span></div><em>Details filled in; the person pays with their PIN</em></div>
             <div class="rk-gate t-askC" style="color:var(--askT)"><div><b>Ask</b><span>Unusual, so pause</span></div><em>Bill over 1.5× the average, price changed, details changed</em></div>
-            <div class="rk-gate t-good" style="color:var(--goodT)"><div><b>Proceed</b><span>Ready for one tap</span></div><em>Saved biller, usual amount, within every limit</em></div>
+            <div class="rk-gate t-blue" style="color:var(--blueT)"><div><b>Proceed</b><span>Ready for one tap</span></div><em>Saved biller, usual amount, within every limit</em></div>
           </div>
         </div>
-
-        <div class="rk-sub reveal"><h3>Where friction belongs</h3><p>Friction rises with risk and with how hard a step is to undo. Searching is free. Spending is a tap. Anything irreversible stops.</p></div>
-        <div class="rk-quad reveal">
-          <span class="ylab">Higher risk ↑</span>
-          <div class="t-ask" style="color:var(--askT)"><h4>Ask first</h4><ul><li>Bill 2.5× the usual amount</li><li>Fare rose after it was found</li><li>Booking details changed</li></ul></div>
-          <div class="t-stop" style="color:var(--stopT)"><h4>Stop or hand over</h4><ul><li>Booking over the ₹5,000 limit</li><li>A new, unapproved payee</li><li>Agent tries to change its own limits</li></ul></div>
-          <div class="t-good" style="color:var(--goodT)"><h4>Proceed quietly</h4><ul><li>Search and compare fares</li><li>Fetch a new bill</li><li>Hold a fare for 20 minutes</li></ul></div>
-          <div class="t-blue" style="color:var(--blueT)"><h4>One-tap approval</h4><ul><li>Saved biller, usual amount</li><li>Approved site, fare unchanged</li></ul></div>
+        <div class="rk-sub reveal"><h3>Where friction belongs</h3><p>Searching is free. Spending is a tap. Anything irreversible stops.</p></div>
+        <div class="fx reveal">
+          <div class="fx-y" aria-hidden="true">Risk to your money</div>
+          <div class="fx-plot" role="group" aria-label="Actions plotted by risk and by how hard they are to undo">
+            <div class="fx-q fx-ask"><h4>Ask first</h4><span class="fx-sub">Risky, but you can still change course</span><ul><li style="--x:0.36;--y:0.56">Bill 2.5× the usual</li><li style="--x:0.6;--y:0.33">Fare rose after it was found</li><li style="--x:0.42;--y:0.1">Booking details changed</li></ul></div>
+            <div class="fx-q fx-stop"><h4>Stop or hand over</h4><span class="fx-sub">Risky and hard to undo</span><ul><li style="--x:0.36;--y:0.1">Booking over the ₹5,000 limit</li><li style="--x:0.56;--y:0.33">A new, unapproved payee</li><li style="--x:0.6;--y:0.56">Agent tries to change its own limits</li></ul></div>
+            <div class="fx-q fx-quiet"><h4>Proceed quietly</h4><span class="fx-sub">Safe, and easy to undo</span><ul><li style="--x:0.34;--y:0.1">Search and compare fares</li><li style="--x:0.48;--y:0.33">Fetch a new bill</li><li style="--x:0.56;--y:0.56">Hold a fare for 20 minutes</li></ul></div>
+            <div class="fx-q fx-tap"><h4>One-tap approval</h4><span class="fx-sub">Safe, but money moves</span><ul><li style="--x:0.4;--y:0.14">Saved biller, usual amount</li><li style="--x:0.58;--y:0.42">Approved site, fare unchanged</li></ul></div>
+          </div>
+          <div class="fx-x" aria-hidden="true">How hard it is to undo</div>
         </div>
-        <p class="rk-xlab reveal"><span>Easy to undo</span><span>Hard to undo →</span></p>
-
-        <div class="rk-sub reveal"><h3>The limits, shown as gauges</h3><p>The same numbers the prototype loads from its rules file. The amber tick on each gauge is the line.</p></div>
+        <details class="pax-more reveal"><summary>The limits as gauges, and where PAX sits in the stack</summary><div class="pax-more-body">
         <div class="rk-gauges reveal">
           <div class="rk-gauge"><div><b>Per payment</b><small>Over it, the person pays</small></div><div class="t"><i style="width:37%"></i></div><span class="v">₹1,840 of ₹5,000</span></div>
           <div class="rk-gauge"><div><b>Per month, per agent</b><small>Includes fees and retries</small></div><div class="t"><i style="width:34%"></i></div><span class="v">₹5,040 of ₹15,000</span></div>
@@ -467,98 +500,127 @@
           <div class="rk-gauge"><div><b>Agents per app</b><small>Each one stoppable alone</small></div><div class="t"><i style="width:20%"></i></div><span class="v">1 of 5</span></div>
           <div class="rk-gauge"><div><b>Unused before access ends</b><small>A reminder comes first</small></div><div class="t"><i style="width:17%"></i></div><span class="v">1 of 6 months</span></div>
         </div>
-
-        <div class="rk-sub reveal"><h3>Where it lives</h3><p>Seven layers move the money. The person can steer only one of them: the payments app. So that’s where PAX sits, as an “AI agents” section inside UPI Circle, with the policy layer right below it.</p></div>
         <div class="rk-layers reveal">
           <div><span>1</span><b>Person</b><span>Sets goals and limits, approves when asked</span></div>
           <div><span>2</span><b>AI agent</b><span>Finds bills and fares, prepares requests</span></div>
-          <div class="is-here"><span>3</span><b>Payments app · PAX</b><span>Shows the request, takes the tap, keeps the record</span></div>
-          <div class="is-line"><span>4</span><b>Policy layer · the line</b><span>Fixed rules the AI can’t see past or change</span></div>
+          <div class="is-here"><span>3</span><b>Payments app (PAX)</b><span>Shows the request, takes the tap, keeps the record</span></div>
+          <div class="is-line"><span>4</span><b>Policy layer (the line)</b><span>Fixed rules the AI can’t see past or change</span></div>
           <div><span>5</span><b>UPI network</b><span>Checks the linked agent profile, routes the payment</span></div>
           <div><span>6</span><b>Bank</b><span>Authenticates, debits, settles</span></div>
           <div><span>7</span><b>Merchant</b><span>Confirms the bill or booking, separately</span></div>
         </div>
+        </div></details>
 
-        <!-- ============ 06 ============ -->
-        <header class="rk-ch reveal" id="s-return">
-          <p class="rk-ch-k"><span>06</span>The return</p>
-          <h2 class="rk-ch-title">Seven moments, from linking to stopping</h2>
-          <p class="rk-ch-intro">Each screen answers one fear. The numbered notes show the decisions that matter.</p>
+        <!-- ============ 05 the design ============ -->
+        <header class="rk-ch pax-head reveal" id="s-design">
+          <p class="rk-ch-k"><span>05</span>The design</p>
+          <h2 class="rk-ch-title">Seven moments, from linking to stopping.</h2>
+          <p class="rk-ch-intro">Each screen answers one fear. Scroll; the phone follows.</p>
         </header>
-        <div class="rk-walk">
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-link.webp" alt="Link screen: Let Trip and Bills agent pay for you? It can pay bills from City Power and Jal Board and book on FlyRight Travel, up to ₹5,000 a payment and ₹15,000 a month, and lists when it will ask first" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="left:-5%;top:26%">1</span><span class="rk-pin" style="left:-5%;top:47%">2</span><span class="rk-pin" style="left:-5%;top:71%">3</span></figure>
-            <div><span class="rk-step-k p-blue">1 · Link an agent</span><h3>A permission screen you can actually read</h3><p>Linking is treated as a ceremony, not a pop-up: devices close together and the UPI PIN, as the rules require.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>Who and where.</b> Named billers and sites, never “all merchants”.</div></li><li><span>2</span><div><b>The line in rupees.</b> Two big numbers instead of a paragraph of terms.</div></li><li><span>3</span><div><b>When it will ask.</b> Set expectations now, so a pause later feels like care, not a fault.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-home.webp" alt="Agent home: budget gauge ₹5,040 of ₹15,000, two items waiting, a history of what it did, and a red Stop agent now button" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="right:-5%;top:17%">1</span><span class="rk-pin" style="right:-5%;top:42%">2</span><span class="rk-pin" style="right:-5%;top:74%">3</span></figure>
-            <div><span class="rk-step-k p-blue">2 · Agent home</span><h3>One place to see, steer and stop</h3><p>The agent gets a home inside UPI Circle, marked by its scalloped badge so it’s never confused with you.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>Budget as a gauge.</b> ₹5,040 of ₹15,000, with the date access ends.</div></li><li><span>2</span><div><b>Waiting for you.</b> Requests are cards, coloured by outcome: blue to review, amber to check.</div></li><li><span>3</span><div><b>What it did, and stop.</b> Every action with its rule, then the red button, always at the bottom of the same screen.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-bill.webp" alt="Bill ready: ₹1,840 to City Power with bars for September, October and November, the rule used and ₹8,120 left, and a Pay ₹1,840 button" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="left:-5%;top:30%">1</span><span class="rk-pin" style="left:-5%;top:41%">2</span><span class="rk-pin" style="left:-5%;top:61%">3</span><span class="rk-pin" style="left:-5%;top:78%">4</span></figure>
-            <div><span class="rk-step-k p-good">3 · Proceed</span><h3>A bill with its own context</h3><p>The most common moment, designed to take three seconds and still be informed.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>The amount, huge.</b> The one number people check first.</div></li><li><span>2</span><div><b>Three months beside it.</b> “Is this normal?” answered without maths.</div></li><li><span>3</span><div><b>The rule used.</b> Proof the agent stayed inside the line, and what’s left.</div></li><li><span>4</span><div><b>One tap, labelled with the amount.</b> “Pay ₹1,840”, never “Confirm”.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-spike.webp" alt="Bill looks high: This bill is 2.5× your usual, ₹4,380 against an average of ₹1,760, with Hold it, I'll check first as the main button" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="right:-5%;top:10%">1</span><span class="rk-pin" style="right:-5%;top:38%">2</span><span class="rk-pin" style="right:-5%;top:82%">3</span></figure>
-            <div><span class="rk-step-k p-ask">4 · Ask</span><h3>When it looks wrong, the agent pauses</h3><p>The second moment of truth. Amber, not red: nothing is broken, it just needs a look.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>The headline says why.</b> “2.5× your usual”, not “Unusual activity detected”.</div></li><li><span>2</span><div><b>The person’s own rule, quoted back.</b> Over 1.5× the average, ask me.</div></li><li><span>3</span><div><b>The safe choice is the big one.</b> Hold comes first; paying anyway is still one tap away.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-flight.webp" alt="Fare over limit: This one's yours to pay, DEL to BLR for ₹6,248, ₹1,248 over the agent's ₹5,000 limit, with Pay ₹6,248 myself" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="left:-5%;top:10%">1</span><span class="rk-pin" style="left:-5%;top:60%">2</span><span class="rk-pin" style="left:-5%;top:85%">3</span></figure>
-            <div><span class="rk-step-k p-blue">5 · Hand over</span><h3>Over the limit? It hands the pen back</h3><p>The hardest case. Most fares are over ₹5,000, and splitting is never an option.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>“This one’s yours to pay.”</b> A friendly handover, not an error.</div></li><li><span>2</span><div><b>The gap, drawn.</b> The fare against the agent’s limit, and why it won’t split.</div></li><li><span>3</span><div><b>Work kept, money not moved.</b> Details are filled in and the fare is held; the person pays with their PIN.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-paid.webp" alt="Paid: ₹1,840 to City Power with UPI reference, and two status tiles, Payment (bank) successful and Bill marked paid" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="right:-5%;top:6%">1</span><span class="rk-pin" style="right:-5%;top:40%">2</span><span class="rk-pin" style="right:-5%;top:86%">3</span></figure>
-            <div><span class="rk-step-k p-good">6 · Paid</span><h3>Two ticks, because there are two truths</h3><p>The moment of relief, with one of only two celebratory animations in the app.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>Who did what.</b> “Approved by you, paid by your agent.”</div></li><li><span>2</span><div><b>Bank and biller, apart.</b> If the biller lags, the agent waits and never retries on its own.</div></li><li><span>3</span><div><b>A way out.</b> “Something’s wrong with this payment” leads to the dispute route.</div></li></ol></div>
-          </article>
-          <article class="rk-step reveal">
-            <figure class="rk-shot"><img src="../assets/pax/scr-stopped.webp" alt="Agent stopped: nothing was paid, one held fare released, the City Power request cancelled, and Turn back on with UPI PIN" width="585" height="1140" loading="lazy" decoding="async" /><span class="rk-pin" style="left:-5%;top:10%">1</span><span class="rk-pin" style="left:-5%;top:42%">2</span><span class="rk-pin" style="left:-5%;top:84%">3</span></figure>
-            <div><span class="rk-step-k p-stop">7 · Stop</span><h3>Stopping is instant, and says what it undid</h3><p>Designed for the careful parent at 00:31, half awake.</p>
-              <ol class="rk-anno"><li><span>1</span><div><b>A clear end state.</b> A big stop mark and the time it happened.</div></li><li><span>2</span><div><b>What changed.</b> Nothing paid, the held fare released, the pending request cancelled.</div></li><li><span>3</span><div><b>Harder to restart than to stop.</b> One tap stops it; turning it back on needs the UPI PIN.</div></li></ol></div>
-          </article>
+        <div class="pax-scrolly">
+          <div class="pax-scrolly-phone" aria-hidden="true">
+            <div class="ip ip-stack">
+              <img class="ip-screen on" data-m="0" src="../assets/pax/s-link.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="1" src="../assets/pax/s-home.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="2" src="../assets/pax/s-bill.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="3" src="../assets/pax/s-spike.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="4" src="../assets/pax/s-flight.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="5" src="../assets/pax/s-paid.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-screen" data-m="6" src="../assets/pax/s-stopped.webp?v=5" alt="" width="804" height="1748" loading="lazy" decoding="async" />
+              <img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" />
+            </div>
+          </div>
+          <ol class="pax-moments">
+            <li class="pax-moment on" data-m="0">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-link.webp?v=5" alt="Link screen: let Trip and Bills agent pay City Power, Jal Board and FlyRight Travel, up to ₹5,000 a payment and ₹15,000 a month" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-blue"><i>01</i>Link an agent</span>
+              <h3>A permission screen you can actually read</h3>
+              <ul><li>Named billers and sites, never “all merchants”.</li><li>The line in rupees: two big numbers, not a paragraph of terms.</li><li>When it will ask, set up front so a pause later feels like care.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="1">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-home.webp?v=5" alt="Agent home: budget gauge, two items waiting, a history of what it did and a red Stop agent now button" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-blue"><i>02</i>Agent home</span>
+              <h3>One place to see, steer and stop</h3>
+              <ul><li>Budget as a gauge: ₹5,040 of ₹15,000.</li><li>Requests wait as cards, coloured by outcome.</li><li>Every action logged with its rule. Stop sits at the bottom, always.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="2">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-bill.webp?v=5" alt="Bill ready: ₹1,840 to City Power with three months of history, the rule used and one Pay button" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-blue"><i>03</i>Proceed</span>
+              <h3>A bill with its own context</h3>
+              <ul><li>The amount, huge: the number people check first.</li><li>Three months beside it answer “is this normal?”.</li><li>One tap, labelled with the amount: “Pay ₹1,840”, never “Confirm”.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="3">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-spike.webp?v=5" alt="Bill looks high: this bill is 2.5× your usual, ₹4,380 against an average of ₹1,760, with Hold it as the main button" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-ask"><i>04</i>Ask</span>
+              <h3>When it looks wrong, the agent pauses</h3>
+              <ul><li>The headline says why: “2.5× your usual”.</li><li>The person’s own rule, quoted back.</li><li>The safe choice is the big button: hold it and check first.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="4">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-flight.webp?v=5" alt="Fare over limit: a ₹6,248 Delhi to Bengaluru fare handed back to the person to pay with their own PIN" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-blue"><i>05</i>Hand over</span>
+              <h3>Over the limit? It hands the pen back</h3>
+              <ul><li>“This one’s yours to pay”: a hand-over, not an error.</li><li>The gap is drawn: ₹6,248 against a ₹5,000 limit.</li><li>Never split. Details filled in, fare held, you pay by PIN.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="5">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-paid.webp?v=5" alt="Paid: ₹1,840 to City Power, with payment and bill status shown as two separate ticks" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-good"><i>06</i>Paid</span>
+              <h3>Two ticks, because there are two truths</h3>
+              <ul><li>“Approved by you, paid by your agent.”</li><li>Bank and biller tracked apart; no silent retries.</li><li>A way out: “Something’s wrong with this payment”.</li></ul>
+            </li>
+            <li class="pax-moment" data-m="6">
+              <div class="ip ip-inline"><img class="ip-screen" src="../assets/pax/s-stopped.webp?v=5" alt="Agent stopped: nothing was paid, one held fare released and a pending request cancelled" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+              <span class="rk-step-k p-stop"><i>07</i>Stop</span>
+              <h3>Stopping is instant, and says what it undid</h3>
+              <ul><li>A clear end state, with the time it happened.</li><li>What changed: nothing paid, a held fare released.</li><li>Harder to restart than to stop: turning it back on needs the PIN.</li></ul>
+            </li>
+          </ol>
         </div>
 
-        <div class="rk-sub reveal"><h3>Same fare, two outcomes</h3><p>Nothing in the screens is hard-coded. Raise the per-payment limit to ₹7,000 and the same flight becomes a one-tap approval. That’s the policy layer doing the work, not the AI.</p></div>
-        <div class="rk-flip reveal">
-          <figure><img src="../assets/pax/scr-flight.webp" alt="At a ₹5,000 limit the flight is handed back to the person" width="585" height="1140" loading="lazy" decoding="async" /><figcaption><b>Limit ₹5,000</b>Hand over</figcaption></figure>
-          <div class="mid"><span>→</span>same ₹6,248<br/>fare</div>
-          <figure><img src="../assets/pax/scr-flight7.webp" alt="At a ₹7,000 limit the same flight becomes a one-tap approval with ₹3,712 left" width="585" height="1140" loading="lazy" decoding="async" /><figcaption><b>Limit ₹7,000</b>Proceed</figcaption></figure>
+        <div class="rk-sub reveal"><h3>Same ₹6,248 fare, two outcomes</h3><p>Nothing is hard-coded. Raise the limit and the same flight becomes a one-tap approval. That’s the policy layer working, not the AI.</p></div>
+        <div class="pax-tabs pax-fare reveal" data-tabs>
+          <div class="pax-tablist" role="tablist" aria-label="Per-payment limit">
+            <button type="button" role="tab" id="fa-t0" aria-controls="fa-p0" aria-selected="true" tabindex="0">Limit ₹5,000</button>
+            <button type="button" role="tab" id="fa-t1" aria-controls="fa-p1" aria-selected="false" tabindex="-1">Limit ₹7,000</button>
+          </div>
+          <div class="pax-tabpanel" role="tabpanel" id="fa-p0" aria-labelledby="fa-t0">
+            <div class="ip ip-mid"><img class="ip-screen" src="../assets/pax/s-flight.webp?v=5" alt="At a ₹5,000 limit the flight is handed back to the person" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+            <div><b class="pax-out">Hand over</b><p>₹1,248 over the agent’s limit. It won’t split the fare to sneak under. It holds it for 20 minutes while you pay by PIN.</p></div>
+          </div>
+          <div class="pax-tabpanel" role="tabpanel" id="fa-p1" aria-labelledby="fa-t1" hidden>
+            <div class="ip ip-mid"><img class="ip-screen" src="../assets/pax/s-flight7.webp?v=5" alt="At a ₹7,000 limit the same flight becomes a one-tap approval with ₹3,712 left" width="804" height="1748" loading="lazy" decoding="async" /><img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" aria-hidden="true" loading="lazy" /></div>
+            <div><b class="pax-out">Proceed</b><p>Same fare, now inside your limit: one tap, and the agent books it. ₹3,712 of the month is left.</p></div>
+          </div>
         </div>
-
-        <div class="rk-sub reveal"><h3>The design system, in one breath</h3><p>Google Pay–inspired and Material 3 Expressive in spirit, with one strict idea: colour is never decoration, it’s the outcome.</p></div>
+        <details class="pax-more reveal"><summary>The app’s design system: colour as outcome, type, the agent’s mark</summary><div class="pax-more-body">
         <div class="rk-sw reveal">
-          <div><i><span style="background:#0b57d0"></span><span style="background:#d3e3fd"></span></i><p><b>Blue · act</b>Proceed and hand over. The colour of the tap.</p></div>
-          <div><i><span style="background:#7a5900"></span><span style="background:#ffdf99"></span></i><p><b>Amber · ask</b>A pause, not a problem. Also the colour of the line.</p></div>
-          <div><i><span style="background:#b3261e"></span><span style="background:#f9dedc"></span></i><p><b>Red · stop</b>Only for stopping and for what was refused.</p></div>
-          <div><i><span style="background:#146c2e"></span><span style="background:#c4eed0"></span></i><p><b>Green · done</b>Saved for when money has actually moved.</p></div>
+          <div><i><span style="background:#0b57d0"></span><span style="background:#d3e3fd"></span></i><p><b>Blue: act</b>Proceed and hand over. The colour of the tap.</p></div>
+          <div><i><span style="background:#7a5900"></span><span style="background:#ffdf99"></span></i><p><b>Amber: ask</b>A pause, not a problem. Also the colour of the line.</p></div>
+          <div><i><span style="background:#b3261e"></span><span style="background:#f9dedc"></span></i><p><b>Red: stop</b>Only for stopping and for what was refused.</p></div>
+          <div><i><span style="background:#146c2e"></span><span style="background:#c4eed0"></span></i><p><b>Green: done</b>Saved for when money has actually moved.</p></div>
         </div>
         <div class="rk-grid c3 reveal">
           <div class="rk-card"><div class="rk-type"><span class="a">₹1,840</span><span class="b">This bill is 2.5× your usual</span><span class="c">Roboto Flex: heavy for amounts and headlines, regular for everything else.</span></div></div>
-          <div class="rk-card"><h4>The agent’s mark</h4><div class="rk-badges"><svg width="56" height="56" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="#0b57d0"/></svg><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b57d0"/><circle cx="20" cy="15" r="6" fill="#fff"/><path d="M8 29h24" stroke="#ffdf99" stroke-width="3.5" stroke-linecap="round"/></svg></div><p>A scalloped “cookie” shape marks anything the agent did, so it’s never mistaken for the person. PAX’s own mark: the agent above its line.</p></div>
+          <div class="rk-card"><h4>The agent’s mark</h4><div class="rk-badges"><svg width="56" height="56" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="#0b57d0"/></svg><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#3B2BD9"/><rect x="10" y="66" width="80" height="14" rx="7" fill="currentColor"/></svg></div><p>A scalloped “cookie” shape marks anything the agent did, so it’s never mistaken for the person. PAX’s own mark: the agent above its line.</p></div>
           <div class="rk-card"><h4>Motion and access</h4><p>Only two hero moments move: the paid tick and the stop mark, both springy and both off with Reduce Motion. Targets are at least 48 px, amounts are written on buttons, and nothing relies on colour alone.</p></div>
         </div>
+        </div></details>
 
-        <!-- ============ 07 ============ -->
-        <header class="rk-ch reveal" id="s-try">
-          <p class="rk-ch-k"><span>07</span>Try it</p>
-          <h2 class="rk-ch-title">The whole flow, running here</h2>
-          <p class="rk-ch-intro">Tap through the phone. Beside it, the rule check shows which limit decided the outcome. Move the sliders and watch the same request flip between proceed, ask, hand over and stop.</p>
+        <!-- ============ 06 try it ============ -->
+        <header class="rk-ch pax-head reveal" id="s-try">
+          <p class="rk-ch-k"><span>06</span>Try it</p>
+          <h2 class="rk-ch-title">The whole flow, running here.</h2>
+          <p class="rk-ch-intro">Tap through the phone. Move the sliders and watch the same request flip between proceed, ask, hand over and stop.</p>
         </header>
         <div class="rk-live reveal">
           <iframe data-src="../prototypes/pax/index.html?embed#bill" title="PAX prototype with a live rule check" loading="lazy"></iframe>
         </div>
         <p class="rk-cap reveal">Invented data. <a href="../prototypes/pax/index.html" target="_blank" rel="noopener">Open the prototype in its own tab<span class="sr-only"> (new tab)</span></a>.</p>
 
-        <!-- ============ 08 ============ -->
-        <header class="rk-ch reveal" id="s-proof">
-          <p class="rk-ch-k"><span>08</span>Proof</p>
-          <h2 class="rk-ch-title">How I’ll know it works</h2>
-          <p class="rk-ch-intro">This is a concept, so there are no results yet. Here is what I’d measure, the pass marks I set before testing, and the failure cases the design has to survive.</p>
+        <!-- ============ 07 proof ============ -->
+        <header class="rk-ch pax-head reveal" id="s-proof">
+          <p class="rk-ch-k"><span>07</span>Proof</p>
+          <h2 class="rk-ch-title">How I’ll know it works.</h2>
+          <p class="rk-ch-intro">A concept, so no results yet. These are the pass marks I set before testing.</p>
           <span class="rk-planned">Planned, not yet measured</span>
         </header>
         <div class="rk-heart reveal">
@@ -574,7 +636,7 @@
           <div class="rk-card"><b class="big">6 of 8</b><p>pause before paying the seeded 2.5× bill</p></div>
           <div class="rk-card"><b class="big">8 of 8</b><p>find and use Stop without help. Anything less is a redesign.</p></div>
         </div>
-        <div class="rk-sub reveal"><h3>Twelve ways it can go wrong</h3><p>Designed for before the happy path was polished.</p></div>
+        <details class="pax-more reveal"><summary>Twelve ways it can go wrong, and the ten-week plan</summary><div class="pax-more-body">
         <div class="rk-table-wrap reveal"><table class="rk-table">
           <thead><tr><th scope="col">Failure</th><th scope="col">Outcome</th><th scope="col">What the person sees</th></tr></thead>
           <tbody>
@@ -600,20 +662,20 @@
           <li><small>Weeks 8–9</small><b>Test</b>12 failure cases</li>
           <li><small>Week 10</small><b>Share</b>Findings and a skill</li>
         </ol>
+        <p class="rk-cap reveal">Where it stands: the screens and the prototype are built. Checking the rules against the circular, the interviews and the tests come next.</p>
+        </div></details>
 
-        <!-- ============ 09 ============ -->
-        <header class="rk-ch reveal" id="s-next">
-          <p class="rk-ch-k"><span>09</span>Reflection</p>
-          <h2 class="rk-ch-title">What I’d keep, and what’s next</h2>
-        </header>
-        <ol class="rk-reflect reveal">
-          <li><b>The best friction is a sentence</b><span>“This bill is 2.5× your usual” does more than any warning icon. Most of the safety in this design is copy.</span></li>
-          <li><b>Design for the second reader</b><span>An agent reads the screen too. Typed values, signed IDs and fenced-off text became part of the UI, not a back-end detail.</span></li>
-          <li><b>Constraints were the brief</b><span>The ₹5,000 limit looked like a problem. It produced the hand-over, the best screen in the set.</span></li>
-          <li><b>Next</b><span>Check the limits against NPCI’s latest circulars, run eight interviews across the three personas, and turn the rules into an agent-payments skill in <a href="https://github.com/Sthitapragna-009/Critical_UX">Critical_UX</a>.</span></li>
+        <div class="rk-sub reveal"><h3>What I learned</h3></div>
+        <ol class="pax-notes reveal">
+          <li><span>01</span><div><b>The best friction is a sentence.</b><p>“This bill is 2.5× your usual” beats any warning icon.</p></div></li>
+          <li><span>02</span><div><b>Design for the second reader.</b><p>The agent reads the screen too: typed values, signed IDs, fenced-off text.</p></div></li>
+          <li><span>03</span><div><b>Constraints were the brief.</b><p>The ₹5,000 limit produced the hand-over, the best screen in the set.</p></div></li>
+          <li><span>04</span><div><b>Stopping beats starting.</b><p>One tap stops the agent. Turning it back on needs your PIN.</p></div></li>
         </ol>
+        <p class="pax-next reveal"><b>Next:</b> check the limits against NPCI’s latest circulars, run eight interviews across three personas, and turn the rules into an agent-payments skill in <a href="https://github.com/Sthitapragna-009/Critical_UX">Critical_UX</a>.</p>
 
         <p class="rk-credits">Unofficial concept: not a Google, Google Pay or NPCI product, and not affiliated with them. Inspired by Google Pay and Material 3 Expressive; no Google logos are used. Rules from NPCI circular OC-201B/2025-26 as summarised in <i>Designing for AI That Can Spend</i> by Rajat Patel (Molades); industry context from public announcements of Google AP2, Visa Intelligent Commerce, Mastercard Agent Pay and OpenAI/Stripe ACP. Screens, illustrations, diagrams and the prototype are my own; every person, biller and amount in them is invented.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -672,6 +734,73 @@
         const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "150% 0px" });
         io.observe(f);
       } else go();
+    })();
+    /* Reading progress, the chapter rail, the sticky phone and the hero tilt. */
+    (() => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const bar = document.querySelector(".pax-progress i");
+      const story = document.querySelector(".rk-story");
+      const onScroll = () => {
+        const r = story.getBoundingClientRect();
+        const p = Math.min(Math.max(-r.top / Math.max(1, r.height - innerHeight), 0), 1);
+        bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      };
+      addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+      const links = [...document.querySelectorAll(".pax-rail a")];
+      const heads = links.map((a) => document.querySelector(a.getAttribute("href")));
+      const io = new IntersectionObserver(() => {
+        let cur = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+        links.forEach((a, i) => a.toggleAttribute("aria-current", i === cur));
+      }, { rootMargin: "0px 0px -50% 0px", threshold: [0, 1] });
+      heads.forEach((h) => io.observe(h));
+      addEventListener("scroll", () => { let cur = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) cur = i; }); links.forEach((a, i) => a.toggleAttribute("aria-current", i === cur)); }, { passive: true });
+
+      const screens = [...document.querySelectorAll(".ip-stack .ip-screen")];
+      const moments = [...document.querySelectorAll(".pax-moment")];
+      const mo = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const m = +e.target.dataset.m;
+          moments.forEach((x) => x.classList.toggle("on", +x.dataset.m === m));
+          screens.forEach((x) => x.classList.toggle("on", +x.dataset.m === m));
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      moments.forEach((m) => mo.observe(m));
+
+      const stage = document.querySelector(".ip-stage");
+      if (stage && !reduce) {
+        stage.addEventListener("pointermove", (e) => {
+          const b = stage.getBoundingClientRect();
+          stage.style.setProperty("--tx", ((e.clientX - b.left) / b.width - 0.5).toFixed(3));
+          stage.style.setProperty("--ty", ((e.clientY - b.top) / b.height - 0.5).toFixed(3));
+        });
+        stage.addEventListener("pointerleave", () => { stage.style.setProperty("--tx", 0); stage.style.setProperty("--ty", 0); });
+      }
+    })();
+    /* Tabs: dead ends and the fare. Arrow keys move between tabs. */
+    document.querySelectorAll("[data-tabs]").forEach((box) => {
+      const tabs = [...box.querySelectorAll('[role="tab"]')];
+      const pick = (t) => {
+        tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => pick(t));
+        t.addEventListener("keydown", (e) => {
+          const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+        });
+      });
+    });
+  </script>
+  <script>
+    /* Tiles animate only while they are on screen. */
+    (() => {
+      const tiles = document.querySelectorAll(".pax-tiles li");
+      if (!("IntersectionObserver" in window)) { tiles.forEach((t) => t.classList.add("play")); return; }
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("play", e.isIntersecting)), { rootMargin: "0px 0px -10% 0px" });
+      tiles.forEach((t) => io.observe(t));
     })();
   </script>
 
