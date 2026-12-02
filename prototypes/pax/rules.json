@@ -1,0 +1,34 @@
+{
+  "_about": "PAX policy rules. These are checked by a fixed policy layer in the payments app, never by the AI. Limits follow NPCI's October 2025 UPI Circle circular for IoT/software profiles as summarised in 'Designing for AI That Can Spend' (Molades); verify against the circular before any real use.",
+  "limits": {
+    "perPaymentINR": 5000,
+    "perMonthINR": 15000,
+    "coolingPeriodHours": 24,
+    "coolingPeriodCapINR": 5000,
+    "maxAgentsPerApp": 5,
+    "autoRevokeAfterMonthsUnused": 6,
+    "paymentTypes": ["P2M"],
+    "debitNeedsExplicitUserAction": true
+  },
+  "askWhen": {
+    "billOverAverageMultiple": 1.5,
+    "priceChangedSinceFound": true,
+    "newMerchant": true,
+    "bookingDetailsChanged": true
+  },
+  "outcomes": {
+    "proceed": "Ready for one-tap approval",
+    "ask": "Ask the person first",
+    "handover": "Hand the payment back to the person",
+    "stop": "Stop: outside the rules"
+  },
+  "order": ["stop", "handover", "ask", "proceed"],
+  "agent": {
+    "name": "Trip & Bills agent",
+    "maker": "Sample AI Co.",
+    "billers": ["City Power", "Jal Board"],
+    "bookingSites": ["FlyRight Travel"],
+    "spentThisMonthINR": 5040,
+    "activeUntil": "19 Feb 2027"
+  }
+}

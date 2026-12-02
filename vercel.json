@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/projects/rekha.html", "destination": "/projects/pax.html", "permanent": true },
+    { "source": "/projects/rekha", "destination": "/projects/pax.html", "permanent": true },
+    { "source": "/projects/pax", "destination": "/projects/pax.html", "permanent": false },
+    { "source": "/prototypes/rekha/:path*", "destination": "/prototypes/pax/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

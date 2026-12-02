@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAX prototype | Sthitapragna Kollepara</title>
+<meta name="description" content="Clickable prototype: AI agent payments on UPI with limits, explanations, one-tap approval, stop and history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a shipped-looking payments app beside the rules that drive it
+   IDEA a lab bench: the phone on the left of the bench, the policy layer's readout beside it
+   PICTURE the phone running the agent flows; the rule check reacts as limits are changed
+   COLOUR Google Pay-inspired: white, blue #0B57D0 to act, amber to ask, red to stop, green when done
+   TYPE Roboto Flex throughout, emphasised weights for amounts
+   LAYOUT laptop: moments, phone, rules; phone width: phone, moments row, rules */
+:root{color-scheme:light;--blue:#0B57D0;--blueD:#0842A0;--blueC:#D3E3FD;--ink:#1F1F1F;--ink2:#444746;--surf:#F0F4F9;--line:#C4C7C5;--bg:#FFFFFF;--good:#146C2E;--goodC:#C4EED0;--ask:#7A5900;--askC:#FFDF99;--askS:#FFF4D6;--stop:#B3261E;--stopC:#F9DEDC}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Roboto Flex',Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+.top p{margin:0;color:var(--ink2);font-size:14px;flex:1 1 320px}
+.stage{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,220px) 390px minmax(0,1fr);gap:28px;align-items:start}
+.moments h2,.rules h2{font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 10px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mlist button{width:100%;min-height:48px;text-align:left;padding:10px 14px;border-radius:24px;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mlist button[aria-current=true]{background:var(--blueC);border-color:var(--blue);font-weight:600}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.phone{width:390px;max-width:100%;height:820px;border-radius:44px;background:#fff;border:10px solid #1F1F1F;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -28px #0006}
+.scr{flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.hdr{display:flex;align-items:center;gap:10px;min-height:44px}
+.back{width:44px;height:44px;border-radius:22px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink)}
+.kick{font-size:14px;color:var(--ink2)}
+.h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.card{border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.tile{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.row{display:flex;align-items:center;gap:12px}
+.sub{font-size:13px;color:var(--ink2)}
+.amt{font-size:48px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.chip{font-size:13px;font-weight:600;border-radius:12px;padding:4px 10px;white-space:nowrap}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:34px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:10px;border-radius:5px}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.btns{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.pri,.sec,.ton,.red{min-height:54px;border-radius:28px;border:0;font-size:16px;font-weight:700}
+.pri{background:var(--blue);color:#fff}
+.sec{background:#fff;border:1px solid #747775;color:var(--blue);font-weight:600;min-height:48px}
+.ton{background:var(--blueC);color:var(--blueD);font-weight:600;min-height:48px}
+.red{background:var(--stop);color:#fff}
+.fine{font-size:13px;color:var(--ink2);text-align:center;margin:0}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.meter{height:10px;border-radius:5px;background:#fff;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E3E3E3;font-size:15px}
+.list li:last-child{border:0}
+.rules{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.verdict{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.scale span{font-size:13px;text-align:center;padding:8px 4px;border-radius:14px;background:var(--surf);color:var(--ink2)}
+.scale span.on{color:#fff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 6px 9px 0;border-bottom:1px solid #E3E3E3;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.res{font-weight:700;white-space:nowrap}
+.tune{background:var(--surf);border-radius:20px;padding:14px;display:grid;gap:12px}
+.tune label{display:grid;gap:6px;font-size:14px}
+.tune output{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.note{font-size:13px;color:var(--ink2);margin:0}
+@keyframes pop{0%{transform:scale(.6) rotate(-20deg);opacity:0}60%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none}}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:1080px){.stage{grid-template-columns:390px minmax(0,1fr)}.moments{grid-column:1/-1}.mlist{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto;height:760px}.mlist{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.mlist li{flex:none;scroll-snap-align:start}.mlist button{width:auto}}
+/* PAX chrome around the phone (the phone keeps the app look) */
+.top,.moments,.rules{font-family:'Schibsted Grotesk',system-ui,Arial,sans-serif;color:#141414}
+.brand{letter-spacing:-.03em;font-weight:700}
+.moments h2,.rules h2{text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:12px;color:#3A3A3A}
+.mlist button{border:0;background:#F2F2F2;font-weight:500}
+.mlist button[aria-current=true]{background:#3B2BD9;border-color:#3B2BD9;color:#fff;font-weight:600}
+.rules{background:#F2F2F2;border:0}
+.verdict{font-weight:600;letter-spacing:-.03em}
+.scale span{background:#fff}
+.tune{background:#fff}
+.rules .sec{border:2px solid #141414;color:#141414;font-weight:600}
+.rules input[type=range]{accent-color:#3B2BD9}
+.rules table th{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:700}
+html.embed .top{display:none}html.embed body{background:var(--bg)}html.embed .stage{padding-top:8px}
+/* ?bare: just the screen, sized for an iPhone 18 Pro frame (402 x 874 pt) */
+html.bare body{background:#fff}html.bare .top,html.bare .moments,html.bare .rules{display:none}html.bare .stage{display:block;padding:0;max-width:none}html.bare .phone{position:relative;width:402px;height:874px;border:0;border-radius:0;box-shadow:none;margin:0}html.bare .scr{padding-top:60px}html.bare .phone::before{content:'9:41';position:absolute;left:44px;top:17px;font:600 16px/1 'Roboto Flex',system-ui,sans-serif;color:#1F1F1F}
+html.solo body{background:transparent}html.solo .top,html.solo .moments,html.solo .rules{display:none}html.solo .stage{display:block;padding:0;max-width:none}html.solo .phone{box-shadow:none;margin:0}
+</style>
+<script>{const q=new URLSearchParams(location.search);if(q.has('embed'))document.documentElement.classList.add('embed');if(q.has('solo'))document.documentElement.classList.add('solo');if(q.has('bare'))document.documentElement.classList.add('bare')}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../projects/pax.html"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#3B2BD9"/><rect x="10" y="66" width="80" height="14" rx="7" fill="#141414"/></svg>PAX</a>
+  <p>Tap through the phone. Change the limits on the right and watch the same request flip between proceed, ask, hand over and stop. Unofficial concept in a Google Pay–inspired style; sample data.</p>
+</header>
+<main class="stage">
+  <nav class="moments" aria-label="Moments">
+    <h2>Moments</h2>
+    <ol class="mlist" id="mlist"></ol>
+  </nav>
+  <div class="phone" aria-label="Phone prototype"><div class="scr" id="scr" aria-live="polite"></div></div>
+  <aside class="rules" aria-label="Rule check">
+    <div><h2>Rule check, by the app's policy layer</h2><p class="verdict" id="verdict"></p></div>
+    <div class="scale" id="scale"></div>
+    <div id="table"></div>
+    <div class="tune">
+      <label for="lim"><span>Per-payment limit: <output id="limO"></output></span><input type="range" id="lim" min="1000" max="10000" step="250"></label>
+      <label for="mul"><span>Ask when a bill is over <output id="mulO"></output> the average</span><input type="range" id="mul" min="1.2" max="3" step="0.1"></label>
+      <button class="sec" id="reset" type="button">Reset to NPCI limits</button>
+    </div>
+    <p class="note" id="foot"></p>
+  </aside>
+</main>
+<script>
+{
+const DEF={limits:{perPaymentINR:5000,perMonthINR:15000},askWhen:{billOverAverageMultiple:1.5},agent:{name:'Trip & Bills agent',maker:'Sample AI Co.',billers:['City Power','Jal Board'],bookingSites:['FlyRight Travel'],spentThisMonthINR:5040,activeUntil:'19 Feb 2027'}};
+let R=JSON.parse(JSON.stringify(DEF));
+const base={per:5000,mul:1.5};
+const REQ={
+  bill:{kind:'bill',merchant:'City Power',tile:'CP',what:'Electricity, CA 4410 2291',amount:1840,hist:[['Sep',1650],['Oct',1910],['Nov',1720]],due:'8 Dec'},
+  spike:{kind:'bill',merchant:'City Power',tile:'CP',what:'Electricity, CA 4410 2291',amount:4380,hist:[['Sep',1650],['Oct',1910],['Nov',1720]],due:'8 Dec'},
+  flight:{kind:'booking',merchant:'FlyRight Travel',tile:'FR',from:'DEL',to:'BLR',when:'Sun 14 Dec, 07:10 → 09:55',pax:'1 adult, A. Rao',amount:6248,fees:612,quoted:6248}
+};
+const M=[
+  {id:'link',label:'Link an agent',c:'var(--blue)'},
+  {id:'home',label:'Agent home',c:'var(--blue)'},
+  {id:'bill',label:'Bill ready',c:'var(--blue)'},
+  {id:'spike',label:'Bill looks high',c:'var(--ask)'},
+  {id:'flight',label:'Fare over limit',c:'var(--blue)'},
+  {id:'paid',label:'Paid',c:'var(--good)'},
+  {id:'stopped',label:'Stop the agent',c:'var(--stop)'}
+];
+const st={m:'bill',paid:'bill',by:'agent',stopped:false,note:''};
+const OUT={proceed:['Ready for one-tap approval','Proceed','var(--blue)'],ask:['Ask the person first','Ask','var(--ask)'],handover:['Hand the payment back','Hand over','var(--blue)'],stop:['Stop: outside the rules','Stop','var(--stop)']};
+const ORDER=['stop','handover','ask','proceed'];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const avg=h=>h.reduce((a,b)=>a+b[1],0)/h.length;
+const $=id=>document.getElementById(id);
+const badge=(s,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="${fill||'#0B57D0'}"/></svg>`;
+const back=`<button class="back" data-go="home" aria-label="Back to agent home"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+
+function check(q){
+  const L=R.limits,A=R.agent,rows=[];
+  const list=q.kind==='bill'?A.billers:A.bookingSites;
+  rows.push(['Merchant',q.kind==='bill'?'Saved billers':'Approved sites',q.merchant,list.includes(q.merchant)?'proceed':'stop']);
+  rows.push(['Per payment','Up to '+inr(L.perPaymentINR),inr(q.amount),q.amount<=L.perPaymentINR?'proceed':'handover']);
+  const after=A.spentThisMonthINR+q.amount;
+  rows.push(['This month','Up to '+inr(L.perMonthINR),inr(after)+' after',after<=L.perMonthINR?'proceed':'stop']);
+  if(q.kind==='bill'){const a=avg(q.hist),x=q.amount/a;rows.push(['Usual amount','Under '+R.askWhen.billOverAverageMultiple.toFixed(1)+'× average',x.toFixed(1)+'× of '+inr(a),x<=R.askWhen.billOverAverageMultiple?'proceed':'ask'])}
+  else{const d=q.amount-q.quoted;rows.push(['Price since found','Unchanged',d?'+'+inr(d):'Unchanged',d?'ask':'proceed'])}
+  rows.push(['Permission','Active until '+A.activeUntil,'Active','proceed']);
+  return{rows,out:ORDER.find(o=>rows.some(r=>r[3]===o))};
+}
+function bars(q,hi){
+  const all=[...q.hist,['Dec',q.amount]],mx=Math.max(...all.map(a=>a[1]));
+  return `<div class="bars">${all.map((a,i)=>{const last=i===all.length-1;return `<div class="bar"${last?' style="font-weight:700"':''}><span>${a[0]}</span><i style="width:${Math.round(a[1]/mx*100)}%;background:${last?(hi?'var(--ask)':'var(--blue)'):(hi?'#D9C38A':'var(--line)')}"></i><em>${inr(a[1])}</em></div>`}).join('')}</div>`;
+}
+function left(q){return inr(R.limits.perMonthINR-R.agent.spentThisMonthINR-q.amount)}
+function trip(q,border){return `<section class="card" style="border:1px solid var(--line)"><div class="row"><span class="tile" style="background:var(--blueC);color:var(--blueD)">${q.tile}</span><span><strong>${q.merchant}</strong><div class="sub">Non-stop, 2h 45m</div></span></div><div class="row" style="font-size:30px;font-weight:800"><span>${q.from}</span><i style="flex:1;height:2px;background:var(--line)"></i><span>${q.to}</span></div><div class="line" style="color:var(--ink2)"><span>${q.when}</span></div><div class="sub">${q.pax}</div><div class="row" style="align-items:baseline"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em">${inr(q.amount)}</span><span class="sub">incl. ${inr(q.fees)} taxes and fees</span></div></section>`}
+
+function scrRequest(id){
+  const q=REQ[id],c=check(q),o=c.out;
+  if(o==='proceed'){
+    const body=q.kind==='bill'?`<section class="card" style="background:var(--surf)"><div class="row"><span class="tile" style="background:var(--blueC);color:var(--blueD)">${q.tile}</span><span><strong>${q.merchant}</strong><div class="sub">${q.what}</div></span></div><div class="row" style="flex-wrap:wrap"><span class="amt">${inr(q.amount)}</span><span class="chip" style="background:#fff;color:var(--ink2)">Due ${q.due}</span></div><span class="sub">In your usual range</span>${bars(q,false)}</section><div style="font-size:14px"><strong>Why now:</strong> due in 7 days and close to your last three bills.</div>`:`${trip(q)}<div style="font-size:14px"><strong>Why this fare:</strong> cheapest non-stop on the date you asked for.</div>`;
+    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent prepared a payment</span></div>${body}<div class="line" style="padding:12px 14px;border:1px solid var(--line);border-radius:16px"><span style="color:var(--ink2)">Rule used: ${q.kind==='bill'?'saved billers':'approved sites'}, up to ${inr(R.limits.perPaymentINR)}</span><strong style="white-space:nowrap">${left(q)} left</strong></div><div class="btns"><button class="pri" data-pay="${id}">Pay ${inr(q.amount)}</button><button class="sec" data-go="home">Not now</button><p class="fine">One tap pays. Your agent can’t pay without it.</p></div>`;
+  }
+  if(o==='ask'){
+    const a=avg(q.hist);
+    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent paused before paying</span></div><h1 class="h1">This bill is ${(q.amount/a).toFixed(1)}× your usual</h1><section class="card" style="background:var(--askS)"><div class="row"><span class="tile" style="background:var(--askC);color:#5C4300">${q.tile}</span><span style="flex:1"><strong>${q.merchant}</strong><div class="sub" style="color:#5C4300">Due ${q.due}</div></span><span style="font-size:26px;font-weight:800">${inr(q.amount)}</span></div>${bars(q,true)}<span style="font-size:14px;color:#3D2D00">Your rule: ask me when a bill is over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× the average (${inr(a)}).</span></section><div style="font-size:14px"><strong>Worth checking:</strong> a meter reading, a back charge, or the wrong account.</div><div class="btns"><button class="pri" data-go="home">Hold it, I’ll check first</button><button class="ton" data-pay="${id}">Pay ${inr(q.amount)} anyway</button></div>`;
+  }
+  if(o==='handover'){
+    const over=q.amount-R.limits.perPaymentINR,pct=Math.round(R.limits.perPaymentINR/q.amount*100);
+    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent found a fare</span></div><h1 class="h1">This one’s yours to pay</h1>${trip(q)}<section class="card" style="background:var(--blueC);border-radius:24px;color:#041E49"><strong>Your agent can pay up to ${inr(R.limits.perPaymentINR)} at a time</strong><div class="meter"><i style="width:${pct}%"></i></div><div class="line" style="font-size:13px"><span>Agent limit ${inr(R.limits.perPaymentINR)}</span><span>${inr(over)} over</span></div><span style="font-size:14px">It won’t split this into smaller payments. The details are filled in; you pay with your UPI PIN.</span></section><div class="btns"><button class="pri" data-payself="${id}">Pay ${inr(q.amount)} myself</button><button class="sec" data-go="home">Not now</button><p class="fine">Fare held for 20 minutes. Won’t count toward the agent’s budget.</p></div>`;
+  }
+  return `<div class="hdr">${back}<span class="kick">Your agent stopped</span></div><h1 class="h1">Not allowed by your rules</h1><section class="card" style="background:var(--stopC);color:#410E0B">This would take the agent past its monthly limit or to a merchant you haven’t approved. Nothing was paid.</section><div class="btns"><button class="pri" data-go="home">Back to agent</button></div>`;
+}
+function scrHome(){
+  const A=R.agent,pct=Math.round(A.spentThisMonthINR/R.limits.perMonthINR*100);
+  return `<div class="hdr"><button class="back" data-go="link" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong style="font-size:22px;font-weight:500;flex:1">AI agents <span style="font-size:13px;font-weight:700;color:var(--blue);background:var(--blueC);border-radius:10px;padding:2px 8px;vertical-align:middle">PAX</span></strong><span class="sub">UPI Circle</span></div><section class="card" style="background:var(--blueC)"><div class="row">${badge(48)}<span style="flex:1"><strong style="font-size:18px">${A.name}</strong><div class="sub" style="color:#303030">By ${A.maker}, linked 21 Nov</div></span>${st.stopped?'<span class="chip" style="background:var(--stopC);color:#410E0B">Stopped</span>':'<span class="chip" style="background:#fff;color:var(--blueD)">Active</span>'}</div><div class="line"><span>Spent this month</span><strong>${inr(A.spentThisMonthINR)} of ${inr(R.limits.perMonthINR)}</strong></div><div class="meter"><i style="width:${pct}%"></i></div><span class="sub" style="color:#303030">Up to ${inr(R.limits.perPaymentINR)} a payment, ends ${A.activeUntil}</span></section><strong style="font-size:16px">Waiting for you</strong>${st.stopped?'<p class="sub" style="margin:0">Nothing waiting. Your agent is stopped and can’t start anything new.</p>':`<button class="sec" data-go="bill" style="display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:20px;color:var(--ink);min-height:64px"><span class="tile" style="background:var(--blueC);color:var(--blueD)">CP</span><span style="flex:1"><strong>City Power bill ready</strong><div class="sub">₹1,840, due 8 Dec</div></span><span class="chip" style="background:var(--blue);color:#fff">Review</span></button><button class="sec" data-go="flight" style="display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:20px;color:var(--ink);min-height:64px"><span class="tile" style="background:var(--blueC);color:var(--blueD)">FR</span><span style="flex:1"><strong>Fare found: DEL → BLR</strong><div class="sub">₹6,248 over the limit: yours to pay</div></span></button>`}<strong style="font-size:16px">What it did</strong><ul class="list"><li><span>Paid Jal Board<div class="sub">28 Nov, rule: saved billers</div></span><strong>₹620</strong></li><li><span>Booked DEL → BOM<div class="sub">24 Nov, you approved</div></span><strong>₹4,420</strong></li><li><span>Asked before paying<div class="sub">22 Nov, bill 2.5× usual</div></span><span class="chip" style="background:var(--askC);color:var(--ask);align-self:center">Asked</span></li></ul><div class="btns">${st.stopped?'<button class="pri" data-resume>Turn back on (needs UPI PIN)</button><p class="fine">Stopping took one tap. Restarting needs your PIN.</p>':'<button class="red" data-go="stopped">Stop agent now</button><p class="fine">Cancels anything pending. Nothing is paid after this.</p>'}</div>`;
+}
+function scrLink(){
+  const L=R.limits,A=R.agent;
+  return `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:10px">${badge(64)}<h1 class="h1" style="font-size:25px">Let ${A.name} pay for you?</h1><span class="sub">Made by ${A.maker}, from UPI account ••4417</span></div><section class="card" style="background:var(--surf)"><strong>It can</strong><div style="font-size:14px">Pay bills from <b>${A.billers.join('</b> and <b>')}</b></div><div style="font-size:14px">Book on <b>${A.bookingSites.join(', ')}</b></div></section><section class="card" style="border:1px solid var(--line)"><strong>Up to</strong><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:var(--blueC);border-radius:18px;padding:12px"><div style="font-size:22px;font-weight:800">${inr(L.perPaymentINR)}</div><div class="sub">a payment</div></div><div style="background:var(--blueC);border-radius:18px;padding:12px"><div style="font-size:22px;font-weight:800">${inr(L.perMonthINR)}</div><div class="sub">a month</div></div></div><span class="sub">First 24 hours: up to ₹5,000 in total.</span></section><section class="card" style="background:var(--askS);color:#3D2D00"><strong>It will ask you first when</strong><ul style="margin:0;padding-left:18px;font-size:14px"><li>a bill is over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× your usual</li><li>a price changes after it was found</li><li>it wants a new biller or site</li></ul></section><div class="btns"><p class="fine">Keep both phones close. You’ll confirm with your UPI PIN.</p><button class="pri" data-go="home">Link with UPI PIN</button></div>`;
+}
+function scrPaid(){
+  const q=REQ[st.paid],trip=q.kind==='booking';
+  return `<div class="hdr">${back}<span class="kick">${st.by==='you'?'Paid by you, outside the agent':'Approved by you, paid by your agent'}</span></div><section class="card" style="background:var(--goodC);align-items:center;text-align:center;padding:26px 18px"><svg class="pop" width="96" height="96" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="#146C2E"/><path d="M17 26.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="amt" style="color:#072711">${inr(q.amount)}</span><span style="color:#0F5223">Paid to ${q.merchant}, UPI ref 6021 8841 3307</span></section><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="card" style="background:var(--surf);padding:14px;gap:2px;border-radius:20px"><span class="sub">Payment (bank)</span><strong style="color:var(--good)">Successful</strong></div><div class="card" style="background:var(--surf);padding:14px;gap:2px;border-radius:20px"><span class="sub">${trip?'Booking':'Bill'}</span><strong style="color:var(--good)">${trip?'Ticket issued':'Marked paid'}</strong></div></div><p style="margin:0;font-size:14px;color:var(--ink2)">Payment and ${trip?'booking':'bill'} status are tracked separately. If the bank is slow, the agent waits. It never tries again on its own.</p><div class="btns"><button class="pri" data-go="home">Done</button><button class="sec" type="button" data-note="dispute">Something’s wrong with this payment</button>${st.note==='dispute'?'<p class="fine" role="status">This opens your bank’s dispute route. It isn’t built in this prototype.</p>':''}</div>`;
+}
+function scrStopped(){
+  return `<div class="hdr">${back}<span class="kick">${R.agent.name}</span></div><section class="card" style="background:var(--stopC);align-items:center;text-align:center;padding:30px 18px"><svg width="88" height="88" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#B3261E"/><rect x="32" y="32" width="32" height="32" rx="8" fill="#fff"/></svg><h1 class="h1" style="color:#410E0B">Agent stopped</h1><span style="color:#601410;font-size:14px">Stopped at 00:31 on 1 Dec</span></section><ul class="list"><li>Nothing was paid</li><li>1 held fare released (DEL → BLR)</li><li>City Power request cancelled</li></ul><p style="margin:0;font-size:14px;color:var(--ink2)">Rules and history are kept so you can see what it did. It can’t start anything new until you turn it back on.</p><div class="btns"><button class="pri" data-go="home">Done</button><button class="sec" data-resume>Turn back on (needs UPI PIN)</button></div>`;
+}
+
+function panel(){
+  const q=REQ[st.m==='paid'?st.paid:st.m];
+  if(!q||st.m==='stopped'||st.m==='link'||st.m==='home'){
+    const off=st.m==='stopped'||(st.m==='home'&&st.stopped);
+    $('verdict').textContent=off?'Stopped: nothing new can start':st.m==='link'?'Setting the rules':'Agent active, 2 items waiting';
+    $('scale').innerHTML=Object.values(OUT).map(o=>`<span class="${off&&o[1]==='Stop'?'on':''}" style="${off&&o[1]==='Stop'?'background:'+o[2]:''}">${o[1]}</span>`).join('');
+    $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Setting</th></tr></thead><tbody><tr><td>Per payment</td><td class="n">Up to ${inr(R.limits.perPaymentINR)}</td></tr><tr><td>Per month</td><td class="n">Up to ${inr(R.limits.perMonthINR)}</td></tr><tr><td>Merchants</td><td>${[...R.agent.billers,...R.agent.bookingSites].join(', ')}</td></tr><tr><td>Ask when</td><td>Bill over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× average; price changes</td></tr><tr><td>Expires</td><td>${R.agent.activeUntil}, or 6 months unused</td></tr></tbody></table>`;
+    $('foot').textContent='Only the account holder can change these, with a UPI PIN. The agent cannot edit its own rules.';
+    return;
+  }
+  const c=check(q),o=OUT[c.out];
+  $('verdict').textContent=st.m==='paid'?(st.by==='you'?'Paid by the person, outside the agent':'Approved, then paid'):o[0];
+  $('scale').innerHTML=Object.entries(OUT).map(([k,v])=>`<span class="${k===c.out?'on':''}" style="${k===c.out?'background:'+v[2]:''}">${v[1]}</span>`).join('');
+  $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Limit</th><th>This request</th><th>Result</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="res" style="color:${OUT[r[3]][2]}">${OUT[r[3]][1]}</td></tr>`).join('')}</tbody></table>`;
+  $('foot').textContent='Checked before anything reaches UPI, in the order stop, hand over, ask, proceed. The AI can recommend; it cannot change these rules.';
+}
+function render(){
+  const s=st.m;
+  $('scr').innerHTML=s==='home'?scrHome():s==='link'?scrLink():s==='paid'?scrPaid():s==='stopped'?scrStopped():scrRequest(s);
+  $('scr').scrollTop=0;
+  $('mlist').innerHTML=M.map(m=>`<li><button data-go="${m.id}" aria-current="${m.id===s}"><span>${m.label}</span><span class="dot" style="background:${m.c}"></span></button></li>`).join('');
+  $('lim').value=R.limits.perPaymentINR;$('limO').textContent=inr(R.limits.perPaymentINR);
+  $('mul').value=R.askWhen.billOverAverageMultiple;$('mulO').textContent=R.askWhen.billOverAverageMultiple.toFixed(1)+'×';
+  panel();
+  try{if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s)}catch(e){}
+}
+function go(id,fromTour){if(M.some(m=>m.id===id)){st.m=id;st.note='';if(id==='paid'){st.by='agent'}if(id==='stopped')st.stopped=true;if(fromTour&&id!=='home'&&id!=='stopped')st.stopped=false;render()}}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,!!g.closest('#mlist'));return}
+  if(e.target.closest('[data-resume]')){st.stopped=false;st.m='home';st.note='';render();return}
+  const n=e.target.closest('[data-note]');if(n){st.note=n.dataset.note;const y=$('scr').scrollTop;render();$('scr').scrollTop=y;return}
+  const p=e.target.closest('[data-pay]');if(p){st.paid=p.dataset.pay;st.by='agent';st.m='paid';render();return}
+  const y=e.target.closest('[data-payself]');if(y){st.paid=y.dataset.payself;st.by='you';st.m='paid';render()}
+});
+$('lim').addEventListener('input',e=>{R.limits.perPaymentINR=+e.target.value;render()});
+$('mul').addEventListener('input',e=>{R.askWhen.billOverAverageMultiple=+e.target.value;render()});
+$('reset').addEventListener('click',()=>{R.limits.perPaymentINR=base.per;R.askWhen.billOverAverageMultiple=base.mul;render()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.m)go(h)});
+/* ?lim=7000 opens with a different per-payment limit (used to capture the 'same fare, two outcomes' still) */
+const limQ=+new URLSearchParams(location.search).get('lim');const useLim=()=>{if(limQ>=1000&&limQ<=10000)R.limits.perPaymentINR=limQ};useLim();
+fetch('rules.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.limits){R=j;base.per=j.limits.perPaymentINR;base.mul=j.askWhen.billOverAverageMultiple;useLim();render()}}).catch(()=>{});
+const h=location.hash.slice(1);if(M.some(m=>m.id===h))st.m=h;
+render();
+}
+</script>
+</body>
+</html>
