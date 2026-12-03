@@ -437,8 +437,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+  /* Coming back in is slow and soft; going away is quicker. */
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease),
+              transform 0.6s var(--ease);
   border-bottom: 1px solid transparent;
+}
+
+/* Hidden while the page scrolls down (script.js, "Sticky nav state"). */
+.nav.is-hidden {
+  transform: translateY(-100%);
+  transition-duration: 0.4s, 0.4s, 0.35s;
 }
 
 .nav.is-stuck {
@@ -749,6 +757,163 @@ html.theme-switching .theme-switch-knob {
 }
 
 /* ============================================================
+   PHONE LAYOUTS (script.js, "Phone layouts")
+   Wide case-study content, made to read at phone width.
+   ============================================================ */
+
+@media (max-width: 720px) {
+  /* Tables: one card per row, each value under its column's name. */
+  table.table-stack,
+  .table-stack thead,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack th,
+  .table-stack td { display: block; width: auto !important; max-width: none !important; }
+  table.table-stack { min-width: 0 !important; }
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Headers that carry a description stay, as a key above the cards. */
+  .table-stack thead:has(small) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .table-stack thead:has(small) th { margin-bottom: 0.6rem; }
+  .table-stack thead:has(small) small { display: block; margin-top: 0.15rem; font-weight: 400; }
+  .table-stack tbody tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .table-stack tbody tr:first-child { padding-top: 0; }
+  .table-stack tbody tr:last-child { border-bottom: 0; }
+  .table-stack th,
+  .table-stack td { padding: 0 !important; border: 0 !important; text-align: left !important; }
+  .table-stack tbody th { margin-bottom: 0.25rem; font-weight: 700; color: var(--ink); }
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin: 0.7rem 0 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-faint);
+  }
+  /* A row's first cell is its title, unless the row has its own header. */
+  .table-stack tbody td:first-child[data-label]::before { display: none; }
+  .table-stack tbody td:first-child { font-weight: 700; color: var(--ink); }
+
+  /* Timelines: one column, day by day, the mood curve on top. */
+  main .kqt-scroll { overflow: visible; }
+  main .kqt-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  main .kqt-guide,
+  main .kqt-date.is-orphan { display: none; }
+  main .kqt-date {
+    margin-top: 0.9rem;
+    padding: 0;
+    text-align: left;
+    font-weight: 600;
+  }
+  main .kqt-date[data-range]::after { content: " " attr(data-range); }
+  main .kqt-bar { align-self: flex-start; }
+  main .kqt-list { margin-top: 0.2rem; }
+  main .kqt-strip { order: -1; margin-bottom: 0.4rem; }
+
+  /* Step flows (H2o .fl-track, Paraga .pg-fl-track): top to bottom, each
+     step's marker on the left and the line running down between them. */
+  main .fl-scroll,
+  main .pg-scroll:has(> .pg-fl-track) { overflow: visible; }
+  main .fl-track,
+  main .pg-fl-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-width: 0 !important;
+  }
+  main .fl-track::before {
+    top: 1.4rem;
+    bottom: 1.4rem;
+    left: calc(1.4rem - 1.5px);
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: linear-gradient(180deg, #cbf848, #2f6bff);
+  }
+  main .fl-step {
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    align-items: start;
+    justify-items: start;
+    text-align: left;
+    padding-bottom: 1.2rem;
+  }
+  main .fl-step:last-child { padding-bottom: 0; }
+  main .fl-step > * { grid-column: 2; }
+  main .fl-step > .fl-dot { grid-column: 1; grid-row: 1 / span 5; margin-bottom: 0; }
+  main .fl-step:not(:last-child)::after { display: none; }
+  main .fl-opts { justify-content: flex-start; }
+  main .pg-fl-track li {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    column-gap: 0.8rem;
+    row-gap: 0.15rem;
+    padding: 0 0 1.1rem;
+  }
+  main .pg-fl-track li > * { grid-column: 2; }
+  main .pg-fl-track li > .pg-fl-dot { grid-column: 1; grid-row: 1 / span 4; }
+  main .pg-fl-track li:not(:last-child)::before {
+    top: 2.6rem;
+    bottom: 0.2rem;
+    left: 1.2rem;
+    right: auto;
+    border-top: 0;
+    border-left: 1.5px dashed rgba(246, 193, 14, 0.5);
+  }
+
+  /* Charts, blueprints and screen rows that still scroll sideways. */
+  .wide-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-dim);
+    transition: opacity 0.3s var(--ease);
+  }
+  .wide-hint.is-swiped { opacity: 0.45; }
+  .wide-hint svg { animation: wideNudge 1.8s var(--ease) infinite; }
+  .is-wide {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .is-wide.is-at-end { -webkit-mask-image: none; mask-image: none; }
+}
+
+@keyframes wideNudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  30% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wide-hint svg { animation: none; }
+}
+
+/* ============================================================
    HERO
    ============================================================ */
 
@@ -1006,6 +1171,48 @@ html.theme-switching .theme-switch-knob {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
+}
+
+/* Who, what, proof, then the way in: the statement and buttons on the
+   left, three facts on the right. */
+.hero-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "role      facts"
+    "statement facts"
+    "proof     facts";
+  align-items: end;
+  row-gap: 0.9rem;
+}
+.hero-role {
+  grid-area: role;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+.hero-statement { grid-area: statement; }
+.hero-proof { grid-area: proof; margin-top: 0.6rem; }
+.hero-facts {
+  grid-area: facts;
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-facts li {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+@media (max-width: 760px) {
+  .hero-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "role" "statement" "facts" "proof";
+  }
 }
 
 /* Big textured scroll arrow: the sand gradient plus a noise tile, both
@@ -1618,6 +1825,18 @@ html.theme-switching .theme-switch-knob {
   --card-arrow:  #c9c3ff;
 }
 
+/* PAX: near-black with the indigo light and lilac of its dark-mode screen. */
+.project[data-accent="pax"] {
+  --glass-near:  rgba(91, 76, 240, 0.55);
+  --glass-far:   rgba(140, 130, 255, 0.34);
+  --glass-mid:   rgba(20, 18, 40, 0.88);
+  --glass-deep:  rgba(10, 10, 12, 0.95);
+  --glass-body:  rgba(18, 16, 34, 0.92);
+  --glass-base:  rgba(43, 32, 160, 0.9);
+  --glass-spark: rgba(182, 173, 255, 0.3);
+  --card-arrow:  #b6adff;
+}
+
 /* AeroForm 009: walnut body with the orange control dial's glow. */
 .project[data-accent="aeroform"] {
   --glass-near:  rgba(212, 128, 49, 0.55);
@@ -1817,10 +2036,69 @@ html.theme-switching .theme-switch-knob {
 .project-status,
 .tag { transition: color 0.45s var(--ease); }
 
-.work-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+/* Featured cards lead: role, proof and year above the title. */
+.project-body .project-meta:first-child {
+  margin: 0 0 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Featured projects take half the row; the rest follow three to a row as
+   compact cards, title and tags only, under "More projects" (script.js
+   adds the heading). Dense packing keeps filtered mixes free of holes. */
+.work-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+}
+.work-grid > .project { grid-column: span 3; }
+.work-grid > .project:not([data-featured]) { grid-column: span 2; }
+.work-grid > .project:not([data-featured]) .project-desc { display: none; }
+.work-grid > .project:not([data-featured]) .project-title { font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.work-more {
+  grid-column: 1 / -1;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+.work-more[hidden] { display: none; }
+
+@media (min-width: 901px) {
+  .work-grid > .project.is-compact-half { grid-column: span 3; }
+  .work-grid > .project.is-feature-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .work-grid > .project.is-feature-wide .project-media { flex: 0 0 50%; }
+  .work-grid > .project.is-feature-wide .project-foot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+@media (max-width: 900px) {
+  .work-grid > .project:not([data-featured]) { grid-column: span 3; }
+}
+@media (max-width: 720px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-grid > .project,
+  .work-grid > .project:not([data-featured]) { grid-column: auto; }
+  /* A compact project on a phone: thumbnail beside its title. */
+  .work-grid > .project:not([data-featured]) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .work-grid > .project:not([data-featured]) .project-media {
+    flex: 0 0 38%;
+    aspect-ratio: auto;
+    min-height: 7.5rem;
+  }
+  .work-grid > .project:not([data-featured]) .project-foot { min-width: 0; }
+  .work-grid > .project:not([data-featured]) .tags { display: none; }
+  /* Clear of the arrow button in the corner. */
+  .work-grid > .project:not([data-featured]) .project-status { padding-right: 3.25rem; }
 }
 
 /* ============================================================
@@ -2221,7 +2499,20 @@ html.theme-switching .theme-switch-knob {
 .filter-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 @media (max-width: 640px) {
-  .work-filter { gap: 0.5rem; }
+  /* One swipeable row: wrapped, the four chips took three rows and pushed
+     the first project below the fold. The bleed to the screen edge shows
+     there is more. */
+  .work-filter {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .work-filter::-webkit-scrollbar { display: none; }
+  .filter-btn { flex: none; }
   .filter-btn { min-height: 2.9rem; padding: 0.65rem 1.05rem 0.65rem 1.2rem; gap: 0.6rem; font-size: 0.8125rem; }
   .filter-ico { width: 12px; height: 12px; }
 }
@@ -2494,7 +2785,13 @@ html.theme-switching .theme-switch-knob {
   .hero-band { aspect-ratio: 5 / 4; }
   .process-grid { grid-template-columns: 1fr; }
   .step-name { margin-top: 2rem; }
-  .cap-panel p { padding-left: 0; }
+  /* A narrower number column, and the text under the title, not the number. */
+  .cap-trigger { gap: 0.75rem; }
+  .cap-index { width: 1.75rem; }
+  .cap-panel p { padding-left: 2.5rem; }
+  /* The watermark words have no room beside the section labels here, and
+     collide with them; the labels carry the same words. */
+  .ghost { display: none; }
 
 }
 
@@ -2548,7 +2845,10 @@ html.theme-switching .theme-switch-knob {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  /* 44px to tap, without moving the text. */
+  min-height: 44px;
+  margin-top: -11px;
+  margin-bottom: calc(clamp(2rem, 5vw, 3.5rem) - 11px);
   font-size: 0.875rem;
   color: var(--ink-dim);
   transition: color 0.25s var(--ease), gap 0.25s var(--ease);

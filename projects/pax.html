@@ -26,7 +26,7 @@
   <link rel="icon" href="../favicon.svg?v=6f667a6a" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=01eac147" />
   <link rel="stylesheet" href="../styles.css?v=8fc9d847" />
-  <link rel="stylesheet" href="../assets/pax/pax.css?v=9" />
+  <link rel="stylesheet" href="../assets/pax/pax.css?v=10" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -296,69 +296,43 @@
         <header class="rk-ch pax-head reveal" id="s-eyes">
           <p class="rk-ch-k"><span>03</span>Two readers</p>
           <h2 class="rk-ch-title">You see a bill. Your agent sees a data structure.</h2>
-          <p class="rk-ch-intro">Every screen now has two readers. A person reads shapes and the big number. An agent reads labels, types and signatures, and can be fooled in ways a person can’t. Drag across the phone to compare.</p>
+          <p class="rk-ch-intro">Every screen now has two readers. A person reads shapes and the big number. An agent reads labels, types and signatures. Point at a number on either side to see the same thing through both.</p>
         </header>
-        <div class="rk-xray reveal" id="xray">
-          <div class="rk-xray-stage">
-            <div class="rk-xray-frame" style="--x:50%">
-              <figure class="rk-xray-human">
-                <img src="../assets/pax/scr-bill.webp?v=4" alt="" width="585" height="1140" />
-                <svg viewBox="0 0 390 760" class="rk-gaze" aria-hidden="true">
-                  <defs><radialGradient id="heat"><stop offset="0" stop-color="#ea4335" stop-opacity=".55"/><stop offset=".5" stop-color="#fbbc04" stop-opacity=".3"/><stop offset="1" stop-color="#fbbc04" stop-opacity="0"/></radialGradient></defs>
-                  <ellipse cx="112" cy="182" rx="90" ry="48" fill="url(#heat)"/>
-                  <ellipse cx="195" cy="616" rx="130" ry="42" fill="url(#heat)"/>
-                  <ellipse cx="140" cy="112" rx="70" ry="30" fill="url(#heat)" opacity=".7"/>
-                  <ellipse cx="300" cy="300" rx="50" ry="60" fill="url(#heat)" opacity=".5"/>
-                  <path d="M112 182 L140 112 L300 300 L195 616" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="5 5"/>
-                  <g font-family="Roboto Flex, sans-serif" font-weight="800" font-size="13" text-anchor="middle">
-                    <circle cx="112" cy="182" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="112" y="187" fill="#141414">1</text>
-                    <circle cx="140" cy="112" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="140" y="117" fill="#141414">2</text>
-                    <circle cx="300" cy="300" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="300" y="305" fill="#141414">3</text>
-                    <circle cx="195" cy="616" r="13" fill="#E9FF1F" stroke="#141414" stroke-width="3"/><text x="195" y="621" fill="#141414">4</text>
-                  </g>
-                </svg>
-              </figure>
-              <figure class="rk-xray-agent" aria-hidden="true">
-                <svg viewBox="0 0 390 760" class="rk-ax">
-                  <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="#1d2a4d" stroke-width="1"/></pattern></defs>
-                  <rect class="bg" x="0" y="0" width="390" height="760" rx="44" fill="#0b1020"/>
-                  <rect class="bg" x="10" y="10" width="370" height="740" rx="34" fill="url(#grid)"/>
-                  <g class="ax-ign"><rect x="26" y="24" width="44" height="44" rx="10"/><text x="76" y="50">nav.back: skipped</text></g>
-                  <g class="ax-ign"><rect x="44" y="100" width="46" height="46" rx="10"/></g>
-                  <g class="ax-reg"><rect x="20" y="78" width="350" height="294" rx="24"/><text x="30" y="76">region bill_card</text></g>
-                  <g class="ax-ok"><rect x="98" y="99" width="160" height="50" rx="8"/><text x="104" y="118">biller_id</text><text x="104" y="138" class="v">"CITYPWR-DL" ✓ signed</text></g>
-                  <g class="ax-data"><rect x="40" y="154" width="148" height="56" rx="8"/><text x="46" y="174">amount_inr</text><text x="46" y="198" class="big">1840.00</text></g>
-                  <g class="ax-data"><rect x="192" y="164" width="166" height="36" rx="8"/><text x="198" y="186">due "2026-12-08", 7d</text></g>
-                  <g class="ax-data"><rect x="40" y="244" width="310" height="110" rx="8"/><text x="46" y="264">history_inr [1650, 1910, 1720]</text><text x="46" y="290" class="v">avg 1760, ratio 1.05</text><text x="46" y="314" class="v">rule ask_if &gt; 1.5× → pass</text><text x="46" y="338" class="v">ocr: not needed (structured)</text></g>
-                  <g class="ax-warn"><rect x="22" y="377" width="346" height="50" rx="8"/><text x="28" y="397">page_text: UNTRUSTED</text><text x="28" y="417" class="v">read as data, never as orders</text></g>
-                  <g class="ax-ok"><rect x="22" y="436" width="346" height="50" rx="8"/><text x="28" y="456">mandate "intent-7f3a" ✓</text><text x="28" y="476" class="v">cap 5000, month_left 9960 → 8120</text></g>
-                  <g class="ax-lock"><rect x="22" y="585" width="346" height="62" rx="12"/><text x="34" y="610">action pay(1840)</text><text x="34" y="632" class="v">needs a human tap; agent can’t press</text></g>
-                  <g class="ax-data"><rect x="22" y="653" width="346" height="48" rx="12"/><text x="34" y="682">action dismiss(): allowed</text></g>
-                  <g class="ax-scan"><rect class="bg" x="10" y="0" width="370" height="3" fill="#a8c7fa"/></g>
-                </svg>
-              </figure>
-              <div class="rk-xray-handle" aria-hidden="true"><span>⟷</span></div>
+        <div class="rx reveal" data-rx>
+          <figure class="rx-side rx-you">
+            <figcaption><b>You see</b><span>Shapes, colour and the big number. Four glances and you decide.</span></figcaption>
+            <div class="rx-stage">
+              <div class="ip rx-phone">
+                <img class="ip-screen" src="../assets/pax/s-bill.webp?v=5" alt="The bill as a person sees it: City Power, ₹1,840, three months of history and one Pay button" width="804" height="1748" loading="lazy" decoding="async" />
+                <img class="ip-frame" src="../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840" loading="lazy" aria-hidden="true" />
+                <button type="button" class="rx-pin" data-k="2" style="top:18.8%" aria-label="2: Who it’s for">2</button>
+                <button type="button" class="rx-pin" data-k="1" style="top:26%" aria-label="1: The big number">1</button>
+                <button type="button" class="rx-pin" data-k="3" style="top:42%" aria-label="3: Is it normal?">3</button>
+                <button type="button" class="rx-pin" data-k="4" style="top:83%" aria-label="4: The button">4</button>
+              </div>
+              <ol class="rx-gaze">
+                <li data-k="1"><span>1</span><div><b>The big number.</b> ₹1,840 is read before anything else.</div></li>
+                <li data-k="2"><span>2</span><div><b>Who it’s for.</b> A familiar name stands in for proof.</div></li>
+                <li data-k="3"><span>3</span><div><b>Is it normal?</b> One highlighted bar against three grey ones.</div></li>
+                <li data-k="4"><span>4</span><div><b>The button.</b> One action, one tap.</div></li>
+              </ol>
             </div>
-            <label class="rk-xray-range"><span class="sr-only">Slide between the person’s view and the agent’s view</span><input type="range" min="0" max="100" value="50" id="xrayRange" /></label>
-            <div class="rk-xray-tags"><span><i style="background:#fff"></i>Person</span><span>Drag to compare</span><span><i style="background:#a8c7fa"></i>Agent</span></div>
-          </div>
-          <div class="rk-xray-legend">
-            <h3>What the person looks at</h3>
-            <ol class="rk-gazelist">
-              <li><span>1</span><div><b>The big number.</b> ₹1,840 is read before anything else.</div></li>
-              <li><span>2</span><div><b>Who it’s for.</b> A familiar name and logo stand in for proof.</div></li>
-              <li><span>3</span><div><b>Is it normal?</b> The highlighted bar against three grey ones answers in a glance.</div></li>
-              <li><span>4</span><div><b>The button.</b> One action, one tap.</div></li>
-            </ol>
-            <h3>What the agent reads</h3>
-            <ul class="rk-axlist">
-              <li><i class="k-data"></i><div><b>Typed values</b>, not pixels: amount, due date, history.</div></li>
-              <li><i class="k-ok"></i><div><b>Signatures</b>: a verified biller ID and the signed mandate.</div></li>
-              <li><i class="k-warn"></i><div><b>Untrusted text</b>, fenced off so a page can’t give it orders.</div></li>
-              <li><i class="k-lock"></i><div><b>A locked action.</b> Pay exists, but only a person can press it.</div></li>
-              <li><i class="k-ign"></i><div><b>Decoration it skips</b>: logos, back arrows, colour.</div></li>
-            </ul>
-          </div>
+          </figure>
+          <figure class="rx-side rx-agent">
+            <figcaption><b>Your agent reads</b><span>Labels, types and signatures. It can be fooled in ways you can’t, so the screen fences off what it must not trust.</span></figcaption>
+            <div class="rx-code" role="table" aria-label="What the agent reads on the same bill">
+              <div class="rx-head" role="row"><span role="columnheader">Field</span><span role="columnheader">Value</span><span role="columnheader">Meaning</span></div>
+              <div class="rx-row is-ok" role="row" data-k="2"><span role="cell"><i>2</i>biller_id</span><span role="cell">"CITYPWR-DL"</span><span role="cell">✓ signed</span></div>
+              <div class="rx-row" role="row" data-k="1"><span role="cell"><i>1</i>amount_inr</span><span role="cell">1840.00</span><span role="cell">typed number</span></div>
+              <div class="rx-row" role="row"><span role="cell">due</span><span role="cell">2026-12-08</span><span role="cell">in 7 days</span></div>
+              <div class="rx-row is-ok" role="row" data-k="3"><span role="cell"><i>3</i>history_inr</span><span role="cell">[1650, 1910, 1720]</span><span role="cell">ratio 1.05: pass</span></div>
+              <div class="rx-row is-warn" role="row"><span role="cell">page_text</span><span role="cell">UNTRUSTED</span><span role="cell">read as data, never as orders</span></div>
+              <div class="rx-row is-ok" role="row"><span role="cell">mandate</span><span role="cell">intent-7f3a</span><span role="cell">✓ cap 5000, 8120 left</span></div>
+              <div class="rx-row is-lock" role="row" data-k="4"><span role="cell"><i>4</i>pay(1840)</span><span role="cell">LOCKED</span><span role="cell">needs a human tap</span></div>
+              <div class="rx-row" role="row"><span role="cell">dismiss()</span><span role="cell">allowed</span><span role="cell"></span></div>
+              <div class="rx-row is-dim" role="row"><span role="cell">skipped</span><span role="cell">logo, back arrow, colour</span><span role="cell"></span></div>
+            </div>
+          </figure>
         </div>
         <details class="pax-more reveal"><summary>A person and an agent, side by side</summary><div class="pax-more-body">
         <div class="rk-table-wrap reveal"><table class="rk-table rk-vs">
@@ -471,15 +445,15 @@
           </li>
         </ol>
         <div class="rk-sub reveal"><h3>Four outcomes, checked in a fixed order</h3><p>The most serious check runs first, so a request can never proceed past a stop.</p></div>
-        <div class="rk-engine reveal">
-          <div class="rk-req"><b>A request from the agent</b><span>“Pay City Power ₹4,380” or “Book DEL → BLR for ₹6,248”</span></div>
-          <div class="rk-arrow" aria-hidden="true">→</div>
-          <div class="rk-gates">
-            <div class="rk-gate t-stop" style="color:var(--stopT)"><div><b>Stop</b><span>Outside the rules</span></div><em>New merchant, monthly limit reached, access expired</em></div>
-            <div class="rk-gate t-blue" style="color:var(--blueT)"><div><b>Hand over</b><span>Over the per-payment limit</span></div><em>Details filled in; the person pays with their PIN</em></div>
-            <div class="rk-gate t-askC" style="color:var(--askT)"><div><b>Ask</b><span>Unusual, so pause</span></div><em>Bill over 1.5× the average, price changed, details changed</em></div>
-            <div class="rk-gate t-blue" style="color:var(--blueT)"><div><b>Proceed</b><span>Ready for one tap</span></div><em>Saved biller, usual amount, within every limit</em></div>
-          </div>
+        <div class="gx reveal">
+          <div class="gx-req"><span class="gx-node gx-in" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>A request from the agent</small><b>“Pay City Power ₹4,380” or “Book DEL → BLR for ₹6,248”</b></div></div>
+          <ol class="gx-steps">
+            <li class="o-stop"><span class="gx-node">1</span><div class="gx-q"><b>Outside the rules?</b><span>A new merchant, the monthly limit reached, access expired</span></div><div class="gx-then"><small>If yes</small><span class="gx-out">Stop</span></div></li>
+            <li class="o-hand"><span class="gx-node">2</span><div class="gx-q"><b>Over the per-payment limit?</b><span>Details stay filled in; the person pays with their own PIN</span></div><div class="gx-then"><small>If yes</small><span class="gx-out">Hand over</span></div></li>
+            <li class="o-ask"><span class="gx-node">3</span><div class="gx-q"><b>Unusual?</b><span>A bill over 1.5× the average, a price or detail that changed</span></div><div class="gx-then"><small>If yes</small><span class="gx-out">Ask</span></div></li>
+            <li class="o-go"><span class="gx-node">4</span><div class="gx-q"><b>Inside every limit?</b><span>A saved biller, the usual amount, budget left</span></div><div class="gx-then"><small>If yes</small><span class="gx-out">Proceed</span></div></li>
+          </ol>
+          <p class="gx-note">The first check that matches decides, so a request can never reach Proceed past a Stop. The checks live in the payments app, outside the AI.</p>
         </div>
         <div class="rk-sub reveal"><h3>Where friction belongs</h3><p>Searching is free. Spending is a tap. Anything irreversible stops.</p></div>
         <div class="fx reveal">
@@ -712,19 +686,6 @@
   </footer>
 
   <script>
-    /* Agent vs person x-ray: the range drives --x on the frame. Dragging on the picture works too. */
-    (() => {
-      const frame = document.querySelector(".rk-xray-frame");
-      const range = document.getElementById("xrayRange");
-      if (!frame || !range) return;
-      const set = (v) => { frame.style.setProperty("--x", v + "%"); range.value = v; };
-      range.addEventListener("input", () => set(range.value));
-      let drag = false;
-      const at = (e) => { const r = frame.getBoundingClientRect(); set(Math.max(0, Math.min(100, Math.round(((e.clientX - r.left) / r.width) * 100)))); };
-      frame.addEventListener("pointerdown", (e) => { drag = true; frame.setPointerCapture(e.pointerId); at(e); });
-      frame.addEventListener("pointermove", (e) => { if (drag) at(e); });
-      frame.addEventListener("pointerup", () => { drag = false; });
-    })();
     /* Load the prototype when it is near the screen. */
     (() => {
       const f = document.querySelector(".rk-live iframe");
@@ -779,6 +740,17 @@
         stage.addEventListener("pointerleave", () => { stage.style.setProperty("--tx", 0); stage.style.setProperty("--ty", 0); });
       }
     })();
+    /* Two readers: a number on either side lights up its match on the other. */
+    document.querySelectorAll("[data-rx]").forEach((box) => {
+      const all = [...box.querySelectorAll("[data-k]")];
+      const light = (k) => all.forEach((el) => el.classList.toggle("hot", el.dataset.k === k));
+      all.forEach((el) => {
+        el.addEventListener("pointerenter", () => light(el.dataset.k));
+        el.addEventListener("focus", () => light(el.dataset.k));
+        el.addEventListener("pointerleave", () => light(null));
+        el.addEventListener("blur", () => light(null));
+      });
+    });
     /* Tabs: dead ends and the fare. Arrow keys move between tabs. */
     document.querySelectorAll("[data-tabs]").forEach((box) => {
       const tabs = [...box.querySelectorAll('[role="tab"]')];

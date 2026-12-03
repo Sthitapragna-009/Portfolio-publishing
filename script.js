@@ -64,13 +64,26 @@
   }
 
 
-  /* ---------- Sticky nav state ---------- */
+  /* ---------- Sticky nav state ----------
+     Scrolling down hides the nav so the page gets the whole screen;
+     scrolling back up brings it in again. It always shows at the top of
+     the page, while the phone menu is open, and while focus is inside it. */
   const nav = document.getElementById("nav");
+  let lastY = window.scrollY;
   const setStuck = () => {
-    if (nav) nav.classList.toggle("is-stuck", window.scrollY > 24);
+    if (!nav) return;
+    const y = window.scrollY;
+    nav.classList.toggle("is-stuck", y > 24);
+    // A few pixels of give, so a trackpad's jitter doesn't flicker it.
+    if (Math.abs(y - lastY) < 6) return;
+    const down = y > lastY;
+    lastY = y;
+    const keep = y < 120 || nav.classList.contains("is-open") || nav.contains(document.activeElement);
+    nav.classList.toggle("is-hidden", down && !keep);
   };
   setStuck();
   window.addEventListener("scroll", setStuck, { passive: true });
+  if (nav) nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
 
   /* ---------- Mobile menu ---------- */
   const toggle = document.getElementById("navToggle");
@@ -426,24 +439,29 @@
       if (willOpen) setOpen(cap, true);
     });
 
-    // Keep the open panel correctly sized when the text reflows.
+    // Keep the open panel correctly sized when the text reflows: on resize,
+    // and once the web fonts arrive, since the first measure used the
+    // fallback font and wrapped to fewer lines.
+    const refit = () => {
+      // A zero-width viewport (tab hidden, window minimised) measures as 0.
+      // Recomputing from that would silently collapse an open panel.
+      if (!window.innerWidth) return;
+
+      caps.forEach((cap) => {
+        if (cap.dataset.open !== "true") return;
+        const panel = cap.querySelector(".cap-panel");
+        panel.style.maxHeight = "none";
+        const h = panel.scrollHeight;
+        panel.style.maxHeight = h > 0 ? h + "px" : "none";
+      });
+    };
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        // A zero-width viewport (tab hidden, window minimised) measures as 0.
-        // Recomputing from that would silently collapse an open panel.
-        if (!window.innerWidth) return;
-
-        caps.forEach((cap) => {
-          if (cap.dataset.open !== "true") return;
-          const panel = cap.querySelector(".cap-panel");
-          panel.style.maxHeight = "none";
-          const h = panel.scrollHeight;
-          panel.style.maxHeight = h > 0 ? h + "px" : "none";
-        });
-      }, 150);
+      resizeTimer = setTimeout(refit, 150);
     });
+    window.addEventListener("load", refit);
+    if (document.fonts) document.fonts.ready.then(refit);
   }
 
   /* ---------- Seamless marquee ---------- */
@@ -1190,5 +1208,123 @@
     window.addEventListener("resize", () => { measure(); cur = -1; queue(); });
     update();
   });
+
+  /* ---------- More projects ----------
+     Featured projects lead the grid; a heading introduces the compact rest.
+     Under a discipline filter the two mix, so the heading steps aside. */
+  const workGrid = document.querySelector(".work-grid");
+  // Cards marked data-wide run the full row. The other featured cards pair
+  // up, and an odd one out runs the full row too instead of leaving half
+  // of it empty. The compact cards come three to a row; a last row of two
+  // shares the width rather than leaving a gap.
+  const inGrid = (sel) => (workGrid ? [...workGrid.querySelectorAll(":scope > " + sel)] : []);
+  inGrid(".project[data-wide]").forEach((c) => c.classList.add("is-feature-wide"));
+  const paired = inGrid(".project[data-featured]:not([data-wide])");
+  if (paired.length % 2) paired[paired.length - 1].classList.add("is-feature-wide");
+  const compact = inGrid(".project:not([data-featured])");
+  if (compact.length % 3 === 2) compact.slice(-2).forEach((c) => c.classList.add("is-compact-half"));
+  const firstMore = workGrid && workGrid.querySelector(":scope > .project:not([data-featured])");
+  if (firstMore) {
+    const more = document.createElement("h3");
+    more.className = "work-more";
+    more.textContent = "More projects";
+    firstMore.before(more);
+    document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
+      more.hidden = b.dataset.filter !== "all";
+    }));
+  }
+
+  /* ---------- Phone layouts ----------
+     Case-study content built for a wide screen, made to read on a phone.
+     Tables turn into one card per row, each value under its column's name.
+     Timelines (.kqt-grid) restack day by day. Anything that still has to
+     scroll sideways, a chart or a blueprint, gets a visible swipe hint and
+     a fade on its cut-off edge instead of a hidden scrollbar. */
+
+  // Tables: label each cell with its column header for the stacked cards.
+  document.querySelectorAll("main table").forEach((table) => {
+    // A header with a bold name and a note under it labels by the name alone.
+    const heads = [...table.querySelectorAll("thead th")].map((th) =>
+      (th.querySelector("b, strong") || th).textContent.trim());
+    if (!heads.length) return;
+    table.classList.add("table-stack");
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      [...tr.children].forEach((cell, i) => {
+        if (heads[i] && cell.tagName === "TD") cell.dataset.label = heads[i];
+      });
+    });
+  });
+
+  // Timelines: order each date, bar and list by the column it starts in, so
+  // a flex column on phones reads day by day. Dates with nothing starting
+  // under them are dropped there, and a list spanning days shows where it ends.
+  document.querySelectorAll(".kqt-grid").forEach((grid) => {
+    const start = (el) => parseInt(el.style.gridColumnStart || el.style.gridColumn, 10) || 1;
+    const span = (el) => {
+      const m = (el.style.gridColumn || "").match(/\/\s*(span\s+)?(-?\d+)/);
+      if (!m) return 1;
+      return m[1] ? +m[2] : Math.max(1, +m[2] - start(el));
+    };
+    const dates = [...grid.querySelectorAll(":scope > .kqt-date")];
+    const lists = [...grid.querySelectorAll(":scope > .kqt-list")];
+    const bars = [...grid.querySelectorAll(":scope > .kqt-bar")];
+    dates.forEach((d) => { d.style.order = start(d) * 10; });
+    bars.forEach((b) => { b.style.order = start(b) * 10 + 1; });
+    lists.forEach((l) => { l.style.order = start(l) * 10 + 2; });
+    const starts = new Set([...lists, ...bars].map(start));
+    dates.forEach((d) => { if (!starts.has(start(d))) d.classList.add("is-orphan"); });
+    lists.forEach((l) => {
+      const n = span(l);
+      if (n < 2) return;
+      const first = dates.find((d) => start(d) === start(l));
+      const last = dates.find((d) => start(d) === start(l) + n - 1);
+      if (first && last) first.dataset.range = "– " + last.textContent.trim();
+    });
+  });
+
+  // Sideways scrollers that remain on a phone.
+  const phone = window.matchMedia("(max-width: 720px)");
+  const hinted = new Set();
+  const markWide = () => {
+    if (!phone.matches) return;
+    document.querySelectorAll("main *").forEach((el) => {
+      if (el.classList.contains("is-wide") || el.clientWidth < 100) return;
+      const ox = getComputedStyle(el).overflowX;
+      if ((ox !== "auto" && ox !== "scroll") || el.scrollWidth <= el.clientWidth + 8) return;
+      el.classList.add("is-wide");
+      // A chip row, or a row of cards or screens where the next one already
+      // peeks in, reads as swipeable from its fade alone. The words are for
+      // one wide chart or blueprint, which gives no such clue.
+      const first = el.firstElementChild;
+      const peeks = el.children.length > 1 && first &&
+        first.getBoundingClientRect().width < el.clientWidth - 24;
+      // After the first block of a kind, the reader knows; the rest just fade.
+      const kind = el.classList[0];
+      const seen = hinted.has(kind);
+      hinted.add(kind);
+      if (peeks || seen || el.matches(".work-filter")) {
+        el.addEventListener("scroll", () => {
+          el.classList.toggle("is-at-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+        }, { passive: true });
+        return;
+      }
+      const hint = document.createElement("p");
+      hint.className = "wide-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML = 'Swipe to see all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+      el.before(hint);
+      const atEnd = () => {
+        el.classList.toggle("is-at-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+        if (el.scrollLeft > 24) hint.classList.add("is-swiped");
+      };
+      el.addEventListener("scroll", atEnd, { passive: true });
+      atEnd();
+    });
+  };
+  // After layout and fonts settle; content revealed later is caught on load.
+  if ("requestIdleCallback" in window) requestIdleCallback(markWide, { timeout: 1500 });
+  else setTimeout(markWide, 300);
+  window.addEventListener("load", markWide);
+  phone.addEventListener("change", markWide);
 
 })();
