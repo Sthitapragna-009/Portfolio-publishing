@@ -4,244 +4,382 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAX prototype | Sthitapragna Kollepara</title>
-<meta name="description" content="Clickable prototype: AI agent payments on UPI with limits, explanations, one-tap approval, stop and history.">
+<meta name="description" content="Clickable prototype: an AI agent prepares UPI bills and flight bookings inside your limits; you approve, hand over or stop it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND@300..800,0..100&display=swap" rel="stylesheet">
 <style>
-/* VOICE a shipped-looking payments app beside the rules that drive it
-   IDEA a lab bench: the phone on the left of the bench, the policy layer's readout beside it
-   PICTURE the phone running the agent flows; the rule check reacts as limits are changed
-   COLOUR Google Pay-inspired: white, blue #0B57D0 to act, amber to ask, red to stop, green when done
-   TYPE Roboto Flex throughout, emphasised weights for amounts
-   LAYOUT laptop: moments, phone, rules; phone width: phone, moments row, rules */
-:root{color-scheme:light;--blue:#0B57D0;--blueD:#0842A0;--blueC:#D3E3FD;--ink:#1F1F1F;--ink2:#444746;--surf:#F0F4F9;--line:#C4C7C5;--bg:#FFFFFF;--good:#146C2E;--goodC:#C4EED0;--ask:#7A5900;--askC:#FFDF99;--askS:#FFF4D6;--stop:#B3261E;--stopC:#F9DEDC}
+/* VOICE  a shipped-looking payments app beside the rules that drive it
+   PHONE  Material 3 Expressive, Google Pay-inspired (unofficial): blue to act, amber to ask, red to stop, green when done
+   BENCH  the PAX palette around the phone: ink #141414, indigo #3B2BD9, lime #E9FF1F
+   TYPE   Google Sans Flex everywhere; the phone rounds its letters a little more */
+:root{color-scheme:light;
+  --bg:#F8FAFF;--s1:#FFFFFF;--s2:#EEF2FA;--s3:#E2E8F4;
+  --ink:#191C20;--ink2:#43474E;--ink3:#73777F;--line:#C3C7CF;
+  --p:#0B57D0;--pC:#D3E3FD;--onPC:#041E49;
+  --ok:#146C2E;--okC:#C4EED0;--onOk:#072711;
+  --ask:#7A5900;--askC:#FFDF99;--onAsk:#261A00;
+  --stop:#B3261E;--stopC:#F9DEDC;--onStop:#410E0B;
+  --pax-ink:#141414;--pax-ind:#3B2BD9;--pax-lime:#E9FF1F;--pax-lav:#E4E1FF;--pax-lav2:#F3F1FF}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 'Roboto Flex',Roboto,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--blue)}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.top{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
-.top p{margin:0;color:var(--ink2);font-size:14px;flex:1 1 320px}
-.stage{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,220px) 390px minmax(0,1fr);gap:28px;align-items:start}
-.moments h2,.rules h2{font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 10px}
+body{background:#fff;color:var(--pax-ink);font:16px/1.5 'Google Sans Flex',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pax-ind);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- the bench around the phone ---------- */
+.top{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--pax-ink)}
+.top p{margin:0;color:#3A3A3A;font-size:15px;flex:1 1 360px}
+.stage{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,230px) 380px minmax(0,1fr);gap:32px;align-items:start}
+.cap{font-size:13px;font-weight:600;color:#3A3A3A;margin:0 0 12px}
 .mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.mlist button{width:100%;min-height:48px;text-align:left;padding:10px 14px;border-radius:24px;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}
-.mlist button[aria-current=true]{background:var(--blueC);border-color:var(--blue);font-weight:600}
-.dot{width:10px;height:10px;border-radius:5px;flex:none}
-.phone{width:390px;max-width:100%;height:820px;border-radius:44px;background:#fff;border:10px solid #1F1F1F;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -28px #0006}
-.scr{flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
-.hdr{display:flex;align-items:center;gap:10px;min-height:44px}
-.back{width:44px;height:44px;border-radius:22px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink)}
-.kick{font-size:14px;color:var(--ink2)}
-.h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
-.card{border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.tile{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
-.row{display:flex;align-items:center;gap:12px}
-.sub{font-size:13px;color:var(--ink2)}
-.amt{font-size:48px;line-height:1;font-weight:800;letter-spacing:-.03em}
-.chip{font-size:13px;font-weight:600;border-radius:12px;padding:4px 10px;white-space:nowrap}
-.bars{display:grid;gap:7px}
-.bar{display:grid;grid-template-columns:34px 1fr 64px;gap:8px;align-items:center;font-size:13px}
-.bar i{display:block;height:10px;border-radius:5px}
-.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.btns{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:6px}
-.pri,.sec,.ton,.red{min-height:54px;border-radius:28px;border:0;font-size:16px;font-weight:700}
-.pri{background:var(--blue);color:#fff}
-.sec{background:#fff;border:1px solid #747775;color:var(--blue);font-weight:600;min-height:48px}
-.ton{background:var(--blueC);color:var(--blueD);font-weight:600;min-height:48px}
-.red{background:var(--stop);color:#fff}
-.fine{font-size:13px;color:var(--ink2);text-align:center;margin:0}
-.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.meter{height:10px;border-radius:5px;background:#fff;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--blue)}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E3E3E3;font-size:15px}
-.list li:last-child{border:0}
-.rules{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px}
-.verdict{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.mlist button{width:100%;min-height:48px;text-align:left;padding:8px 14px 8px 8px;border-radius:24px;border:0;background:#F2F2F2;display:flex;gap:10px;align-items:center;font-weight:500;transition:background .2s}
+.mlist button:hover{background:#E8E8E8}
+.mlist button[aria-current=true]{background:var(--pax-ind);color:#fff;font-weight:600}
+.mlist .n{flex:none;width:32px;height:32px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--pax-ink);background:#fff;clip-path:var(--cookie)}
+.mlist button[aria-current=true] .n{background:var(--pax-lime)}
+.mlist .k{margin-left:auto;width:10px;height:10px;border-radius:5px;flex:none}
+
+/* the device: an iPhone 18 Pro bezel around a 402 x 874 pt screen */
+.dev{position:relative;width:380px;max-width:100%;aspect-ratio:900/1840;margin:0 auto}
+.dev>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.vp{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;border-radius:12.5%/5.8%;overflow:hidden;background:var(--bg)}
+.scr{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0;transform:scale(var(--k,1));background:var(--bg);color:var(--ink);font-variation-settings:"ROND" 30;overflow:hidden}
+
+.rules{background:#F2F2F2;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.verdict{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
 .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.scale span{font-size:13px;text-align:center;padding:8px 4px;border-radius:14px;background:var(--surf);color:var(--ink2)}
-.scale span.on{color:#fff;font-weight:700}
+.scale span{font-size:13px;font-weight:600;text-align:center;padding:8px 4px;border-radius:14px;background:#fff;color:#3A3A3A}
+.scale span.on{color:#fff}
+.scale span.on.ask{color:var(--pax-ink)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font-size:12px;font-weight:600;color:#3A3A3A;padding:6px 6px 6px 0;border-bottom:1px solid #D6D6D6}
 td{padding:9px 6px 9px 0;border-bottom:1px solid #E3E3E3;vertical-align:top}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .res{font-weight:700;white-space:nowrap}
-.tune{background:var(--surf);border-radius:20px;padding:14px;display:grid;gap:12px}
+.tune{background:#fff;border-radius:20px;padding:16px;display:grid;gap:14px}
 .tune label{display:grid;gap:6px;font-size:14px}
 .tune output{font-weight:700}
-input[type=range]{width:100%;accent-color:var(--blue);height:28px}
-.note{font-size:13px;color:var(--ink2);margin:0}
+.tune input[type=range]{width:100%;accent-color:var(--pax-ind);height:28px}
+.reset{min-height:48px;border-radius:24px;border:2px solid var(--pax-ink);background:transparent;font-weight:600}
+.note{font-size:13px;color:#3A3A3A;margin:0}
+
+/* ---------- the phone: Material 3 Expressive ---------- */
+.sb{height:54px;display:flex;align-items:center;justify-content:space-between;padding:8px 34px 0 46px;font-size:17px;font-weight:600}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 16px 0}
+.ib{width:44px;height:44px;border-radius:22px;background:var(--s2);display:grid;place-items:center;flex:none;border:0;padding:0}
+.agent{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:18px;background:var(--pC);color:var(--onPC);font-size:14px;font-weight:600;white-space:nowrap}
+.agent.ask{background:var(--askC);color:var(--onAsk)}
+.agent.stop{background:var(--stopC);color:var(--onStop)}
+.agent.ok{background:var(--okC);color:var(--onOk)}
+.pad{padding:0 16px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--ink2)}
+.h1{margin:0;font-size:30px;line-height:1.08;font-weight:620;letter-spacing:-.015em;font-variation-settings:"ROND" 60}
+.card{background:var(--s1);border-radius:28px;padding:20px}
+.group>*{background:var(--s1);border-radius:6px;margin-bottom:3px;padding:14px 16px}
+.group>*:first-child{border-radius:24px 24px 6px 6px}
+.group>*:last-child{border-radius:6px 6px 24px 24px;margin-bottom:0}
+.group>*:only-child{border-radius:24px}
+.gl{font-size:13px;font-weight:650;color:var(--p);margin:14px 6px 6px;letter-spacing:.02em}
+.row{display:flex;align-items:center;gap:12px}
+.tile{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.tile.s{width:36px;height:36px;border-radius:12px}
+.tile.c{border-radius:18px}
+.t1{font-size:16px;font-weight:560}
+.t1.s{font-size:15px}
+.t2{font-size:13px;color:var(--ink2);margin-top:1px}
+.grow{flex:1;min-width:0}
+.amt{font-weight:650;letter-spacing:-.03em;font-variation-settings:"ROND" 40;line-height:1}
+.amt small{font-size:.5em;font-weight:500;vertical-align:.62em;margin-right:2px;letter-spacing:0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:600;white-space:nowrap}
+.btns{position:absolute;left:16px;right:16px;bottom:28px;display:flex;flex-direction:column;gap:8px}
+.btns.h{flex-direction:row}
+.btns.h>*{flex:1}
+.btn{height:60px;border-radius:30px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:620;font-variation-settings:"ROND" 60;transition:filter .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.b1{background:var(--p);color:#fff}
+.b2{background:var(--s2);color:var(--p)}
+.b3{background:var(--stopC);color:#8C1D18}
+.b1:hover{filter:brightness(1.08)}.b2:hover,.b3:hover{filter:brightness(.97)}
+.fine{font-size:12.5px;color:var(--ink2);text-align:center;margin:2px 0 0}
+.bars{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;border-radius:12px 12px 6px 6px;background:var(--s3);transform-origin:bottom;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+.bar:nth-child(2) i{animation-delay:.05s}.bar:nth-child(3) i{animation-delay:.1s}.bar:nth-child(4) i{animation-delay:.18s}
+.bar span{font-size:12px;color:var(--ink2);font-weight:500}
+@keyframes grow{from{transform:scaleY(0)}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 8px;border-radius:12px;background:var(--s2);font-size:14px;font-weight:560;border:0}
+.chip .d{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800}
+.slider{position:relative;height:36px;margin-top:4px}
+.slider .tr{position:absolute;top:11px;height:14px;border-radius:7px;background:var(--p);left:0}
+.slider .rest{position:absolute;top:11px;height:14px;border-radius:7px;background:var(--pC);right:0}
+.slider .hd2{position:absolute;top:0;width:4px;height:36px;border-radius:2px;background:var(--p)}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--p);position:relative;flex:none;border:0;padding:0;transition:background .2s}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B57D0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:all .2s}
+.sw[aria-checked=false]{background:var(--s3);box-shadow:inset 0 0 0 2px var(--ink3)}
+.sw[aria-checked=false]::after{right:auto;left:8px;top:8px;width:16px;height:16px;background:var(--ink3)}
+.wave{display:block;overflow:hidden}
+.wave path{animation:wv 1.2s linear infinite}
+@keyframes wv{to{transform:translateX(-14px)}}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.seats i{display:block;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.seats i.x{background:var(--line);border-color:var(--line)}
+.seats i.me{background:#E9FF1F;outline:2px solid #141414;border-color:#141414;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{outline-color:transparent}}
+.step{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.step:nth-child(2){animation-delay:.12s}.step:nth-child(3){animation-delay:.24s}.step:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rowb{width:100%;text-align:left;border:0;font:inherit;color:inherit;display:flex;align-items:center;gap:12px;cursor:pointer}
+.rowb:hover{filter:brightness(.98)}
 @keyframes pop{0%{transform:scale(.6) rotate(-20deg);opacity:0}60%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none}}
 .pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-@media(prefers-reduced-motion:reduce){.pop{animation:none}}
-@media(max-width:1080px){.stage{grid-template-columns:390px minmax(0,1fr)}.moments{grid-column:1/-1}.mlist{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto;height:760px}.mlist{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.mlist li{flex:none;scroll-snap-align:start}.mlist button{width:auto}}
-/* PAX chrome around the phone (the phone keeps the app look) */
-.top,.moments,.rules{font-family:'Schibsted Grotesk',system-ui,Arial,sans-serif;color:#141414}
-.brand{letter-spacing:-.03em;font-weight:700}
-.moments h2,.rules h2{text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:12px;color:#3A3A3A}
-.mlist button{border:0;background:#F2F2F2;font-weight:500}
-.mlist button[aria-current=true]{background:#3B2BD9;border-color:#3B2BD9;color:#fff;font-weight:600}
-.rules{background:#F2F2F2;border:0}
-.verdict{font-weight:600;letter-spacing:-.03em}
-.scale span{background:#fff}
-.tune{background:#fff}
-.rules .sec{border:2px solid #141414;color:#141414;font-weight:600}
-.rules input[type=range]{accent-color:#3B2BD9}
-.rules table th{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:700}
-html.embed .top{display:none}html.embed body{background:var(--bg)}html.embed .stage{padding-top:8px}
-/* ?bare: just the screen, sized for an iPhone 18 Pro frame (402 x 874 pt) */
-html.bare body{background:#fff}html.bare .top,html.bare .moments,html.bare .rules{display:none}html.bare .stage{display:block;padding:0;max-width:none}html.bare .phone{position:relative;width:402px;height:874px;border:0;border-radius:0;box-shadow:none;margin:0}html.bare .scr{padding-top:60px}html.bare .phone::before{content:'9:41';position:absolute;left:44px;top:17px;font:600 16px/1 'Roboto Flex',system-ui,sans-serif;color:#1F1F1F}
-html.solo body{background:transparent}html.solo .top,html.solo .moments,html.solo .rules{display:none}html.solo .stage{display:block;padding:0;max-width:none}html.solo .phone{box-shadow:none;margin:0}
+@media(prefers-reduced-motion:reduce){.pop,.bar i,.step,.wave path,.seats i.me{animation:none}}
+
+:root{--cookie:path('M16 0l3.2 2.6 4.1-.5 1.5 3.9 3.9 1.5-.5 4.1L32 16l-2.6 3.2.5 4.1-3.9 1.5-1.5 3.9-4.1-.5L16 32l-3.2-2.6-4.1.5-1.5-3.9-3.9-1.5.5-4.1L0 16l2.6-3.2-.5-4.1 3.9-1.5 1.5-3.9 4.1.5z')}
+
+@media(max-width:1120px){.stage{grid-template-columns:380px minmax(0,1fr)}.moments{grid-column:1/-1}.mlist{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(max-width:780px){.stage{grid-template-columns:minmax(0,1fr)}.dev{width:min(380px,100%)}.mlist{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.mlist li{flex:none;scroll-snap-align:start}.mlist button{width:auto}}
+
+/* modes: ?embed hides the header, ?solo shows only the phone, ?bare shows only the 402 x 874 screen (for stills) */
+html.embed .top{display:none}html.embed .stage{padding-top:8px}
+html.solo body{background:transparent}html.solo .top,html.solo .moments,html.solo .rules{display:none}html.solo .stage{display:block;padding:0;max-width:none}
+html.bare body{background:var(--bg);width:402px;height:874px;overflow:hidden}html.bare .top,html.bare .moments,html.bare .rules{display:none}html.bare .stage{display:block;padding:0;max-width:none}html.bare .dev{width:402px;aspect-ratio:auto;height:874px}html.bare .dev>img{display:none}html.bare .vp{inset:0;width:402px;height:874px;border-radius:0}html.bare .scr{transform:none}html.bare *{animation:none!important;transition:none!important}
 </style>
-<script>{const q=new URLSearchParams(location.search);if(q.has('embed'))document.documentElement.classList.add('embed');if(q.has('solo'))document.documentElement.classList.add('solo');if(q.has('bare'))document.documentElement.classList.add('bare')}</script>
+<script>{const q=new URLSearchParams(location.search);for(const m of ['embed','solo','bare'])if(q.has(m))document.documentElement.classList.add(m)}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../projects/pax.html"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#3B2BD9"/><rect x="10" y="66" width="80" height="14" rx="7" fill="#141414"/></svg>PAX</a>
-  <p>Tap through the phone. Change the limits on the right and watch the same request flip between proceed, ask, hand over and stop. Unofficial concept in a Google Pay–inspired style; sample data.</p>
+  <a class="brand" href="../../projects/pax.html"><svg width="30" height="30" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="#3B2BD9"/><path d="M26 15l2.6 7.4L36 25l-7.4 2.6L26 35l-2.6-7.4L16 25l7.4-2.4z" fill="#E9FF1F"/></svg>PAX</a>
+  <p>Tap through the phone. Change the limits on the right and watch the same request flip between Proceed, Ask, Hand over and Stop. Unofficial concept in a Google Pay–inspired style, with sample data.</p>
 </header>
 <main class="stage">
   <nav class="moments" aria-label="Moments">
-    <h2>Moments</h2>
+    <h2 class="cap">Moments</h2>
     <ol class="mlist" id="mlist"></ol>
   </nav>
-  <div class="phone" aria-label="Phone prototype"><div class="scr" id="scr" aria-live="polite"></div></div>
+  <div class="dev" aria-label="Phone prototype">
+    <div class="vp" id="vp"><div class="scr" id="scr" aria-live="polite"></div></div>
+    <img src="../../assets/pax/iphone18-pro-black.webp" alt="" width="900" height="1840">
+  </div>
   <aside class="rules" aria-label="Rule check">
-    <div><h2>Rule check, by the app's policy layer</h2><p class="verdict" id="verdict"></p></div>
+    <div><h2 class="cap">Rule check, by the app’s policy layer</h2><p class="verdict" id="verdict"></p></div>
     <div class="scale" id="scale"></div>
     <div id="table"></div>
     <div class="tune">
-      <label for="lim"><span>Per-payment limit: <output id="limO"></output></span><input type="range" id="lim" min="1000" max="10000" step="250"></label>
-      <label for="mul"><span>Ask when a bill is over <output id="mulO"></output> the average</span><input type="range" id="mul" min="1.2" max="3" step="0.1"></label>
-      <button class="sec" id="reset" type="button">Reset to NPCI limits</button>
+      <label for="lim"><span>Per-payment limit: <output id="limO"></output></span><input type="range" id="lim" min="1000" max="5000" step="250"></label>
+      <label for="mul"><span>Ask when a bill is over <output id="mulO"></output> the usual</span><input type="range" id="mul" min="1.2" max="3" step="0.1"></label>
+      <button class="reset" id="reset" type="button">Reset to the defaults</button>
     </div>
     <p class="note" id="foot"></p>
   </aside>
 </main>
 <script>
 {
-const DEF={limits:{perPaymentINR:5000,perMonthINR:15000},askWhen:{billOverAverageMultiple:1.5},agent:{name:'Trip & Bills agent',maker:'Sample AI Co.',billers:['City Power','Jal Board'],bookingSites:['FlyRight Travel'],spentThisMonthINR:5040,activeUntil:'19 Feb 2027'}};
+const DEF={limits:{perPaymentINR:5000,perMonthINR:15000},askWhen:{billOverAverageMultiple:1.5,priceChangedSinceFound:true,everyPayment:false},agent:{name:'Trip & Bills agent',maker:'Sample AI Co.',billers:['City Power','Jal Board'],bookingSites:['FlyRight Travel'],spentThisMonthINR:5040,activeUntil:'19 Feb 2027'}};
 let R=JSON.parse(JSON.stringify(DEF));
+const UPI_MAX=5000;
 const base={per:5000,mul:1.5};
+const HIST=[['Sep',1650],['Oct',1910],['Nov',1720]];
 const REQ={
-  bill:{kind:'bill',merchant:'City Power',tile:'CP',what:'Electricity, CA 4410 2291',amount:1840,hist:[['Sep',1650],['Oct',1910],['Nov',1720]],due:'8 Dec'},
-  spike:{kind:'bill',merchant:'City Power',tile:'CP',what:'Electricity, CA 4410 2291',amount:4380,hist:[['Sep',1650],['Oct',1910],['Nov',1720]],due:'8 Dec'},
-  flight:{kind:'booking',merchant:'FlyRight Travel',tile:'FR',from:'DEL',to:'BLR',when:'Sun 14 Dec, 07:10 → 09:55',pax:'1 adult, A. Rao',amount:6248,fees:612,quoted:6248}
+  bill:{kind:'bill',merchant:'City Power',tile:'CP',tc:['#C4EED0','#072711'],what:'Electricity, due 8 Dec',amount:1840,hist:HIST},
+  spike:{kind:'bill',merchant:'City Power',tile:'CP',tc:['#C4EED0','#072711'],what:'Electricity, due 8 Dec',amount:4380,hist:HIST},
+  flight:{kind:'booking',merchant:'FlyRight Travel',tile:'FR',tc:['#FFDF99','#261A00'],dep:'07:10',arr:'09:55',amount:6248,quoted:6248},
+  flight7:{kind:'booking',merchant:'FlyRight Travel',tile:'FR',tc:['#FFDF99','#261A00'],dep:'13:40',arr:'16:25',amount:4720,quoted:4720}
 };
 const M=[
-  {id:'link',label:'Link an agent',c:'var(--blue)'},
-  {id:'home',label:'Agent home',c:'var(--blue)'},
-  {id:'bill',label:'Bill ready',c:'var(--blue)'},
+  {id:'setup',label:'Set the rules',c:'var(--p)'},
+  {id:'home',label:'Agent home',c:'var(--p)'},
+  {id:'work',label:'Agent at work',c:'var(--p)'},
+  {id:'bill',label:'Bill ready',c:'var(--p)'},
   {id:'spike',label:'Bill looks high',c:'var(--ask)'},
-  {id:'flight',label:'Fare over limit',c:'var(--blue)'},
-  {id:'paid',label:'Paid',c:'var(--good)'},
+  {id:'flight',label:'Fare over limit',c:'var(--p)'},
+  {id:'flight7',label:'Fare within limit',c:'var(--p)'},
+  {id:'paid',label:'Paid, with receipt',c:'var(--ok)'},
   {id:'stopped',label:'Stop the agent',c:'var(--stop)'}
 ];
-const st={m:'bill',paid:'bill',by:'agent',stopped:false,note:''};
-const OUT={proceed:['Ready for one-tap approval','Proceed','var(--blue)'],ask:['Ask the person first','Ask','var(--ask)'],handover:['Hand the payment back','Hand over','var(--blue)'],stop:['Stop: outside the rules','Stop','var(--stop)']};
+const st={m:'bill',paid:'bill',by:'agent',stopped:false,note:'',t:18*60+42};
+const OUT={stop:['Stop: outside the rules','Stop','#141414'],handover:['Hand the payment back','Hand over','#3B2BD9'],ask:['Ask the person first','Ask','#E9FF1F'],proceed:['Ready for one-tap approval','Proceed','#0B57D0']};
 const ORDER=['stop','handover','ask','proceed'];
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const big=n=>'<small>₹</small>'+Math.round(n).toLocaleString('en-IN');
 const avg=h=>h.reduce((a,b)=>a+b[1],0)/h.length;
 const $=id=>document.getElementById(id);
-const badge=(s,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="${fill||'#0B57D0'}"/></svg>`;
-const back=`<button class="back" data-go="home" aria-label="Back to agent home"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
+/* icons */
+const CK='M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z';
+const cookie=(s,fill,inner)=>`<svg width="${s}" height="${s}" viewBox="0 0 52 52" aria-hidden="true"><path d="${CK}" fill="${fill}"/>${inner||'<path d="M26 15l2.6 7.4L36 25l-7.4 2.6L26 35l-2.6-7.4L16 25l7.4-2.4z" fill="#fff"/>'}</svg>`;
+const PAUSE='<rect x="20" y="17" width="4" height="18" rx="2" fill="#fff"/><rect x="28" y="17" width="4" height="18" rx="2" fill="#fff"/>';
+const TICK='<path d="M17 26.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const SQ='<rect x="18" y="18" width="16" height="16" rx="4" fill="#fff"/>';
+const ic={
+  x:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#191C20" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#191C20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check:c=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  bang:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 17h.01" fill="none" stroke="#7A5900" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  lock:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  done:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#146C2E" stroke-width="2"/><path d="M8 12.2l2.8 2.8L16.5 9.3" fill="none" stroke="#146C2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  timer:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9.5v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  hand:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-.5V6a1.5 1.5 0 0 1 3 0v7.5A7.5 7.5 0 0 1 10.5 21 6.5 6.5 0 0 1 4.8 17.6L3 14.5a1.5 1.5 0 0 1 2.6-1.5L7 15V8a1.5 1.5 0 0 1 3 0" fill="none" stroke="#0B57D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  tap:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l-4.2-5.2a1.4 1.4 0 0 1 2.1-1.8L9 16V6.5a1.5 1.5 0 0 1 3 0V12h4.5A2.5 2.5 0 0 1 19 14.5V18a3 3 0 0 1-3 3z" fill="none" stroke="#43474E" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 7.5a4 4 0 1 1 8 0" fill="none" stroke="#43474E" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  stopc:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#8C1D18" stroke-width="2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5" fill="#8C1D18"/></svg>',
+  arrow:'<svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><path d="M4 10h102" stroke="#C3C7CF" stroke-width="2" stroke-dasharray="4 5"/><circle cx="55" cy="10" r="9" fill="#D3E3FD"/><path d="M51 10h8M56 7l3 3-3 3" fill="none" stroke="#0B57D0" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const SB='<div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/></svg></span></div>';
+const head=(btn,label,cls,ck)=>`${SB}<div class="hd">${btn}<span class="agent ${cls||''}">${ck||cookie(26,'#0B57D0')}${label}</span></div>`;
+const close=(to='home')=>`<button class="ib" data-go="${to}" aria-label="Close">${ic.x}</button>`;
+const backB=(to='home')=>`<button class="ib" data-go="${to}" aria-label="Back">${ic.back}</button>`;
+const tile=(q,s)=>`<span class="tile${s?' s':''}" style="background:${q.tc[0]};color:${q.tc[1]}">${q.tile}</span>`;
+const bankRow=`<div class="row"><span class="tile s" style="background:#FDE7D7;color:#5A2A00;font-size:11px">SB</span><span class="grow"><div class="t1 s">Pay from Savings ••4417</div><div class="t2">State Bank, UPI</div></span><span class="t2" style="color:var(--p);font-weight:650">Change</span></div>`;
+
+/* ---------- the rule check (policy layer, outside the AI) ---------- */
 function check(q){
-  const L=R.limits,A=R.agent,rows=[];
+  const L=R.limits,A=R.agent,K=R.askWhen,rows=[];
   const list=q.kind==='bill'?A.billers:A.bookingSites;
   rows.push(['Merchant',q.kind==='bill'?'Saved billers':'Approved sites',q.merchant,list.includes(q.merchant)?'proceed':'stop']);
-  rows.push(['Per payment','Up to '+inr(L.perPaymentINR),inr(q.amount),q.amount<=L.perPaymentINR?'proceed':'handover']);
   const after=A.spentThisMonthINR+q.amount;
   rows.push(['This month','Up to '+inr(L.perMonthINR),inr(after)+' after',after<=L.perMonthINR?'proceed':'stop']);
-  if(q.kind==='bill'){const a=avg(q.hist),x=q.amount/a;rows.push(['Usual amount','Under '+R.askWhen.billOverAverageMultiple.toFixed(1)+'× average',x.toFixed(1)+'× of '+inr(a),x<=R.askWhen.billOverAverageMultiple?'proceed':'ask'])}
-  else{const d=q.amount-q.quoted;rows.push(['Price since found','Unchanged',d?'+'+inr(d):'Unchanged',d?'ask':'proceed'])}
-  rows.push(['Permission','Active until '+A.activeUntil,'Active','proceed']);
+  rows.push(['Per payment','Up to '+inr(L.perPaymentINR),inr(q.amount),q.amount<=L.perPaymentINR?'proceed':'handover']);
+  if(q.kind==='bill'){const a=avg(q.hist),x=q.amount/a;rows.push(['Usual amount','Under '+K.billOverAverageMultiple.toFixed(1)+'× '+inr(a),x.toFixed(1)+'×',x<=K.billOverAverageMultiple?'proceed':'ask'])}
+  else if(K.priceChangedSinceFound){const d=q.amount-q.quoted;rows.push(['Price since found','Unchanged',d?'+'+inr(d):'Unchanged',d?'ask':'proceed'])}
+  if(K.everyPayment)rows.push(['Ask every time','Switched on','Yes','ask']);
+  rows.push(['Permission','Until '+A.activeUntil,'Active','proceed']);
   return{rows,out:ORDER.find(o=>rows.some(r=>r[3]===o))};
 }
-function bars(q,hi){
+function barsHTML(q,mode){
   const all=[...q.hist,['Dec',q.amount]],mx=Math.max(...all.map(a=>a[1]));
-  return `<div class="bars">${all.map((a,i)=>{const last=i===all.length-1;return `<div class="bar"${last?' style="font-weight:700"':''}><span>${a[0]}</span><i style="width:${Math.round(a[1]/mx*100)}%;background:${last?(hi?'var(--ask)':'var(--blue)'):(hi?'#D9C38A':'var(--line)')}"></i><em>${inr(a[1])}</em></div>`}).join('')}</div>`;
+  const ask=mode==='ask';
+  return `<div class="bars" style="height:${ask?120:130}px">${all.map((a,i)=>{const last=i===all.length-1;const h=Math.round(a[1]/mx*(ask?80:72)+(ask?0:0));const bg=last?(ask?'var(--ask)':'var(--p)'):(ask?'rgba(38,26,0,.18)':'var(--s3)');return `<div class="bar"><i style="height:${h}%;background:${bg}"></i><span style="${last?'color:'+(ask?'var(--onAsk)':'var(--ink)')+';font-weight:700':ask?'color:var(--onAsk)':''}">${a[0]}</span></div>`}).join('')}</div>`;
 }
-function left(q){return inr(R.limits.perMonthINR-R.agent.spentThisMonthINR-q.amount)}
-function trip(q,border){return `<section class="card" style="border:1px solid var(--line)"><div class="row"><span class="tile" style="background:var(--blueC);color:var(--blueD)">${q.tile}</span><span><strong>${q.merchant}</strong><div class="sub">Non-stop, 2h 45m</div></span></div><div class="row" style="font-size:30px;font-weight:800"><span>${q.from}</span><i style="flex:1;height:2px;background:var(--line)"></i><span>${q.to}</span></div><div class="line" style="color:var(--ink2)"><span>${q.when}</span></div><div class="sub">${q.pax}</div><div class="row" style="align-items:baseline"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em">${inr(q.amount)}</span><span class="sub">incl. ${inr(q.fees)} taxes and fees</span></div></section>`}
+const left=q=>inr(R.limits.perMonthINR-R.agent.spentThisMonthINR-q.amount);
+function tripCard(q){
+  return `<div class="card"><div class="row">${tile(q)}<span class="grow"><div class="t1">${q.merchant}</div><div class="t2">Sun 14 Dec, non-stop, 1 adult</div></span></div><div class="row" style="margin-top:16px;justify-content:space-between"><span><div class="amt" style="font-size:34px">DEL</div><div class="t2">${q.dep}</div></span>${ic.arrow}<span style="text-align:right"><div class="amt" style="font-size:34px">BLR</div><div class="t2">${q.arr}</div></span></div><div class="amt" style="font-size:48px;margin-top:16px">${big(q.amount)}</div></div>`;
+}
 
+/* ---------- screens ---------- */
 function scrRequest(id){
   const q=REQ[id],c=check(q),o=c.out;
   if(o==='proceed'){
-    const body=q.kind==='bill'?`<section class="card" style="background:var(--surf)"><div class="row"><span class="tile" style="background:var(--blueC);color:var(--blueD)">${q.tile}</span><span><strong>${q.merchant}</strong><div class="sub">${q.what}</div></span></div><div class="row" style="flex-wrap:wrap"><span class="amt">${inr(q.amount)}</span><span class="chip" style="background:#fff;color:var(--ink2)">Due ${q.due}</span></div><span class="sub">In your usual range</span>${bars(q,false)}</section><div style="font-size:14px"><strong>Why now:</strong> due in 7 days and close to your last three bills.</div>`:`${trip(q)}<div style="font-size:14px"><strong>Why this fare:</strong> cheapest non-stop on the date you asked for.</div>`;
-    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent prepared a payment</span></div>${body}<div class="line" style="padding:12px 14px;border:1px solid var(--line);border-radius:16px"><span style="color:var(--ink2)">Rule used: ${q.kind==='bill'?'saved billers':'approved sites'}, up to ${inr(R.limits.perPaymentINR)}</span><strong style="white-space:nowrap">${left(q)} left</strong></div><div class="btns"><button class="pri" data-pay="${id}">Pay ${inr(q.amount)}</button><button class="sec" data-go="home">Not now</button><p class="fine">One tap pays. Your agent can’t pay without it.</p></div>`;
+    if(q.kind==='bill')return `${head(close(),'Prepared by your agent')}<div class="pad" style="margin-top:16px"><div class="card"><div class="row">${tile(q)}<span class="grow"><div class="t1">${q.merchant}</div><div class="t2">${q.what}</div></span><span class="pill" style="background:var(--okC);color:var(--onOk)">Usual</span></div><div class="amt" style="font-size:68px;margin-top:18px">${big(q.amount)}</div>${barsHTML(q)}</div>
+<div class="group" style="margin-top:8px"><div class="row"><span class="tile s" style="background:var(--pC)">${ic.check('#0B57D0')}</span><span class="grow"><div class="t1 s">Within your rules</div><div class="t2">Saved biller, under ${inr(R.limits.perPaymentINR)}</div></span></div><div class="row"><span class="tile s" style="background:var(--s2);font-size:12px;color:var(--ink2)">₹</span><span class="grow"><div class="t1 s">${left(q)} left this month</div><div class="t2">of ${inr(R.limits.perMonthINR)} for this agent</div></span></div>${bankRow}</div></div>
+<div class="btns"><button class="btn b1" data-pay="${id}">Pay ${inr(q.amount)}</button><button class="btn b2" data-go="home">Not now</button></div>`;
+    return `${head(close(),'Prepared by your agent')}<div class="pad" style="margin-top:14px"><h1 class="h1" style="font-size:32px">Ready to book</h1></div><div class="pad" style="margin-top:14px">${tripCard(q)}<div class="group" style="margin-top:8px"><div class="row"><span class="tile s" style="background:var(--pC)">${ic.check('#0B57D0')}</span><span class="grow"><div class="t1 s">Within your ${inr(R.limits.perPaymentINR)} limit</div><div class="t2">Approved site, fare unchanged</div></span></div><div class="row"><span class="tile s" style="background:var(--s2);font-size:12px;color:var(--ink2)">₹</span><span class="grow"><div class="t1 s">${left(q)} left this month</div><div class="t2">Seat 12A held for 18 minutes</div></span></div>${bankRow}</div></div>
+<div class="btns"><button class="btn b1" data-pay="${id}">Pay ${inr(q.amount)}</button><button class="btn b2" data-go="home">Not now</button></div>`;
   }
   if(o==='ask'){
-    const a=avg(q.hist);
-    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent paused before paying</span></div><h1 class="h1">This bill is ${(q.amount/a).toFixed(1)}× your usual</h1><section class="card" style="background:var(--askS)"><div class="row"><span class="tile" style="background:var(--askC);color:#5C4300">${q.tile}</span><span style="flex:1"><strong>${q.merchant}</strong><div class="sub" style="color:#5C4300">Due ${q.due}</div></span><span style="font-size:26px;font-weight:800">${inr(q.amount)}</span></div>${bars(q,true)}<span style="font-size:14px;color:#3D2D00">Your rule: ask me when a bill is over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× the average (${inr(a)}).</span></section><div style="font-size:14px"><strong>Worth checking:</strong> a meter reading, a back charge, or the wrong account.</div><div class="btns"><button class="pri" data-go="home">Hold it, I’ll check first</button><button class="ton" data-pay="${id}">Pay ${inr(q.amount)} anyway</button></div>`;
+    if(q.kind==='bill'){const a=avg(q.hist),x=(q.amount/a);
+    return `${head(close(),'Your agent paused','ask',cookie(26,'#7A5900',PAUSE))}<div class="pad" style="margin-top:16px"><div class="card" style="background:var(--askC)"><div class="eyebrow" style="color:var(--onAsk)">City Power, electricity</div><h1 class="h1" style="font-size:34px;margin-top:8px;color:var(--onAsk)">This bill is ${x.toFixed(1)}× your usual</h1><div class="amt" style="font-size:56px;margin-top:14px;color:var(--onAsk)">${big(q.amount)}</div>${barsHTML(q,'ask')}</div>
+<div class="group" style="margin-top:8px"><div class="row"><span class="tile s" style="background:var(--askC)">${ic.bang}</span><span class="grow"><div class="t1 s">${R.askWhen.everyPayment&&x<=R.askWhen.billOverAverageMultiple?'You asked to approve every payment':'Your rule: ask over '+R.askWhen.billOverAverageMultiple.toFixed(1)+'×'}</div><div class="t2">Usual is about ${inr(a)}</div></span></div></div></div>
+<div class="btns"><button class="btn b1" data-go="home">Hold, I’ll check</button><button class="btn b2" data-pay="${id}">Pay ${inr(q.amount)} anyway</button></div>`;}
+    return `${head(close(),'Your agent paused','ask',cookie(26,'#7A5900',PAUSE))}<div class="pad" style="margin-top:14px"><h1 class="h1" style="font-size:32px">Check this fare first</h1></div><div class="pad" style="margin-top:14px">${tripCard(q)}<div class="group" style="margin-top:8px"><div class="row"><span class="tile s" style="background:var(--askC)">${ic.bang}</span><span class="grow"><div class="t1 s">You asked to approve every payment</div><div class="t2">Approved site, fare unchanged</div></span></div></div></div>
+<div class="btns"><button class="btn b1" data-pay="${id}">Pay ${inr(q.amount)}</button><button class="btn b2" data-go="home">Not now</button></div>`;
   }
   if(o==='handover'){
-    const over=q.amount-R.limits.perPaymentINR,pct=Math.round(R.limits.perPaymentINR/q.amount*100);
-    return `<div class="hdr">${back}${badge(26)}<span class="kick">Your agent found a fare</span></div><h1 class="h1">This one’s yours to pay</h1>${trip(q)}<section class="card" style="background:var(--blueC);border-radius:24px;color:#041E49"><strong>Your agent can pay up to ${inr(R.limits.perPaymentINR)} at a time</strong><div class="meter"><i style="width:${pct}%"></i></div><div class="line" style="font-size:13px"><span>Agent limit ${inr(R.limits.perPaymentINR)}</span><span>${inr(over)} over</span></div><span style="font-size:14px">It won’t split this into smaller payments. The details are filled in; you pay with your UPI PIN.</span></section><div class="btns"><button class="pri" data-payself="${id}">Pay ${inr(q.amount)} myself</button><button class="sec" data-go="home">Not now</button><p class="fine">Fare held for 20 minutes. Won’t count toward the agent’s budget.</p></div>`;
+    const L=R.limits.perPaymentINR,over=q.amount-L;
+    return `${head(close(),'Your agent found a fare')}<div class="pad" style="margin-top:14px"><h1 class="h1" style="font-size:32px">This one’s yours to pay</h1></div><div class="pad" style="margin-top:14px">${tripCard(q)}
+<div class="card" style="margin-top:8px;background:var(--pC);color:var(--onPC);padding:18px"><div class="row" style="justify-content:space-between"><span class="t1 s" style="font-weight:650">Agent limit ${inr(L)}</span><span class="pill" style="background:#fff;color:var(--onPC)">${inr(over)} over</span></div><div style="display:flex;gap:4px;margin-top:12px;height:16px"><i style="flex:${L};background:var(--p);border-radius:8px 4px 4px 8px"></i><i style="flex:${over};border-radius:4px 8px 8px 4px;background:repeating-linear-gradient(135deg,#0B57D0 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 2px #0B57D0"></i></div><div class="t2" style="color:var(--onPC);margin-top:10px">It won’t split the fare to fit. Details are filled in; you pay with your PIN.</div></div></div>
+<div class="btns"><button class="btn b1" data-payself="${id}">${ic.lock}Pay ${inr(q.amount)} with PIN</button><p class="fine">Seat held for 18 minutes. Doesn’t count toward the agent’s budget.</p></div>`;
   }
-  return `<div class="hdr">${back}<span class="kick">Your agent stopped</span></div><h1 class="h1">Not allowed by your rules</h1><section class="card" style="background:var(--stopC);color:#410E0B">This would take the agent past its monthly limit or to a merchant you haven’t approved. Nothing was paid.</section><div class="btns"><button class="pri" data-go="home">Back to agent</button></div>`;
+  return `${head(close(),'Your agent stopped','stop',cookie(26,'#B3261E',SQ))}<div class="pad" style="margin-top:16px"><h1 class="h1">Not allowed by your rules</h1><div class="card" style="margin-top:14px;background:var(--stopC);color:var(--onStop)">This would take the agent past its monthly limit or to a merchant you haven’t approved. Nothing was paid.</div></div><div class="btns"><button class="btn b1" data-go="home">Back to agent</button></div>`;
+}
+function scrSetup(){
+  const L=R.limits,K=R.askWhen,pp=Math.round((L.perPaymentINR-500)/(UPI_MAX-500)*100);
+  const sw=(k,label)=>`<div class="row" style="padding-top:9px;padding-bottom:9px"><span class="grow t1" style="font-size:15px">${label}</span><button class="sw" role="switch" aria-checked="${!!K[k]}" data-sw="${k}" aria-label="${label}"></button></div>`;
+  return `${head(backB('home'),'Trip &amp; Bills agent')}<div class="pad" style="margin-top:10px"><h1 class="h1">Set its rules</h1><p class="t2" style="font-size:14px;margin-top:6px">The agent can’t change these. Only you can. Access ends ${R.agent.activeUntil}.</p></div><div class="pad">
+<div class="gl">CAN PAY</div><div class="group"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px"><span class="chip"><span class="d" style="background:#C4EED0;color:#072711">CP</span>City Power</span><span class="chip"><span class="d" style="background:#D3E3FD;color:#041E49">JB</span>Jal Board</span><span class="chip"><span class="d" style="background:#FFDF99;color:#261A00">FR</span>FlyRight</span><span class="chip" style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--p);padding:0 14px">+ Add</span></div></div>
+<div class="gl">SPENDING LIMITS</div><div class="group">
+<div><div class="row"><span class="grow t2" style="font-size:14px">Per payment</span><span class="amt" style="font-size:24px">${big(L.perPaymentINR)}</span></div><div class="slider"><div class="tr" style="width:calc(${pp}% - 10px)"></div>${pp<100?`<div class="rest" style="width:calc(${100-pp}% - 10px)"></div>`:''}<div class="hd2" style="left:calc(${pp}% - ${pp<100?2:4}px)"></div></div><div class="row t2" style="font-size:12px;justify-content:space-between;margin-top:-2px"><span>₹500</span><span>UPI max ₹5,000</span></div></div>
+<div><div class="row"><span class="grow t2" style="font-size:14px">Per month</span><span class="amt" style="font-size:24px">${big(L.perMonthINR)}</span></div><div class="slider"><div class="tr" style="width:calc(100% - 10px)"></div><div class="hd2" style="right:0"></div></div><div class="row t2" style="font-size:12px;justify-content:space-between;margin-top:-2px"><span>₹1,000</span><span>UPI max ₹15,000</span></div></div></div>
+<div class="gl">ASK ME FIRST WHEN</div><div class="group">${sw('billOverAverageMultiple','A bill is '+(K.billOverAverageMultiple||1.5).toFixed(1)+'× my usual')}${sw('priceChangedSinceFound','A price changes')}${sw('everyPayment','Every payment')}</div></div>
+<div class="btns"><button class="btn b1" data-go="home">${ic.lock}Link with UPI PIN</button></div>`;
 }
 function scrHome(){
-  const A=R.agent,pct=Math.round(A.spentThisMonthINR/R.limits.perMonthINR*100);
-  return `<div class="hdr"><button class="back" data-go="link" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong style="font-size:22px;font-weight:500;flex:1">AI agents <span style="font-size:13px;font-weight:700;color:var(--blue);background:var(--blueC);border-radius:10px;padding:2px 8px;vertical-align:middle">PAX</span></strong><span class="sub">UPI Circle</span></div><section class="card" style="background:var(--blueC)"><div class="row">${badge(48)}<span style="flex:1"><strong style="font-size:18px">${A.name}</strong><div class="sub" style="color:#303030">By ${A.maker}, linked 21 Nov</div></span>${st.stopped?'<span class="chip" style="background:var(--stopC);color:#410E0B">Stopped</span>':'<span class="chip" style="background:#fff;color:var(--blueD)">Active</span>'}</div><div class="line"><span>Spent this month</span><strong>${inr(A.spentThisMonthINR)} of ${inr(R.limits.perMonthINR)}</strong></div><div class="meter"><i style="width:${pct}%"></i></div><span class="sub" style="color:#303030">Up to ${inr(R.limits.perPaymentINR)} a payment, ends ${A.activeUntil}</span></section><strong style="font-size:16px">Waiting for you</strong>${st.stopped?'<p class="sub" style="margin:0">Nothing waiting. Your agent is stopped and can’t start anything new.</p>':`<button class="sec" data-go="bill" style="display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:20px;color:var(--ink);min-height:64px"><span class="tile" style="background:var(--blueC);color:var(--blueD)">CP</span><span style="flex:1"><strong>City Power bill ready</strong><div class="sub">₹1,840, due 8 Dec</div></span><span class="chip" style="background:var(--blue);color:#fff">Review</span></button><button class="sec" data-go="flight" style="display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:20px;color:var(--ink);min-height:64px"><span class="tile" style="background:var(--blueC);color:var(--blueD)">FR</span><span style="flex:1"><strong>Fare found: DEL → BLR</strong><div class="sub">₹6,248 over the limit: yours to pay</div></span></button>`}<strong style="font-size:16px">What it did</strong><ul class="list"><li><span>Paid Jal Board<div class="sub">28 Nov, rule: saved billers</div></span><strong>₹620</strong></li><li><span>Booked DEL → BOM<div class="sub">24 Nov, you approved</div></span><strong>₹4,420</strong></li><li><span>Asked before paying<div class="sub">22 Nov, bill 2.5× usual</div></span><span class="chip" style="background:var(--askC);color:var(--ask);align-self:center">Asked</span></li></ul><div class="btns">${st.stopped?'<button class="pri" data-resume>Turn back on (needs UPI PIN)</button><p class="fine">Stopping took one tap. Restarting needs your PIN.</p>':'<button class="red" data-go="stopped">Stop agent now</button><p class="fine">Cancels anything pending. Nothing is paid after this.</p>'}</div>`;
+  const A=R.agent,L=R.limits,pct=Math.round(A.spentThisMonthINR/L.perMonthINR*100);
+  const waiting=st.stopped?`<div><div class="t2" style="font-size:14px">Nothing waiting. Your agent is stopped and can’t start anything new.</div></div>`:
+  `<button class="rowb" data-go="bill">${tile(REQ.bill,1)}<span class="grow"><div class="t1 s">City Power bill ready</div><div class="t2">₹1,840, due 8 Dec</div></span><span class="pill" style="background:var(--p);color:#fff">Review</span></button><button class="rowb" data-go="work">${tile(REQ.flight,1)}<span class="grow"><div class="t1 s">Booking DEL → BLR</div><div class="t2">Step 3 of 4, seat held</div></span><span class="pill" style="background:var(--pC);color:var(--onPC)">Watch</span></button>`;
+  return `${head(backB('setup'),A.name,st.stopped?'stop':'',st.stopped?cookie(26,'#B3261E',SQ):undefined)}<div class="pad" style="margin-top:12px"><div class="card" style="background:var(--pC);color:var(--onPC);padding:18px"><div class="row" style="justify-content:space-between"><span class="t1 s" style="font-weight:650">${inr(A.spentThisMonthINR)} of ${inr(L.perMonthINR)}</span><span class="pill" style="background:#fff;color:${st.stopped?'var(--stop)':'var(--onPC)'}">${st.stopped?'Stopped':'Active'}</span></div><div style="height:14px;border-radius:7px;background:#fff;margin-top:12px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--p);border-radius:7px"></i></div><div class="t2" style="color:var(--onPC);margin-top:8px">Spent this month. Up to ${inr(L.perPaymentINR)} a payment, ends ${A.activeUntil}.</div></div>
+<div class="gl">WAITING FOR YOU</div><div class="group">${waiting}</div>
+<div class="gl">WHAT IT DID</div><div class="group"><div class="row"><span class="grow"><div class="t1 s">Paid Jal Board</div><div class="t2">28 Nov, rule: saved billers</div></span><b>₹620</b></div><div class="row"><span class="grow"><div class="t1 s">Booked DEL → BOM</div><div class="t2">24 Nov, you approved</div></span><b>₹4,420</b></div><div class="row"><span class="grow"><div class="t1 s">Asked before paying</div><div class="t2">22 Nov, bill 2.5× usual</div></span><span class="pill" style="background:var(--askC);color:var(--onAsk)">Asked</span></div></div></div>
+<div class="btns">${st.stopped?`<button class="btn b1" data-resume>${ic.lock}Turn back on with PIN</button>`:`<button class="btn b3" data-go="stopped">${ic.stopc}Stop agent now</button>`}</div>`;
 }
-function scrLink(){
-  const L=R.limits,A=R.agent;
-  return `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:10px">${badge(64)}<h1 class="h1" style="font-size:25px">Let ${A.name} pay for you?</h1><span class="sub">Made by ${A.maker}, from UPI account ••4417</span></div><section class="card" style="background:var(--surf)"><strong>It can</strong><div style="font-size:14px">Pay bills from <b>${A.billers.join('</b> and <b>')}</b></div><div style="font-size:14px">Book on <b>${A.bookingSites.join(', ')}</b></div></section><section class="card" style="border:1px solid var(--line)"><strong>Up to</strong><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:var(--blueC);border-radius:18px;padding:12px"><div style="font-size:22px;font-weight:800">${inr(L.perPaymentINR)}</div><div class="sub">a payment</div></div><div style="background:var(--blueC);border-radius:18px;padding:12px"><div style="font-size:22px;font-weight:800">${inr(L.perMonthINR)}</div><div class="sub">a month</div></div></div><span class="sub">First 24 hours: up to ₹5,000 in total.</span></section><section class="card" style="background:var(--askS);color:#3D2D00"><strong>It will ask you first when</strong><ul style="margin:0;padding-left:18px;font-size:14px"><li>a bill is over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× your usual</li><li>a price changes after it was found</li><li>it wants a new biller or site</li></ul></section><div class="btns"><p class="fine">Keep both phones close. You’ll confirm with your UPI PIN.</p><button class="pri" data-go="home">Link with UPI PIN</button></div>`;
+function scrWork(){
+  const mm=String(Math.floor(st.t/60)).padStart(2,'0'),ss=String(st.t%60).padStart(2,'0');
+  let d='M0 6';for(let x=0;x<=236;x+=1)d+=` L${x} ${(6+3*Math.sin(x/14*2*Math.PI)).toFixed(2)}`;
+  const done=t=>`<span class="tile s c" style="background:var(--okC)">${ic.done}</span>`;
+  return `${head(close(),'Trip agent is working')}<div class="pad" style="margin-top:12px"><h1 class="h1">Booking DEL → BLR</h1><p class="t2" style="font-size:14px;margin-top:4px">Sun 14 Dec, 1 adult, non-stop</p>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px"><svg class="wave" width="222" height="12" viewBox="0 0 222 12" aria-hidden="true"><path d="${d}" fill="none" stroke="#0B57D0" stroke-width="4" stroke-linecap="round"/></svg><span style="flex:1;height:4px;border-radius:2px;background:var(--pC)"></span><span style="width:4px;height:4px;border-radius:2px;background:var(--p)"></span></div><div class="t2" style="font-size:12px;margin-top:2px">Step 3 of 4</div></div>
+<div class="pad" style="margin-top:10px"><div class="group">
+<div class="row step">${done()}<span class="grow"><div class="t1 s">Searched 6 airlines</div><div class="t2">Non-stop only, as you asked</div></span></div>
+<div class="row step">${done()}<span class="grow"><div class="t1 s">Picked the cheapest of 14 fares</div><div class="t2">FlyRight 07:10, ₹6,248</div></span></div>
+<div class="row step" style="background:var(--pC)"><span class="tile s c" style="background:#0B57D0">${ic.timer}</span><span class="grow"><div class="t1 s" style="color:var(--onPC)">Holding seat 12A</div><div class="t2" style="color:var(--onPC)">Price locked, <span id="tm">${mm}:${ss}</span> left</div></span></div>
+<button class="rowb row step" data-go="flight"><span class="tile s c" style="background:var(--s2)">${ic.tap}</span><span class="grow"><div class="t1 s" style="color:var(--ink2)">Your turn: pay ₹6,248 by PIN</div><div class="t2">Over ₹5,000, so it hands over</div></span></button>
+</div></div>
+<div class="pad" style="margin-top:8px"><div class="card" style="padding:12px 14px"><div class="row" style="gap:8px"><span class="pill" style="background:#FFDAD6;color:#410002;height:24px"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="#B3261E"/></svg>Live</span><span class="t2" style="margin:0;font-size:12px">flyright.example, seat map</span></div>
+<div class="seats" aria-hidden="true">${'x......x.x..............x............x.x...........x'.slice(0,36).split('').map((c,i)=>i===14?'<i class="me"></i>':`<i class="${c==='x'?'x':''}"></i>`).join('')}</div></div></div>
+<div class="btns h"><button class="btn b3" data-go="stopped">${ic.stopc}Stop</button><button class="btn b2" data-go="flight">${ic.hand}Take over</button></div>`;
 }
 function scrPaid(){
-  const q=REQ[st.paid],trip=q.kind==='booking';
-  return `<div class="hdr">${back}<span class="kick">${st.by==='you'?'Paid by you, outside the agent':'Approved by you, paid by your agent'}</span></div><section class="card" style="background:var(--goodC);align-items:center;text-align:center;padding:26px 18px"><svg class="pop" width="96" height="96" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2l5.2 4.3 6.7-.9 2.4 6.3 6.3 2.4-.9 6.7L50 26l-4.3 5.2.9 6.7-6.3 2.4-2.4 6.3-6.7-.9L26 50l-5.2-4.3-6.7.9-2.4-6.3-6.3-2.4.9-6.7L2 26l4.3-5.2-.9-6.7 6.3-2.4 2.4-6.3 6.7.9z" fill="#146C2E"/><path d="M17 26.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="amt" style="color:#072711">${inr(q.amount)}</span><span style="color:#0F5223">Paid to ${q.merchant}, UPI ref 6021 8841 3307</span></section><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="card" style="background:var(--surf);padding:14px;gap:2px;border-radius:20px"><span class="sub">Payment (bank)</span><strong style="color:var(--good)">Successful</strong></div><div class="card" style="background:var(--surf);padding:14px;gap:2px;border-radius:20px"><span class="sub">${trip?'Booking':'Bill'}</span><strong style="color:var(--good)">${trip?'Ticket issued':'Marked paid'}</strong></div></div><p style="margin:0;font-size:14px;color:var(--ink2)">Payment and ${trip?'booking':'bill'} status are tracked separately. If the bank is slow, the agent waits. It never tries again on its own.</p><div class="btns"><button class="pri" data-go="home">Done</button><button class="sec" type="button" data-note="dispute">Something’s wrong with this payment</button>${st.note==='dispute'?'<p class="fine" role="status">This opens your bank’s dispute route. It isn’t built in this prototype.</p>':''}</div>`;
+  const q=REQ[st.paid],trip=q.kind==='booking',you=st.by==='you';
+  const rule=you?'None. You paid with your PIN, outside the agent':trip?'Approved sites, under '+inr(R.limits.perPaymentINR):'Saved billers, under '+inr(R.limits.perPaymentINR);
+  return `${head(close(),you?'Paid by you':'Approved by you, paid by your agent','ok',cookie(26,'#146C2E',TICK))}<div class="pad" style="margin-top:16px"><div class="card" style="background:var(--okC);color:var(--onOk);text-align:center;padding:24px 18px"><div class="pop" style="display:inline-block">${cookie(84,'#146C2E',TICK)}</div><div class="amt" style="font-size:52px;margin-top:8px">${big(q.amount)}</div><div style="margin-top:6px;font-size:15px">Paid to ${q.merchant}</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><div class="card" style="padding:14px 16px;border-radius:24px 6px 6px 24px"><div class="t2">Payment (bank)</div><div class="t1 s" style="color:var(--ok)">Successful</div></div><div class="card" style="padding:14px 16px;border-radius:6px 24px 24px 6px"><div class="t2">${trip?'Booking':'Bill'}</div><div class="t1 s" style="color:var(--ok)">${trip?'Ticket issued':'Marked paid'}</div></div></div>
+<div class="gl">RECEIPT</div><div class="group"><div><div class="t2">Approved by</div><div class="t1 s">${you?'You, with your UPI PIN':'You, with one tap'}</div></div><div><div class="t2">Rule that allowed it</div><div class="t1 s">${rule}</div></div><div><div class="t2">UPI reference</div><div class="t1 s" style="font-variant-numeric:tabular-nums">6021 8841 3307</div></div></div></div>
+<div class="btns"><button class="btn b1" data-go="home">Done</button><button class="btn b2" data-note="dispute">${st.note==='dispute'?'Opens your bank’s dispute route':'Something’s wrong?'}</button></div>`;
 }
 function scrStopped(){
-  return `<div class="hdr">${back}<span class="kick">${R.agent.name}</span></div><section class="card" style="background:var(--stopC);align-items:center;text-align:center;padding:30px 18px"><svg width="88" height="88" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#B3261E"/><rect x="32" y="32" width="32" height="32" rx="8" fill="#fff"/></svg><h1 class="h1" style="color:#410E0B">Agent stopped</h1><span style="color:#601410;font-size:14px">Stopped at 00:31 on 1 Dec</span></section><ul class="list"><li>Nothing was paid</li><li>1 held fare released (DEL → BLR)</li><li>City Power request cancelled</li></ul><p style="margin:0;font-size:14px;color:var(--ink2)">Rules and history are kept so you can see what it did. It can’t start anything new until you turn it back on.</p><div class="btns"><button class="pri" data-go="home">Done</button><button class="sec" data-resume>Turn back on (needs UPI PIN)</button></div>`;
+  return `${head(close(),R.agent.name,'stop',cookie(26,'#B3261E',SQ))}<div class="pad" style="margin-top:16px"><div class="card" style="background:var(--stopC);color:var(--onStop);text-align:center;padding:28px 18px"><div class="pop" style="display:inline-block">${cookie(84,'#B3261E',SQ)}</div><h1 class="h1" style="margin-top:10px;color:var(--onStop)">Agent stopped</h1><div style="margin-top:4px;font-size:14px">One tap, no confirm. Stopped at 00:31 on 1 Dec.</div></div>
+<div class="group" style="margin-top:8px"><div class="row"><span class="tile s" style="background:var(--okC)">${ic.check('#146C2E')}</span><span class="grow t1 s">Nothing was paid</span></div><div class="row"><span class="tile s" style="background:var(--s2)">${ic.check('#43474E')}</span><span class="grow t1 s">Held fare released, DEL → BLR</span></div><div class="row"><span class="tile s" style="background:var(--s2)">${ic.check('#43474E')}</span><span class="grow t1 s">City Power request cancelled</span></div></div>
+<p class="t2" style="font-size:14px;margin:12px 6px 0">Rules and history stay, so you can see what it did. It can’t start anything new until you turn it back on.</p></div>
+<div class="btns"><button class="btn b1" data-go="home">Done</button><button class="btn b2" data-resume>Turn back on with PIN</button></div>`;
 }
 
+/* ---------- the rule panel ---------- */
 function panel(){
-  const q=REQ[st.m==='paid'?st.paid:st.m];
-  if(!q||st.m==='stopped'||st.m==='link'||st.m==='home'){
-    const off=st.m==='stopped'||(st.m==='home'&&st.stopped);
-    $('verdict').textContent=off?'Stopped: nothing new can start':st.m==='link'?'Setting the rules':'Agent active, 2 items waiting';
-    $('scale').innerHTML=Object.values(OUT).map(o=>`<span class="${off&&o[1]==='Stop'?'on':''}" style="${off&&o[1]==='Stop'?'background:'+o[2]:''}">${o[1]}</span>`).join('');
-    $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Setting</th></tr></thead><tbody><tr><td>Per payment</td><td class="n">Up to ${inr(R.limits.perPaymentINR)}</td></tr><tr><td>Per month</td><td class="n">Up to ${inr(R.limits.perMonthINR)}</td></tr><tr><td>Merchants</td><td>${[...R.agent.billers,...R.agent.bookingSites].join(', ')}</td></tr><tr><td>Ask when</td><td>Bill over ${R.askWhen.billOverAverageMultiple.toFixed(1)}× average; price changes</td></tr><tr><td>Expires</td><td>${R.agent.activeUntil}, or 6 months unused</td></tr></tbody></table>`;
+  const id=st.m==='paid'?st.paid:st.m==='work'?'flight':st.m;
+  const q=REQ[id];
+  const chips=(on)=>Object.entries(OUT).map(([k,v])=>`<span class="${k===on?'on '+k:''}" style="${k===on?'background:'+v[2]:''}">${v[1]}</span>`).join('');
+  if(!q||st.m==='stopped'){
+    const off=st.m==='stopped'||st.stopped;
+    $('verdict').textContent=off?'Stopped: nothing new can start':st.m==='setup'?'Setting the rules':'Agent active, 2 items waiting';
+    $('scale').innerHTML=chips(off?'stop':'');
+    $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Setting</th></tr></thead><tbody><tr><td>Per payment</td><td class="n">Up to ${inr(R.limits.perPaymentINR)}</td></tr><tr><td>Per month</td><td class="n">Up to ${inr(R.limits.perMonthINR)}</td></tr><tr><td>Merchants</td><td>${[...R.agent.billers,...R.agent.bookingSites].join(', ')}</td></tr><tr><td>Ask when</td><td>${[R.askWhen.billOverAverageMultiple?'Bill over '+R.askWhen.billOverAverageMultiple.toFixed(1)+'× usual':'',R.askWhen.priceChangedSinceFound?'price changes':'',R.askWhen.everyPayment?'every payment':''].filter(Boolean).join(', ')||'Never'}</td></tr><tr><td>Expires</td><td>${R.agent.activeUntil}, or 6 months unused</td></tr></tbody></table>`;
     $('foot').textContent='Only the account holder can change these, with a UPI PIN. The agent cannot edit its own rules.';
     return;
   }
-  const c=check(q),o=OUT[c.out];
-  $('verdict').textContent=st.m==='paid'?(st.by==='you'?'Paid by the person, outside the agent':'Approved, then paid'):o[0];
-  $('scale').innerHTML=Object.entries(OUT).map(([k,v])=>`<span class="${k===c.out?'on':''}" style="${k===c.out?'background:'+v[2]:''}">${v[1]}</span>`).join('');
-  $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Limit</th><th>This request</th><th>Result</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="res" style="color:${OUT[r[3]][2]}">${OUT[r[3]][1]}</td></tr>`).join('')}</tbody></table>`;
-  $('foot').textContent='Checked before anything reaches UPI, in the order stop, hand over, ask, proceed. The AI can recommend; it cannot change these rules.';
+  const c=check(q);
+  $('verdict').textContent=st.m==='paid'?(st.by==='you'?'Paid by the person, outside the agent':'Approved, then paid'):st.m==='work'?'Working: the fare will be checked before payment':OUT[c.out][0];
+  $('scale').innerHTML=chips(c.out);
+  $('table').innerHTML=`<table><thead><tr><th>Check</th><th>Limit</th><th>This request</th><th>Result</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="res" style="color:${r[3]==='ask'?'#7A5900':OUT[r[3]][2]}">${OUT[r[3]][1]}</td></tr>`).join('')}</tbody></table>`;
+  $('foot').textContent='Checked before anything reaches UPI, in the order Stop, Hand over, Ask, Proceed. The AI can recommend; it cannot change these rules.';
 }
+function fit(){const vp=$('vp');if(vp&&!document.documentElement.classList.contains('bare'))$('scr').style.setProperty('--k',vp.clientWidth/402)}
 function render(){
   const s=st.m;
-  $('scr').innerHTML=s==='home'?scrHome():s==='link'?scrLink():s==='paid'?scrPaid():s==='stopped'?scrStopped():scrRequest(s);
-  $('scr').scrollTop=0;
-  $('mlist').innerHTML=M.map(m=>`<li><button data-go="${m.id}" aria-current="${m.id===s}"><span>${m.label}</span><span class="dot" style="background:${m.c}"></span></button></li>`).join('');
+  $('scr').innerHTML=s==='home'?scrHome():s==='setup'?scrSetup():s==='work'?scrWork():s==='paid'?scrPaid():s==='stopped'?scrStopped():scrRequest(s);
+  $('mlist').innerHTML=M.map((m,i)=>`<li><button data-go="${m.id}" aria-current="${m.id===s}"><span class="n">${i+1}</span><span>${m.label}</span><span class="k" style="background:${m.c}"></span></button></li>`).join('');
   $('lim').value=R.limits.perPaymentINR;$('limO').textContent=inr(R.limits.perPaymentINR);
-  $('mul').value=R.askWhen.billOverAverageMultiple;$('mulO').textContent=R.askWhen.billOverAverageMultiple.toFixed(1)+'×';
-  panel();
+  $('mul').value=R.askWhen.billOverAverageMultiple||1.5;$('mulO').textContent=(R.askWhen.billOverAverageMultiple||1.5).toFixed(1)+'×';
+  panel();fit();
   try{if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s)}catch(e){}
 }
-function go(id,fromTour){if(M.some(m=>m.id===id)){st.m=id;st.note='';if(id==='paid'){st.by='agent'}if(id==='stopped')st.stopped=true;if(fromTour&&id!=='home'&&id!=='stopped')st.stopped=false;render()}}
+function go(id,fromList){if(M.some(m=>m.id===id)){st.m=id;st.note='';if(id==='stopped')st.stopped=true;if(fromList&&id!=='home'&&id!=='stopped')st.stopped=false;render()}}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,!!g.closest('#mlist'));return}
-  if(e.target.closest('[data-resume]')){st.stopped=false;st.m='home';st.note='';render();return}
-  const n=e.target.closest('[data-note]');if(n){st.note=n.dataset.note;const y=$('scr').scrollTop;render();$('scr').scrollTop=y;return}
+  if(e.target.closest('[data-resume]')){st.stopped=false;st.m='home';render();return}
+  const w=e.target.closest('[data-sw]');if(w){const k=w.dataset.sw;if(k==='billOverAverageMultiple')R.askWhen[k]=R.askWhen[k]?0:base.mul;else R.askWhen[k]=!R.askWhen[k];render();return}
+  const n=e.target.closest('[data-note]');if(n){st.note=n.dataset.note;render();return}
   const p=e.target.closest('[data-pay]');if(p){st.paid=p.dataset.pay;st.by='agent';st.m='paid';render();return}
   const y=e.target.closest('[data-payself]');if(y){st.paid=y.dataset.payself;st.by='you';st.m='paid';render()}
 });
-$('lim').addEventListener('input',e=>{R.limits.perPaymentINR=+e.target.value;render()});
+$('lim').addEventListener('input',e=>{R.limits.perPaymentINR=Math.min(UPI_MAX,+e.target.value);render()});
 $('mul').addEventListener('input',e=>{R.askWhen.billOverAverageMultiple=+e.target.value;render()});
-$('reset').addEventListener('click',()=>{R.limits.perPaymentINR=base.per;R.askWhen.billOverAverageMultiple=base.mul;render()});
+$('reset').addEventListener('click',()=>{R.limits.perPaymentINR=base.per;R.askWhen.billOverAverageMultiple=base.mul;R.askWhen.priceChangedSinceFound=true;R.askWhen.everyPayment=false;render()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.m)go(h)});
-/* ?lim=7000 opens with a different per-payment limit (used to capture the 'same fare, two outcomes' still) */
-const limQ=+new URLSearchParams(location.search).get('lim');const useLim=()=>{if(limQ>=1000&&limQ<=10000)R.limits.perPaymentINR=limQ};useLim();
-fetch('rules.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.limits){R=j;base.per=j.limits.perPaymentINR;base.mul=j.askWhen.billOverAverageMultiple;useLim();render()}}).catch(()=>{});
+window.addEventListener('resize',fit);
+/* the seat-hold timer counts down while the work screen is open */
+if(!document.documentElement.classList.contains('bare'))setInterval(()=>{if(st.m==='work'&&st.t>0){st.t--;const el=$('tm');if(el)el.textContent=String(Math.floor(st.t/60)).padStart(2,'0')+':'+String(st.t%60).padStart(2,'0')}},1000);
+fetch('rules.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.limits){R.limits.perPaymentINR=Math.min(UPI_MAX,j.limits.perPaymentINR);R.limits.perMonthINR=j.limits.perMonthINR;R.askWhen.billOverAverageMultiple=j.askWhen.billOverAverageMultiple;R.askWhen.priceChangedSinceFound=j.askWhen.priceChangedSinceFound!==false;Object.assign(R.agent,j.agent);base.per=R.limits.perPaymentINR;base.mul=R.askWhen.billOverAverageMultiple;render()}}).catch(()=>{});
 const h=location.hash.slice(1);if(M.some(m=>m.id===h))st.m=h;
 render();
 }
