@@ -654,7 +654,10 @@
     // cards (1 first); cards without one follow in page order.
     const rankKey = (f) => "order" + f.charAt(0).toUpperCase() + f.slice(1);
     const hasOrder = (f) => f !== "all" && cards.some((c) => c.dataset[rankKey(f)]);
-    const setOrder = (f) => cards.forEach((c) => { c.style.order = hasOrder(f) ? (c.dataset[rankKey(f)] || 99) : ""; });
+    const setOrder = (f) => {
+      filterGrid.dataset.filter = f;
+      cards.forEach((c) => { c.style.order = hasOrder(f) ? (c.dataset[rankKey(f)] || 99) : ""; });
+    };
     let current = "all";
     let filterTimer = null;
 
@@ -1236,7 +1239,7 @@
     }));
   };
   groupHead(firstMore, "More projects");
-  groupHead(inGrid(".project[data-skill]")[0], "Claude skills on GitHub");
+  groupHead(inGrid(".project[data-skill]")[0], "Open-source AI skills on GitHub");
 
   /* ---------- Phone layouts ----------
      Case-study content built for a wide screen, made to read on a phone.

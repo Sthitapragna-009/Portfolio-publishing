@@ -2080,11 +2080,11 @@ html.theme-switching .theme-switch-knob {
    compact cards, title and tags only, under "More projects" (script.js
    adds the heading). Dense packing keeps filtered mixes free of holes. */
 .work-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-auto-flow: row dense;
 }
-.work-grid > .project { grid-column: span 3; }
-.work-grid > .project:not([data-featured]) { grid-column: span 2; }
+.work-grid > .project { grid-column: span 6; }
+.work-grid > .project:not([data-featured]) { grid-column: span 4; }
 .work-grid > .project:not([data-featured]) .project-desc { display: none; }
 .work-grid > .project:not([data-featured]) .project-title { font-size: clamp(1rem, 1.5vw, 1.2rem); }
 .work-more {
@@ -2098,7 +2098,7 @@ html.theme-switching .theme-switch-knob {
 .work-more[hidden] { display: none; }
 
 @media (min-width: 901px) {
-  .work-grid > .project.is-compact-half { grid-column: span 3; }
+  .work-grid > .project.is-compact-half { grid-column: span 6; }
   .work-grid > .project.is-feature-wide {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -2111,12 +2111,12 @@ html.theme-switching .theme-switch-knob {
   }
 }
 @media (max-width: 900px) {
-  .work-grid > .project:not([data-featured]) { grid-column: span 3; }
+  .work-grid > .project:not([data-featured]) { grid-column: span 6; }
 }
 @media (max-width: 720px) {
-  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-grid > .project,
-  .work-grid > .project:not([data-featured]) { grid-column: auto; }
+  .work-grid > .project:not([data-featured]) { grid-column: 1 / -1; }
   /* A compact project on a phone: thumbnail beside its title. */
   .work-grid > .project:not([data-featured]) {
     flex-direction: row;
@@ -2131,6 +2131,30 @@ html.theme-switching .theme-switch-knob {
   .work-grid > .project:not([data-featured]) .tags { display: none; }
   /* Clear of the arrow button in the corner. */
   .work-grid > .project:not([data-featured]) .project-status { padding-right: 3.25rem; }
+}
+
+/* GitHub skills close the full list as one row of small tiles: thumbnail,
+   name and arrow. Their own filter shows them full size (script.js keeps
+   data-filter on the grid). Two by two where four would be too narrow. */
+.work-grid:not([data-filter="github"]) > .project[data-skill] { grid-column: span 3; }
+.work-grid:not([data-filter="github"]) > .project[data-skill] :is(.project-meta, .project-desc, .tags) { display: none; }
+.work-grid:not([data-filter="github"]) > .project[data-skill] .project-foot { padding: 0; }
+.work-grid:not([data-filter="github"]) > .project[data-skill] .project-body { display: flex; align-items: center; box-sizing: border-box; min-height: 4.25rem; padding: 0.75rem 4rem 0.75rem 1rem; }
+.work-grid:not([data-filter="github"]) > .project[data-skill] .project-arrow { right: 0.875rem; bottom: 0.875rem; }
+.work-grid:not([data-filter="github"]) > .project[data-skill] .project-title { margin: 0; font-size: clamp(0.9375rem, 1.3vw, 1.0625rem); }
+@media (max-width: 900px) {
+  .work-grid:not([data-filter="github"]) > .project[data-skill] { grid-column: span 6; }
+}
+@media (max-width: 860px) {
+  .work-grid.work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid > .project,
+  .work-grid > .project:not([data-featured]) { grid-column: 1 / -1; }
+  .work-grid:not([data-filter="github"]) > .project[data-skill] { grid-column: span 1; }
+}
+@media (max-width: 480px) {
+  /* Two to a row on a phone: the whole tile is the link, so the arrow goes. */
+  .work-grid:not([data-filter="github"]) > .project[data-skill] .project-arrow { display: none; }
+  .work-grid:not([data-filter="github"]) > .project[data-skill] .project-body { min-height: 3rem; padding: 0.7rem 0.85rem; }
 }
 
 /* ============================================================
