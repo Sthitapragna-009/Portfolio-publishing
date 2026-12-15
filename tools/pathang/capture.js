@@ -1,4 +1,4 @@
-/* Captures the Pathang rider prototype for projects/pathang-mobility.html.
+/* Captures the Patang rider prototype for projects/pathang-mobility.html.
    Drives headless Edge (or Chrome) over the DevTools protocol; no dependencies.
 
    1. Start the prototype:  (in "After IIT Roorkee/Pathang Mobility")  npm run dev -- --port 3007

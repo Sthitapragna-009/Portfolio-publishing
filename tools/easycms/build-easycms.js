@@ -65,7 +65,7 @@ function size(file) {
   return [2880, 1800];
 }
 const img = (file, alt) => { const [w, h] = size(file); return `<img src="${A}${file}" alt="${e(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" />`; };
-const browser = (file, alt, url = "easycms.iitr.ac.in", cls = "") => `<figure class="ec-browser${cls ? " " + cls : ""}"><div class="ec-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${e(url)}</span></div>${img(file, alt)}</figure>`;
+const browser = (file, alt, url = "Easy CMS · prototype", cls = "") => `<figure class="ec-browser${cls ? " " + cls : ""}"><div class="ec-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${e(url)}</span></div>${img(file, alt)}</figure>`;
 const phone = (file, alt) => `<figure class="ec-phone">${img(file, alt)}</figure>`;
 const cap = (t) => `<p class="ec-cap">${t}</p>`;
 
@@ -232,7 +232,7 @@ const JOURNEY = [
 const main = `<main id="top">
     <section class="section case-head" id="ec-top">
       <div class="wrap">
-        <a class="case-back" href="../index.html#work"><span aria-hidden="true">&larr;</span> All projects</a>
+        <a class="case-back" href="../#work"><span aria-hidden="true">&larr;</span> All projects</a>
 
         <!-- Hero: every mockup composed into one scene with the title, before the case study begins. -->
         <div class="ec-hero reveal">
@@ -289,7 +289,7 @@ const main = `<main id="top">
           <div><dt>Role</dt><dd>Research planning, product and interaction design, visual design, front-end prototype</dd></div>
           <div><dt>Context</dt><dd>IIT Roorkee department and centre websites; the demo runs the AMRUT Centre of Urban Planning for Capacity Building</dd></div>
           <div><dt>Status</dt><dd>Concept &middot; research planned &middot; working prototype built, not deployed</dd></div>
-          <div><dt>Tools</dt><dd>Figma, React, Vite and TypeScript, Motion, Solar icons</dd></div>
+          <div><dt>Tools</dt><dd>Figma, React, Vite and TypeScript, Motion, Solar icons, coded with Claude Code</dd></div>
         </dl>
       </div>
     </section>
@@ -321,7 +321,7 @@ ${head2("s-01", "Empathise", "The problem", "Chakra accepts only HTML. I have do
             <div><dt>1</dt><dd>format Chakra accepts in content fields: <b>HTML</b></dd></div>
             <div><dt>5</dt><dd>kinds of update make up most of the work</dd></div>
             <div><dt>88</dt><dd>mandatory guidelines in <b>GIGW 3.0</b></dd></div>
-            <div><dt>0</dt><dd>previews or reviews before an update is live</dd></div>
+            <div><dt>0</dt><dd>previews or reviews in Chakra before an update is live, from doing the job</dd></div>
           </dl>
         </div>
 ${head2("s-02", "Empathise", "What a live site shows", "Before any interview, I mapped the public menu of one centre’s website. The slips hand-written HTML invites are visible from outside.")}
@@ -442,7 +442,7 @@ ${head2("s-11", "Prototype", "Try the prototype", "The working prototype, live o
             <a class="ec-live-open" href="../prototypes/easy-cms/index.html#/home" target="_blank" rel="noopener">${ico("ExternalLink")}Open full screen<span class="sr-only"> (new tab)</span></a>
           </div>
           <figure class="ec-browser ec-live-frame">
-            <div class="ec-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>easycms.iitr.ac.in</span></div>
+            <div class="ec-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Easy CMS · prototype</span></div>
             <iframe src="../prototypes/easy-cms/index.html#/home" title="Easy CMS prototype" loading="lazy"></iframe>
           </figure>
           <p class="ec-cap">Runs in your browser with sample content. Changes stay on this device; switching role starts the demo again.</p>
@@ -551,7 +551,7 @@ ${head2("s-20", "Test", "Where it stands, and next", "")}
           </div>
         </a>
         <div class="case-next-actions">
-          <a class="btn btn-primary" href="../index.html#work">
+          <a class="btn btn-primary" href="../#work">
             <span class="dot" aria-hidden="true">
               <svg width="11" height="11" viewBox="3.43 3.43 17.14 17.14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.29" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </span>

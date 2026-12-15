@@ -21,12 +21,12 @@ function incident(sim) {
   const rows = [
     ["Today", "schedule-driven, estimate", [["gap", 34, "Nobody knows yet"], ["tell", 6, "Radio"], ["go", 12, "Store, walk"], ["work", 4, "Refill"]]],
     ["With Saaf Safar", "estimate", [["tell", 3, "Alert, accept"], ["go", 5, "Walk"], ["work", 4, "Refill"]]],
-    ["Simulated week", `median of ${sim.n.toLocaleString("en-IN")} tasks`, [["tell", sim.accept, "Offer to accept"], ["go", sim.travel, "Walk, store"], ["work", sim.clean, "Clean"]]],
+    ["Simulated week", `step medians, ${sim.n.toLocaleString("en-IN")} tasks`, [["tell", sim.accept, "Offer to accept"], ["go", sim.travel, "Walk, store"], ["work", sim.clean, "Clean"]]],
   ];
   const W = 1000, L = 210, scale = (W - L - 70) / 60, rowH = 54, gap = 40;
   const H = rows.length * (rowH + gap) + 40;
   let out = `<svg class="ig ss-ig-incident" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ig-inc-t">
-  <title id="ig-inc-t">Minutes in one incident. Today, estimated: 34 minutes before anyone knows, 6 for the radio, 12 for the store and walk, 4 to refill, 56 in all. With Saaf Safar, estimated: 3 to alert and accept, 5 to walk, 4 to refill, 12 in all. Simulated week, median: ${Math.round(sim.accept + sim.travel + sim.clean)} minutes.</title>`;
+  <title id="ig-inc-t">Minutes in one incident. Today, estimated: 34 minutes before anyone knows, 6 for the radio, 12 for the store and walk, 4 to refill, 56 in all. With Saaf Safar, estimated: 3 to alert and accept, 5 to walk, 4 to refill, 12 in all. Simulated week, the median of each step added up: ${Math.round(sim.accept + sim.travel + sim.clean)} minutes.</title>`;
   [0, 15, 30, 45, 60].forEach((m) => {
     const x = L + m * scale;
     out += `<line x1="${f(x)}" x2="${f(x)}" y1="10" y2="${H - 26}" class="ln"/><text x="${f(x)}" y="${H - 6}" text-anchor="middle" class="t-faint t-mono" font-size="14">${m}${m === 60 ? " min" : ""}</text>`;

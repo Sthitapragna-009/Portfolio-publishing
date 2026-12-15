@@ -1837,6 +1837,38 @@ html.theme-switching .theme-switch-knob {
   --card-arrow:  #b6adff;
 }
 
+/* GitHub skills: each card takes its repo banner's colours. */
+.project[data-accent="liqui9"] {
+  --glass-near:  rgba(43, 107, 255, 0.55);
+  --glass-far:   rgba(255, 90, 54, 0.34);
+  --glass-mid:   rgba(16, 24, 52, 0.88);
+  --glass-deep:  rgba(10, 10, 14, 0.95);
+  --glass-body:  rgba(14, 20, 42, 0.92);
+  --glass-base:  rgba(28, 66, 160, 0.9);
+  --glass-spark: rgba(255, 204, 0, 0.3);
+  --card-arrow:  #ffcc00;
+}
+.project[data-accent="critical-ux"] {
+  --glass-near:  rgba(139, 92, 255, 0.5);
+  --glass-far:   rgba(184, 239, 43, 0.26);
+  --glass-mid:   rgba(22, 16, 40, 0.88);
+  --glass-deep:  rgba(5, 4, 9, 0.95);
+  --glass-body:  rgba(16, 12, 30, 0.92);
+  --glass-base:  rgba(47, 30, 110, 0.9);
+  --glass-spark: rgba(184, 239, 43, 0.28);
+  --card-arrow:  #b8ef2b;
+}
+.project[data-accent="ux-steps"] {
+  --glass-near:  rgba(255, 91, 58, 0.5);
+  --glass-far:   rgba(255, 206, 46, 0.3);
+  --glass-mid:   rgba(44, 26, 18, 0.88);
+  --glass-deep:  rgba(20, 19, 17, 0.95);
+  --glass-body:  rgba(34, 24, 18, 0.92);
+  --glass-base:  rgba(120, 48, 30, 0.9);
+  --glass-spark: rgba(255, 206, 46, 0.3);
+  --card-arrow:  #ffce2e;
+}
+
 /* AeroForm 009: walnut body with the orange control dial's glow. */
 .project[data-accent="aeroform"] {
   --glass-near:  rgba(212, 128, 49, 0.55);

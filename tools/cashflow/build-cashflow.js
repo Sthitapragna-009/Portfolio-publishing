@@ -187,7 +187,7 @@ const CHAPTERS = [
 // ---------- fragments (the old one-page case study, cut into pieces; see split history in git) ----------
 const F_hero = `    <section class="section case-head kq-top" id="cf-top">
       <div class="wrap">
-        <a class="case-back" href="../index.html#work"><span aria-hidden="true">&larr;</span> All projects</a>
+        <a class="case-back" href="../#work"><span aria-hidden="true">&larr;</span> All projects</a>
         <div class="kq-hero reveal">
           <div class="kq-hero-text">
             <p class="kq-label">Banking concept · iPhone, iPad, Apple Watch · 1 week, solo</p>

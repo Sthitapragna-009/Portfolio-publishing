@@ -1219,20 +1219,24 @@
   // shares the width rather than leaving a gap.
   const inGrid = (sel) => (workGrid ? [...workGrid.querySelectorAll(":scope > " + sel)] : []);
   inGrid(".project[data-wide]").forEach((c) => c.classList.add("is-feature-wide"));
-  const paired = inGrid(".project[data-featured]:not([data-wide])");
+  const paired = inGrid(".project[data-featured]:not([data-wide]):not([data-skill])");
   if (paired.length % 2) paired[paired.length - 1].classList.add("is-feature-wide");
   const compact = inGrid(".project:not([data-featured])");
   if (compact.length % 3 === 2) compact.slice(-2).forEach((c) => c.classList.add("is-compact-half"));
   const firstMore = workGrid && workGrid.querySelector(":scope > .project:not([data-featured])");
-  if (firstMore) {
-    const more = document.createElement("h3");
-    more.className = "work-more";
-    more.textContent = "More projects";
-    firstMore.before(more);
+  // The Claude skills close the grid under their own heading.
+  const groupHead = (before, text) => {
+    if (!before) return;
+    const head = document.createElement("h3");
+    head.className = "work-more";
+    head.textContent = text;
+    before.before(head);
     document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
-      more.hidden = b.dataset.filter !== "all";
+      head.hidden = b.dataset.filter !== "all";
     }));
-  }
+  };
+  groupHead(firstMore, "More projects");
+  groupHead(inGrid(".project[data-skill]")[0], "Claude skills on GitHub");
 
   /* ---------- Phone layouts ----------
      Case-study content built for a wide screen, made to read on a phone.

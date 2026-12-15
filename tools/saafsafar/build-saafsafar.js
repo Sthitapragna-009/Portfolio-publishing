@@ -211,7 +211,7 @@ const JOURNEY = [
 const main = `<main id="top">
     <section class="section case-head" id="ss-top">
       <div class="wrap">
-        <a class="case-back" href="../index.html#work"><span aria-hidden="true">&larr;</span> All projects</a>
+        <a class="case-back" href="../#work"><span aria-hidden="true">&larr;</span> All projects</a>
 
         <!-- Hero: every mockup composed into one scene with the title, before the case study begins. -->
         <div class="ss-hero reveal">
@@ -258,7 +258,7 @@ const main = `<main id="top">
           <div><dt>Role</dt><dd>Research planning, service and interaction design, information visualization, front-end prototype</dd></div>
           <div><dt>Context</dt><dd>Delhi T3 departures, run by DIAL (GMR); the layout and data are illustrative, built from public sources</dd></div>
           <div><dt>Status</dt><dd>Concept &middot; research planned &middot; working prototype built on simulated data, not deployed</dd></div>
-          <div><dt>Tools</dt><dd>React, Vite and TypeScript, D3, Observable Framework and Plot</dd></div>
+          <div><dt>Tools</dt><dd>React, Vite and TypeScript, D3, Observable Framework and Plot, coded with Claude Code</dd></div>
         </dl>
       </div>
     </section>
@@ -324,7 +324,7 @@ ${head2("s-01", "Empathise", "The problem", "Rounds run on the clock; passengers
           ].map(([a, b, srcName, href]) => `<li><span class="ss-f-a">${e(a)}</span><span class="ss-f-arrow" aria-hidden="true"></span><span class="ss-f-b">${e(b)}</span><a class="ss-f-src" href="${href}" target="_blank" rel="noopener">${e(srcName)}<span class="sr-only"> (opens a source)</span></a></li>`).join("")}
         </ul>
 ${head2("s-02", "Empathise", "Where the time goes", "One incident, a washroom near Gate 14 running out of tissue in the evening bank. Our estimate: most of the hour passes before anyone knows.")}
-        ${fig(ig.incident(h.phases), "Estimates, not measurements, beside the simulated week’s median. The incident timing log in the research plan replaces them.", "ss-ig--incident")}
+        ${fig(ig.incident(h.phases), `The first two rows are estimates, not measurements. The third adds up the median of each step across the simulated week’s ${h.phases.n.toLocaleString("en-IN")} time-critical tasks; start to finish, the median task took ${Math.round(h.phases.total)} minutes.`, "ss-ig--incident")}
 ${head2("s-03", "Empathise", "Who it touches", "Two organisations, five levels, three shifts. Each level gets only what it needs to act.")}
         <div class="ss-split ss-split--org reveal">
           ${fig(ig.hierarchy(), "The housekeeping hierarchy, a typical model from public tenders and job listings, to be confirmed in interviews. Delhi does not publish it.", "ss-ig--flush")}
@@ -403,9 +403,9 @@ ${head2("s-09", "Prototype", "The ops centre and the weekly story", "A washroom 
         <div class="ss-wide reveal">${dev("o-live.webp", "The live washroom layer for the operations control centre: five tiles and the whole pier, with an event feed", "browser")}</div>
         <div class="ss-story reveal">
           <div class="ss-story-tiles">
-            <div><b>${h.sla.tasks.toLocaleString("en-IN")}</b><span>tasks raised and closed by sensors in the simulated week</span></div>
+            <div><b>${h.sla.tasks.toLocaleString("en-IN")}</b><span>tasks raised and closed by sensors in the simulated week, ${h.phases.n.toLocaleString("en-IN")} of them time-critical</span></div>
             <div><b>${pct(h.sla.now)}</b><span>of Go now tasks reached within 10 minutes, simulated</span></div>
-            <div><b>${Math.round(h.phases.total)} min</b><span>median from alert to confirmed clean, simulated</span></div>
+            <div><b>${Math.round(h.phases.total)} min</b><span>median from alert to confirmed clean, time-critical tasks, simulated</span></div>
             <div><b>${pct(h.sla.positive)}</b><span>of passenger ratings positive, simulated</span></div>
           </div>
           <p class="ss-story-k">Simulated week, Sun 11 to Sat 17 October 2026 · computed when this page was built</p>
@@ -460,8 +460,8 @@ ${head2("s-11", "Test", "How it gets tested, and next", "Planned, not yet run. W
         </ol>
         <div class="ss-subhead reveal"><h3>Where it stands</h3></div>
         <div class="ss-status reveal">
-          <div class="ss-status-col ss-status-col--done"><h4 class="ss-status-h">Built</h4><ul>${["Six touchpoints on one simulation", "Escalation at 2 and 5 minutes", "Store-aware routing", "Automatic shift handover", "Unsensed-fault detection from ratings", "Seven-day history and data story", "Observable notebook", "Hindi and English, spoken Hindi"].map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>
-          <div class="ss-status-col"><h4 class="ss-status-h">Not yet</h4><ul>${["Field research", "Real sensors and a backend", "Integration with GMR systems", "A recorded Hindi voice", "Tableau Public story", "Telugu and other languages"].map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>
+          <div class="ss-status-col ss-status-col--done"><h4 class="ss-status-h">Built</h4><ul>${["Six touchpoints on one simulation", "Escalation at 2 and 5 minutes", "Store-aware routing", "Automatic shift handover", "Unsensed-fault detection from ratings", "Seven-day history and data story", "Observable notebook", "Hindi and English, with Hindi spoken by the device’s own voice"].map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>
+          <div class="ss-status-col"><h4 class="ss-status-h">Not yet</h4><ul>${["Field research", "Real sensors and a backend", "Integration with GMR systems", "A recorded Hindi voice, to replace the device’s", "Tableau Public story", "Telugu and other languages"].map((x) => `<li>${e(x)}</li>`).join("")}</ul></div>
           <div class="ss-status-col ss-status-col--next"><h4 class="ss-status-h">Next</h4><p class="ss-next-big">Shadow three shifts, time five incidents, test the pictograms, then put the cart iPad in gloved hands.</p></div>
         </div>
       </div>
@@ -485,7 +485,7 @@ ${head2("s-11", "Test", "How it gets tested, and next", "Planned, not yet run. W
           </div>
         </a>
         <div class="case-next-actions">
-          <a class="btn btn-primary" href="../index.html#work">
+          <a class="btn btn-primary" href="../#work">
             <span class="dot" aria-hidden="true">
               <svg width="11" height="11" viewBox="3.43 3.43 17.14 17.14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.29" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </span>

@@ -48,13 +48,23 @@ function pages(dir = "") {
   return out;
 }
 
+// Pages git ignores are local drafts: never tag them or list them in the sitemap.
+const isDraft = (p) => {
+  try {
+    execFileSync("git", ["check-ignore", "-q", "--", p], { cwd: ROOT, stdio: "ignore" });
+    return true;
+  } catch (e) {
+    return false;
+  }
+};
+
 const urlOf = (p) => BASE + "/" + (p === "index.html" ? "" : p.replace(/(^|\/)index\.html$/, "$1"));
 
 // Share image for each project: the card image the home page already uses.
 const home = read("index.html");
 const cardImage = {};
 for (const m of home.matchAll(/<a class="project[^>]*href="(projects\/[^"]+)"[\s\S]*?<img src="([^"]+)"/g)) {
-  cardImage[m[1]] = m[2];
+  cardImage[m[1]] = m[2].split("?")[0]; // cards may carry a ?v= cache stamp
 }
 
 function shareImage(p, html) {
@@ -149,7 +159,7 @@ function block(p, html) {
   return "<!-- seo:start -->\n  " + lines.filter(Boolean).join("\n  ") + "\n  <!-- seo:end -->";
 }
 
-const all = pages();
+const all = pages().filter((p) => !isDraft(p));
 const indexable = [];
 for (const p of all) {
   let html = read(p);

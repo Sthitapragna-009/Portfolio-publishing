@@ -76,7 +76,7 @@ const icons = {
 const hero = `
     <section class="section case-head h2-hero">
       <div class="wrap">
-        <a class="case-back" href="../index.html#work"><span aria-hidden="true">&larr;</span> All projects</a>
+        <a class="case-back" href="../#work"><span aria-hidden="true">&larr;</span> All projects</a>
         <div class="h2-hero-grid">
           <div>
             <img class="h2-appicon reveal" src="${A}app-icon.svg" alt="H2o Connect app icon: a water drop inside a house, on a blue squircle" width="54" height="54" />
@@ -416,7 +416,7 @@ const gallery = (cols, items, cls) => '<div class="shots h2-gallery h2-gallery--
 const secDevices = sec(shead("s-devices", "Beyond the phone", "Every screen in the home can stop the pump", "The same rules on the wrist, the speaker and the kitchen display.") +
   gallery(3, [
     shot("dev-aw-1.jpg", 420, 600, "Apple Watch showing H2o: tank at 78%, 1,560 litres, filling with 12 minutes left, and a Stop button", "Apple Watch · glance", "Level and time to full. Stop where the thumb lands."),
-    shot("dev-aw-3.jpg", 420, 600, "Apple Watch alert from H2o Connect: possible leak, 42 litres lost overnight, with Close valve and That was us buttons", "Apple Watch · alert", "The evidence in one line, then the two choices."),
+    shot("dev-aw-3.jpg", 420, 600, "Apple Watch alert from H2o Connect: possible leak, 42 litres lost overnight, with Close valve and That was us buttons", "Apple Watch · alert", "An early version. The kit has no valve yet, so on the phone this alert now pauses automatic filling."),
     shot("dev-aw-4.jpg", 420, 600, "Apple Watch face at 9:41 with an H2o complication: tank at 78%, motor on, full in 12 minutes", "Apple Watch · complication", "The level stays on the watch face all day."),
     shot("dev-galaxy-1.jpg", 800, 936, "Samsung Galaxy Watch showing H2o: an arc gauge around the round screen at 78%, filling with 12 minutes left, and a round Stop button", "Galaxy Watch · status", "An arc gauge suited to the round display."),
     shot("dev-galaxy-2.jpg", 800, 936, "Samsung Galaxy Watch showing an H2o low water alert: 22% with the motor off, and a Start button", "Galaxy Watch · low water", "The same words as the phone, one Start button."),
@@ -640,7 +640,7 @@ const secStatus = sec(shead("s-status", "", "Targets, set before the study", "So
   bx([
     ["48", "px", "smallest touch target"], ["56", "px", "for Stop, never confirmed"], ["200", "%", "text size without breaking"], ["0", "", "states shown by colour alone"],
   ].map(([n, u, t]) => P("w3 t6", num(n, u) + ps(t)))) +
-  fine("The planned study: 8 households, 6 tasks and a two-week diary. The 20 to 40% energy saving is an estimate."));
+  fine("The planned study: 8 households, 6 tasks and a two-week diary. The 20 to 40% energy saving is an estimate for large facilities, not homes."));
 
 const secThemes = sec(shead("s-themes", "", "Dark and light", "Picked in Settings › Appearance, or left to follow the phone. Lime, water blue and the Stop pill look the same in both.") +
   screens([
@@ -690,7 +690,7 @@ const next = `
           </div>
         </a>
         <div class="case-next-actions">
-          <a class="btn btn-primary" href="../index.html#work">
+          <a class="btn btn-primary" href="../#work">
             <span class="dot" aria-hidden="true">
               <svg width="11" height="11" viewBox="3.43 3.43 17.14 17.14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.29" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </span>
