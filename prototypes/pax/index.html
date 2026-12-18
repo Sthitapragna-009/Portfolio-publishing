@@ -139,7 +139,64 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .rowb:hover{filter:brightness(.98)}
 @keyframes pop{0%{transform:scale(.6) rotate(-20deg);opacity:0}60%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none}}
 .pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-@media(prefers-reduced-motion:reduce){.pop,.bar i,.step,.wave path,.seats i.me{animation:none}}
+/* outside the app: home-screen widget and lock-screen hold */
+.os{position:absolute;inset:0;color:#fff;font-variation-settings:"ROND" 40}
+.os.hs{background:radial-gradient(90% 60% at 15% 8%,#8DB4FF 0,rgba(141,180,255,0) 70%),radial-gradient(90% 70% at 95% 85%,#5B4BFF 0,rgba(91,75,255,0) 70%),linear-gradient(180deg,#2A3F9E,#1A1F5C)}
+.os.ls{background:radial-gradient(80% 50% at 80% 12%,#5B4BFF 0,rgba(91,75,255,0) 70%),radial-gradient(90% 60% at 10% 95%,#0B57D0 0,rgba(11,87,208,0) 70%),linear-gradient(180deg,#151a3d,#07091c)}
+.os .sb{color:#fff}
+.wg{position:absolute;overflow:hidden;background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.wg-m{left:22px;right:22px;top:66px;height:214px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px}
+.wg-s{left:22px;top:300px;width:166px;height:166px;padding:14px;display:flex;flex-direction:column}
+.wg-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--onPC)}
+.wg-h .pill{height:22px;font-size:11.5px;padding:0 8px;margin-left:auto}
+.wg-amt{font-size:15px;font-weight:650;margin-top:10px;font-variant-numeric:tabular-nums}
+.wg-bar{height:10px;border-radius:5px;background:var(--pC);margin-top:6px;overflow:hidden}
+.wg-bar i{display:block;height:100%;border-radius:5px;background:var(--p)}
+.wg-t{font-size:11.5px;color:var(--ink2);margin-top:4px}
+.wg-wait{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:8px;border:0;border-radius:14px;background:var(--s2);text-align:left;font:inherit;color:inherit}
+.wg-wait .tile{width:30px;height:30px;border-radius:10px;font-size:11px}
+.wg-wait b{display:block;font-size:13px;font-weight:600}
+.wg-wait small{display:block;font-size:11px;color:var(--ink2)}
+.wg-wait .pill{height:24px;font-size:11.5px;padding:0 9px;margin-left:auto;background:var(--p);color:#fff;flex:none}
+.wg-wait>span:nth-child(2){min-width:0;white-space:nowrap}
+.wg-stop{border:0;border-radius:20px;background:var(--stopC);color:#8C1D18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:650;line-height:1.15;text-align:center;padding:8px}
+.wg-stop.off{background:var(--s2);color:var(--ink2)}
+.wg-s .wg-left{font-size:30px;font-weight:650;letter-spacing:-.03em;margin-top:8px;line-height:1;font-variant-numeric:tabular-nums}
+.wg-s .wg-stop{flex-direction:row;height:44px;margin-top:auto;border-radius:22px;padding:0 12px}
+.apps{position:absolute;display:grid;grid-template-columns:repeat(2,64px);gap:14px 22px}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.app i{display:grid;place-items:center;width:62px;height:62px;border-radius:18px}
+.apps.row4{grid-template-columns:repeat(4,64px);gap:14px 22px}
+.dock{position:absolute;left:14px;right:14px;bottom:18px;height:92px;border-radius:34px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:space-around;padding:0 10px}
+.dock .app span{display:none}
+.srch{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.22);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:550}
+.lk-date{position:absolute;left:0;right:0;top:92px;text-align:center;font-size:19px;font-weight:550;opacity:.92}
+.lk-time{position:absolute;left:0;right:0;top:114px;text-align:center;font-size:104px;line-height:1;font-weight:650;letter-spacing:-.02em;font-variation-settings:"ROND" 100}
+.la{position:absolute;left:12px;right:12px;top:282px;padding:16px;border-radius:30px;background:rgba(12,14,30,.72);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.la-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#C9D7FF}
+.la-h .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#FFB4AB}
+.la-h .live i{width:7px;height:7px;border-radius:4px;background:#FF5449;animation:blink2 1.4s ease-in-out infinite}
+@keyframes blink2{50%{opacity:.25}}
+.la-m{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
+.la-m b{display:block;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.la-m small{display:block;font-size:13px;color:#B7BDD6;margin-top:2px}
+.la-m .tm{font-size:40px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;color:#E9FF1F}
+.la-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden}
+.la-bar i{display:block;height:100%;border-radius:3px;background:#E9FF1F}
+.la-why{font-size:13px;color:#D9DDF0;margin-top:10px}
+.la-why b{color:#fff;font-weight:650}
+.la-b{display:flex;gap:8px;margin-top:12px}
+.la-b button{flex:1;height:46px;border:0;border-radius:23px;font:inherit;font-size:15px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:6px}
+.la-b .st{background:#FFDAD6;color:#8C1D18}
+.la-b .go{background:#0B57D0;color:#fff}
+.nt{position:absolute;left:12px;right:12px;top:540px;display:flex;gap:12px;align-items:center;padding:14px;border-radius:24px;background:rgba(255,255,255,.2);backdrop-filter:blur(18px);border:0;text-align:left;font:inherit;color:#fff}
+.nt .ico{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.nt b{display:block;font-size:14px;font-weight:650}
+.nt span{display:block;font-size:13px;opacity:.88;margin-top:1px}
+.nt small{position:absolute;right:16px;top:12px;font-size:12px;opacity:.7}
+.lk-q{position:absolute;bottom:42px;width:50px;height:50px;border-radius:25px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.hb{position:absolute;left:50%;bottom:9px;width:140px;height:5px;border-radius:3px;background:#fff;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.pop,.bar i,.step,.wave path,.seats i.me,.la-h .live i{animation:none}}
 
 :root{--cookie:path('M16 0l3.2 2.6 4.1-.5 1.5 3.9 3.9 1.5-.5 4.1L32 16l-2.6 3.2.5 4.1-3.9 1.5-1.5 3.9-4.1-.5L16 32l-3.2-2.6-4.1.5-1.5-3.9-3.9-1.5.5-4.1L0 16l2.6-3.2-.5-4.1 3.9-1.5 1.5-3.9 4.1.5z')}
 
@@ -195,7 +252,9 @@ const REQ={
 const M=[
   {id:'setup',label:'Set the rules',c:'var(--p)'},
   {id:'home',label:'Agent home',c:'var(--p)'},
+  {id:'widget',label:'Home-screen widget',c:'var(--p)'},
   {id:'work',label:'Agent at work',c:'var(--p)'},
+  {id:'lock',label:'Lock-screen hold',c:'var(--p)'},
   {id:'bill',label:'Bill ready',c:'var(--p)'},
   {id:'spike',label:'Bill looks high',c:'var(--ask)'},
   {id:'flight',label:'Fare over limit',c:'var(--p)'},
@@ -338,21 +397,60 @@ function scrStopped(){
 <div class="btns"><button class="btn b1" data-go="home">Done</button><button class="btn b2" data-resume>Turn back on with PIN</button></div>`;
 }
 
+/* ---------- outside the app: the widget shows and stops, never pays ---------- */
+const SBW=SB.replace('<div class="sb">','<div class="sb" style="color:#fff">').replace(/<rect /g,'<rect fill="#fff" ').replace('stroke="#000"','stroke="#fff"');
+const g=(d,c)=>`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="${c||'#fff'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const GL={cam:'M4 8h3l2-2.5h6L17 8h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',note:'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',map:'M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20',music:'M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',mail:'M3 6h18v12H3zM3 7l9 6 9-6',photo:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9.5h.01',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z',chat:'M4 5h16v11H9l-5 4z',web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',flash:'M13 2L5 14h6l-1 8 8-12h-6z',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1'};
+const app=(k,label,bg)=>`<span class="app"><i style="background:${bg}">${g(GL[k])}</i><span>${label}</span></span>`;
+const payApp=`<span class="app"><i style="background:#fff">${cookie(40,'#0B57D0')}</i><span>Payments</span></span>`;
+function scrWidget(){
+  const A=R.agent,L=R.limits,off=st.stopped,left=L.perMonthINR-A.spentThisMonthINR,pct=Math.round(A.spentThisMonthINR/L.perMonthINR*100);
+  const badge=off?cookie(20,'#B3261E',SQ):cookie(20,'#0B57D0');
+  const stopBtn=(cls)=>off?`<button class="wg-stop off ${cls||''}" data-go="home">${ic.lock.replace(/#fff/g,'#43474E')}Stopped. Turn on in the app</button>`:`<button class="wg-stop ${cls||''}" data-go="stopped" aria-label="Stop the agent now">${ic.stopc}Stop agent</button>`;
+  return `<div class="os hs">${SBW}
+<div class="wg wg-m"><div><div class="wg-h">${badge}${A.name}<span class="pill" style="background:${off?'var(--stopC)':'var(--okC)'};color:${off?'var(--onStop)':'var(--onOk)'}">${off?'Stopped':'Active'}</span></div>
+<div class="wg-amt">${inr(A.spentThisMonthINR)} of ${inr(L.perMonthINR)}</div><div class="wg-bar"><i style="width:${pct}%"></i></div><div class="wg-t">${inr(left)} left this month</div>
+${off?'<div class="wg-t" style="margin-top:12px">Nothing new can start until you turn it back on with your PIN.</div>':`<button class="wg-wait" data-go="bill">${tile(REQ.bill)}<span><b>City Power ₹1,840</b><small>Ready for you</small></span><span class="pill">Review</span></button>`}
+<div class="wg-t" style="margin-top:8px">Last: Jal Board ₹620, rule: saved billers</div></div>
+${stopBtn()}</div>
+<div class="wg wg-s"><div class="wg-h">${badge}Agent</div><div class="wg-left">${inr(left)}</div><div class="wg-t">left of ${inr(L.perMonthINR)}</div>${stopBtn()}</div>
+<div class="apps" style="left:218px;top:300px">${app('cam','Camera','#5F6368')}${app('note','Notes','#E3A008')}${app('map','Maps','#188038')}${app('mail','Mail','#1A73E8')}</div>
+<div class="apps row4" style="left:22px;top:492px">${app('photo','Photos','#D93025')}${app('clock','Clock','#202124')}${app('sun','Weather','#4C8DF6')}${payApp}</div>
+<div class="apps row4" style="left:22px;top:592px">${app('note','Files','#1A73E8')}${app('gear','Settings','#5F6368')}${app('phone','Contacts','#8E5BD9')}${app('music','Podcasts','#9334E6')}</div>
+<div class="srch">${g('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4').replace('width="30" height="30"','width="14" height="14"')}Search</div>
+<div class="dock">${app('phone','Phone','#34A853')}${app('chat','Messages','#1E8E3E')}${app('web','Browser','#1A73E8')}${app('music','Music','#E8453C')}</div>
+<i class="hb"></i></div>`;
+}
+function scrLock(){
+  const mm=String(Math.floor(st.t/60)).padStart(2,'0'),ss=String(st.t%60).padStart(2,'0'),pct=Math.round(st.t/(20*60)*100);
+  return `<div class="os ls">${SBW}
+<svg style="position:absolute;left:50%;top:62px;transform:translateX(-50%)" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><rect x="1" y="8" width="14" height="11" rx="3" fill="#fff"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+<div class="lk-date">Tuesday 1 December</div><div class="lk-time">9:41</div>
+<div class="la" role="group" aria-label="Seat held by your trip agent"><div class="la-h">${cookie(24,'#0B57D0')}Trip agent, seat 12A held<span class="live"><i></i>Live</span></div>
+<div class="la-m"><span><b>DEL → BLR, ₹6,248</b><small>FlyRight 07:10, Sun 14 Dec</small></span><span class="tm" id="tm">${mm}:${ss}</span></div>
+<div class="la-bar"><i id="tmb" style="width:${pct}%"></i></div>
+<div class="la-why"><b>Over your ₹5,000 agent limit,</b> so you pay this one with your UPI PIN. The fare is locked until the timer ends.</div>
+<div class="la-b"><button class="st" data-go="stopped">${ic.stopc}Stop</button><button class="go" data-go="flight">Pay in the app</button></div></div>
+<button class="nt" data-go="bill"><span class="ico">${cookie(28,'#0B57D0')}</span><span><b>City Power bill ready</b><span>₹1,840, within your rules. Review in the app.</span></span><small>now</small></button>
+<span class="lk-q" style="left:44px">${g(GL.flash)}</span><span class="lk-q" style="right:44px">${g(GL.cam)}</span>
+<i class="hb"></i></div>`;
+}
+
 /* ---------- the rule panel ---------- */
 function panel(){
-  const id=st.m==='paid'?st.paid:st.m==='work'?'flight':st.m;
+  const id=st.m==='paid'?st.paid:(st.m==='work'||st.m==='lock')?'flight':st.m;
   const q=REQ[id];
   const chips=(on)=>Object.entries(OUT).map(([k,v])=>`<span class="${k===on?'on '+k:''}" style="${k===on?'background:'+v[2]:''}">${v[1]}</span>`).join('');
   if(!q||st.m==='stopped'){
     const off=st.m==='stopped'||st.stopped;
-    $('verdict').textContent=off?'Stopped: nothing new can start':st.m==='setup'?'Setting the rules':'Agent active, 2 items waiting';
+    $('verdict').textContent=off?'Stopped: nothing new can start':st.m==='setup'?'Setting the rules':st.m==='widget'?'On the home screen: it shows and stops, never pays':'Agent active, 2 items waiting';
     $('scale').innerHTML=chips(off?'stop':'');
     $('table').innerHTML=`<table><thead><tr><th>Rule</th><th>Setting</th></tr></thead><tbody><tr><td>Per payment</td><td class="n">Up to ${inr(R.limits.perPaymentINR)}</td></tr><tr><td>Per month</td><td class="n">Up to ${inr(R.limits.perMonthINR)}</td></tr><tr><td>Merchants</td><td>${[...R.agent.billers,...R.agent.bookingSites].join(', ')}</td></tr><tr><td>Ask when</td><td>${[R.askWhen.billOverAverageMultiple?'Bill over '+R.askWhen.billOverAverageMultiple.toFixed(1)+'× usual':'',R.askWhen.priceChangedSinceFound?'price changes':'',R.askWhen.everyPayment?'every payment':''].filter(Boolean).join(', ')||'Never'}</td></tr><tr><td>Expires</td><td>${R.agent.activeUntil}, or 6 months unused</td></tr></tbody></table>`;
     $('foot').textContent='Only the account holder can change these, with a UPI PIN. The agent cannot edit its own rules.';
     return;
   }
   const c=check(q);
-  $('verdict').textContent=st.m==='paid'?(st.by==='you'?'Paid by the person, outside the agent':'Approved, then paid'):st.m==='work'?'Working: the fare will be checked before payment':OUT[c.out][0];
+  $('verdict').textContent=st.m==='paid'?(st.by==='you'?'Paid by the person, outside the agent':'Approved, then paid'):st.m==='work'?'Working: the fare will be checked before payment':st.m==='lock'?'Seat held on the lock screen. Paying opens the app':OUT[c.out][0];
   $('scale').innerHTML=chips(c.out);
   $('table').innerHTML=`<table><thead><tr><th>Check</th><th>Limit</th><th>This request</th><th>Result</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="res" style="color:${r[3]==='ask'?'#7A5900':OUT[r[3]][2]}">${OUT[r[3]][1]}</td></tr>`).join('')}</tbody></table>`;
   $('foot').textContent='Checked before anything reaches UPI, in the order Stop, Hand over, Ask, Proceed. The AI can recommend; it cannot change these rules.';
@@ -360,14 +458,14 @@ function panel(){
 function fit(){const vp=$('vp');if(vp&&!document.documentElement.classList.contains('bare'))$('scr').style.setProperty('--k',vp.clientWidth/402)}
 function render(){
   const s=st.m;
-  $('scr').innerHTML=s==='home'?scrHome():s==='setup'?scrSetup():s==='work'?scrWork():s==='paid'?scrPaid():s==='stopped'?scrStopped():scrRequest(s);
+  $('scr').innerHTML=s==='home'?scrHome():s==='setup'?scrSetup():s==='work'?scrWork():s==='widget'?scrWidget():s==='lock'?scrLock():s==='paid'?scrPaid():s==='stopped'?scrStopped():scrRequest(s);
   $('mlist').innerHTML=M.map((m,i)=>`<li><button data-go="${m.id}" aria-current="${m.id===s}"><span class="n">${i+1}</span><span>${m.label}</span><span class="k" style="background:${m.c}"></span></button></li>`).join('');
   $('lim').value=R.limits.perPaymentINR;$('limO').textContent=inr(R.limits.perPaymentINR);
   $('mul').value=R.askWhen.billOverAverageMultiple||1.5;$('mulO').textContent=(R.askWhen.billOverAverageMultiple||1.5).toFixed(1)+'×';
   panel();fit();
   try{if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s)}catch(e){}
 }
-function go(id,fromList){if(M.some(m=>m.id===id)){st.m=id;st.note='';if(id==='stopped')st.stopped=true;if(fromList&&id!=='home'&&id!=='stopped')st.stopped=false;render()}}
+function go(id,fromList){if(M.some(m=>m.id===id)){st.m=id;st.note='';if(id==='stopped')st.stopped=true;if(fromList&&id!=='home'&&id!=='widget'&&id!=='stopped')st.stopped=false;render()}}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,!!g.closest('#mlist'));return}
   if(e.target.closest('[data-resume]')){st.stopped=false;st.m='home';render();return}
@@ -382,7 +480,7 @@ $('reset').addEventListener('click',()=>{R.limits.perPaymentINR=base.per;R.askWh
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.m)go(h)});
 window.addEventListener('resize',fit);
 /* the seat-hold timer counts down while the work screen is open */
-if(!document.documentElement.classList.contains('bare'))setInterval(()=>{if(st.m==='work'&&st.t>0){st.t--;const el=$('tm');if(el)el.textContent=String(Math.floor(st.t/60)).padStart(2,'0')+':'+String(st.t%60).padStart(2,'0')}},1000);
+if(!document.documentElement.classList.contains('bare'))setInterval(()=>{if((st.m==='work'||st.m==='lock')&&st.t>0){st.t--;const el=$('tm');if(el)el.textContent=String(Math.floor(st.t/60)).padStart(2,'0')+':'+String(st.t%60).padStart(2,'0');const b=$('tmb');if(b)b.style.width=Math.round(st.t/1200*100)+'%'}},1000);
 fetch('rules.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.limits){R.limits.perPaymentINR=Math.min(UPI_MAX,j.limits.perPaymentINR);R.limits.perMonthINR=j.limits.perMonthINR;R.askWhen.billOverAverageMultiple=j.askWhen.billOverAverageMultiple;R.askWhen.priceChangedSinceFound=j.askWhen.priceChangedSinceFound!==false;Object.assign(R.agent,j.agent);base.per=R.limits.perPaymentINR;base.mul=R.askWhen.billOverAverageMultiple;render()}}).catch(()=>{});
 const h=location.hash.slice(1);if(M.some(m=>m.id===h))st.m=h;
 render();
