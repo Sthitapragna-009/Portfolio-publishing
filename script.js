@@ -306,7 +306,10 @@
       // Cover-fit region F into rect R.
       const s = Math.max(R.w / (F.w * PW), R.h / (F.h * PH));
       const px = R.x + R.w / 2 - (F.x + F.w / 2) * PW * s;
-      const py = R.y + R.h / 2 - (F.y + F.h / 2) * PH * s;
+      // A squarer frame crops top and bottom. Settled, take most of that from
+      // the bottom, so the hair keeps its headroom.
+      const spare = F.h * PH - R.h / s;
+      const py = R.y - (F.y * PH + spare * lerp(0.5, 0.1, b)) * s;
       const f = (n) => n.toFixed(2);
       panel.style.clipPath = `inset(${f(R.y)}px ${f(G.w - R.x - R.w)}px ${f(G.h - R.y - R.h)}px ${f(R.x)}px round ${f(rad)}px)`;
       photo.style.transform = `translate3d(${f(px)}px, ${f(py)}px, 0) scale(${s.toFixed(5)})`;

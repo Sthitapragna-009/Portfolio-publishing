@@ -190,37 +190,38 @@
             </figcaption>
           </figure>
 
-          <div class="as-body about-body">
-            <p class="eyebrow as-item">About me</p>
+          <div class="as-body about-body as-item">
+            <div class="as-top as-item">
+              <p class="eyebrow">About me</p>
+              <p class="about-edu">M.Des in Design, IIT Roorkee</p>
+            </div>
             <h2 class="about-statement as-item" id="aboutTitle"><span class="sr-only">I am Sthitapragna Kollepara. </span>I work ideas out by building them.</h2>
             <p class="as-item">Research comes first. Then I make something people can try, from a rough model to a working coded prototype.</p>
             <p class="as-item">I want the craft to hold up in daily use. When I am not designing, I tell stories through photography.</p>
-            <p class="tools-label as-item">Education</p>
-            <p class="about-edu as-item">M.Des in Design, IIT Roorkee</p>
             <p class="tools-label as-item">Tools</p>
             <ul class="tools as-item">
               <li class="tool">
-                <span class="tool-mark"><img src="assets/tool-logos/claude.svg" width="34" height="34" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--claude" aria-hidden="true"></span>
                 <span class="tool-name">Claude</span>
               </li>
               <li class="tool">
-                <span class="tool-mark"><img src="assets/tool-logos/figma.svg" width="23" height="34" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--figma" aria-hidden="true"></span>
                 <span class="tool-name">Figma</span>
               </li>
               <li class="tool">
-                <span class="tool-mark tool-mark--app"><img src="assets/tool-logos/photoshop.svg" width="36" height="35" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--photoshop" aria-hidden="true"></span>
                 <span class="tool-name">Photoshop</span>
               </li>
               <li class="tool">
-                <span class="tool-mark tool-mark--app"><img src="assets/tool-logos/lightroom.svg" width="36" height="35" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--lightroom" aria-hidden="true"></span>
                 <span class="tool-name">Lightroom</span>
               </li>
               <li class="tool">
-                <span class="tool-mark"><img src="assets/tool-logos/fusion.webp" width="36" height="36" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--fusion" aria-hidden="true"></span>
                 <span class="tool-name">Fusion 360</span>
               </li>
               <li class="tool">
-                <span class="tool-mark tool-mark--app"><img src="assets/tool-logos/vizcom.webp" width="36" height="36" alt="" decoding="async" /></span>
+                <span class="tool-mark tool-mark--vizcom" aria-hidden="true"></span>
                 <span class="tool-name">Vizcom</span>
               </li>
             </ul>
@@ -691,8 +692,46 @@
     </div>
   </section>
 
+  <!-- ===================== PROCESS ===================== -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="ghost" aria-hidden="true">My process</p>
+        <p class="eyebrow">How it runs</p>
+        <h2 class="display section-title">Four steps, no mystery.</h2>
+      </div>
+
+      <div class="process-grid">
+        <article class="step reveal">
+          <p class="step-index">01</p>
+          <svg class="step-fig" viewBox="0 0 240 120" fill="currentColor" aria-hidden="true"><circle cx="16" cy="30" r="10"/><circle cx="62" cy="92" r="10"/><circle cx="84" cy="22" r="10"/><circle cx="112" cy="62" r="10"/><circle cx="146" cy="104" r="10"/><circle cx="158" cy="34" r="10"/><circle cx="198" cy="72" r="10"/><circle cx="226" cy="18" r="10"/></svg>
+          <h3 class="step-name">Discover</h3>
+          <p class="step-copy">Understand the people, the constraints and what success actually looks like before anything gets drawn.</p>
+        </article>
+        <article class="step reveal" data-delay="1">
+          <p class="step-index">02</p>
+          <svg class="step-fig" viewBox="0 0 240 120" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="30" r="8.5"/><circle cx="198" cy="100" r="8.5"/><circle cx="226" cy="26" r="8.5"/></g><path fill="none" stroke="currentColor" stroke-width="8" d="M48 34V8h26M150 8h26v26M176 86v26h-26M74 112H48V86"/><circle cx="84" cy="42" r="10"/><circle cx="140" cy="38" r="10"/><circle cx="112" cy="62" r="10"/><circle cx="82" cy="84" r="10"/><circle cx="144" cy="82" r="10"/></svg>
+          <h3 class="step-name">Frame</h3>
+          <p class="step-copy">Turn the research into a sharp brief: the problem worth solving, and the edges around it.</p>
+        </article>
+        <article class="step reveal" data-delay="2">
+          <p class="step-index">03</p>
+          <svg class="step-fig" viewBox="0 0 240 120" fill="currentColor" aria-hidden="true"><circle cx="26" cy="26" r="26"/><path d="M64 0h52v52H64zM128 52 154 0l26 52zM192 0a48 52 0 0 1 48 52h-48z"/><path d="M0 68h52a52 52 0 0 1-52 52zM64 120l26-52 26 52zM188 68h52v52h-52z"/><circle cx="152" cy="94" r="26"/></svg>
+          <h3 class="step-name">Design</h3>
+          <p class="step-copy">Flows, states and visual system. Reviewed against the brief, not against taste alone.</p>
+        </article>
+        <article class="step reveal" data-delay="3">
+          <p class="step-index">04</p>
+          <svg class="step-fig" viewBox="0 0 240 120" fill="currentColor" aria-hidden="true"><path d="M80 38a40 38 0 0 1 80 0zM40 38h160v41H40zM0 79h100v41H0zM140 79h100v41H140zM100 79h40v41a20 20 0 0 0-40 0z"/></svg>
+          <h3 class="step-name">Build</h3>
+          <p class="step-copy">Developed into something responsive and real, then tested, handed over and documented.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== CAPABILITIES ===================== -->
-  <section class="section" id="services">
+  <section class="section section-light" id="services">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="ghost" aria-hidden="true">What I do</p>
@@ -701,23 +740,9 @@
       </div>
 
       <div class="cap-list" id="capList">
-        <div class="cap" data-open="true">
-          <button class="cap-trigger" aria-expanded="true">
-            <span class="cap-index">01</span>
-            <span class="cap-name">Industrial Design Concept &amp; Prototyping</span>
-            <span class="cap-toggle" aria-hidden="true">
-              <svg width="13" height="13" viewBox="2.67 2.67 18.67 18.67" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.49" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            </span>
-          </button>
-          <div class="cap-panel"><div><p>
-            Form development, CMF and physical models. Sketch through foam, 3D print and
-            hand-finished prototypes, specified so the thing can actually be made.
-          </p></div></div>
-        </div>
-
         <div class="cap">
           <button class="cap-trigger" aria-expanded="false">
-            <span class="cap-index">02</span>
+            <span class="cap-index">01</span>
             <span class="cap-name">Product &amp; UI Design</span>
             <span class="cap-toggle" aria-hidden="true">
               <svg width="13" height="13" viewBox="2.67 2.67 18.67 18.67" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.49" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -731,7 +756,7 @@
 
         <div class="cap">
           <button class="cap-trigger" aria-expanded="false">
-            <span class="cap-index">03</span>
+            <span class="cap-index">02</span>
             <span class="cap-name">Applied Research</span>
             <span class="cap-toggle" aria-hidden="true">
               <svg width="13" height="13" viewBox="2.67 2.67 18.67 18.67" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.49" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -740,6 +765,20 @@
           <div class="cap-panel"><div><p>
             Field studies, contextual interviews and synthesis that actually reach the
             design, not a deck that gets filed away. Most of my projects start here.
+          </p></div></div>
+        </div>
+
+        <div class="cap">
+          <button class="cap-trigger" aria-expanded="false">
+            <span class="cap-index">03</span>
+            <span class="cap-name">Industrial Design Concept &amp; Prototyping</span>
+            <span class="cap-toggle" aria-hidden="true">
+              <svg width="13" height="13" viewBox="2.67 2.67 18.67 18.67" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.49" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            </span>
+          </button>
+          <div class="cap-panel"><div><p>
+            Form development, CMF and physical models. Sketch through foam, 3D print and
+            hand-finished prototypes, specified so the thing can actually be made.
           </p></div></div>
         </div>
 
@@ -756,40 +795,6 @@
             rules that keep it consistent as it scales across surfaces.
           </p></div></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PROCESS ===================== -->
-  <section class="section section-light" id="process">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="ghost" aria-hidden="true">My process</p>
-        <p class="eyebrow">How it runs</p>
-        <h2 class="display section-title">Four steps, no mystery.</h2>
-      </div>
-
-      <div class="process-grid">
-        <article class="step reveal">
-          <p class="step-index">01</p>
-          <h3 class="step-name">Discover</h3>
-          <p class="step-copy">Understand the people, the constraints and what success actually looks like before anything gets drawn.</p>
-        </article>
-        <article class="step reveal" data-delay="1">
-          <p class="step-index">02</p>
-          <h3 class="step-name">Frame</h3>
-          <p class="step-copy">Turn the research into a sharp brief: the problem worth solving, and the edges around it.</p>
-        </article>
-        <article class="step reveal" data-delay="2">
-          <p class="step-index">03</p>
-          <h3 class="step-name">Design</h3>
-          <p class="step-copy">Flows, states and visual system. Reviewed against the brief, not against taste alone.</p>
-        </article>
-        <article class="step reveal" data-delay="3">
-          <p class="step-index">04</p>
-          <h3 class="step-name">Build</h3>
-          <p class="step-copy">Developed into something responsive and real, then tested, handed over and documented.</p>
-        </article>
       </div>
     </div>
   </section>
