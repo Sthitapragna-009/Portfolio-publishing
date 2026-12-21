@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Sthitapragna Kollepara &mdash; Design Generalist, IIT Roorkee</title>
+  <title>Sthitapragna Kollepara &mdash; Designer, IIT Roorkee</title>
   <meta name="description" content="Designer across products, systems and services, from IIT Roorkee's Department of Design. Product UI, mobility systems, brand and applied research — designed and built end to end." />
   <meta name="google-site-verification" content="oRHUMTOvrohyOr1J0jZ9K_S6ZVA4cqWX7GK71r464bg" />
   <!-- seo:start -->
   <link rel="canonical" href="https://kspportfolio-one.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sthitapragna Kollepara — Portfolio" />
-  <meta property="og:title" content="Sthitapragna Kollepara — Design Generalist, IIT Roorkee" />
+  <meta property="og:title" content="Sthitapragna Kollepara — Designer, IIT Roorkee" />
   <meta property="og:description" content="Designer across products, systems and services, from IIT Roorkee's Department of Design. Product UI, mobility systems, brand and applied research — designed and built end to end." />
   <meta property="og:url" content="https://kspportfolio-one.vercel.app/" />
   <meta property="og:image" content="https://kspportfolio-one.vercel.app/assets/og/index.jpg" />
@@ -88,18 +88,23 @@
     <div class="wrap hero-inner">
       <div class="hero-band">
         <figure class="hero-panel hero-panel--portrait">
-          <img src="assets/night.webp" srcset="assets/night-840.webp 840w, assets/night.webp 1200w" sizes="(max-width: 700px) 100vw, 29vw" width="1200" height="1600" alt="Lying back on a motorcycle under the Milky Way" fetchpriority="high" />
+          <img src="assets/night.webp" srcset="assets/night-840.webp 840w, assets/night.webp 1200w" sizes="(max-width: 860px) 100vw, 48vw" width="1200" height="1600" alt="Lying back on a motorcycle under the Milky Way" fetchpriority="high" />
         </figure>
         <figure class="hero-panel hero-panel--wide">
-          <img src="assets/hero.webp" width="2000" height="1333" alt="KSP on a motorcycle at dusk" fetchpriority="high" />
+          <!-- Beside the night shot the crop comes in close, so the word sits
+               below the face. Phones keep the full frame. -->
+          <picture>
+            <source media="(min-width: 861px)" srcset="assets/hero-close.webp" width="1420" height="1036" />
+            <img src="assets/hero.webp" width="2000" height="1333" alt="KSP on a motorcycle at dusk" fetchpriority="high" />
+          </picture>
         </figure>
 
         <h1 class="display hero-title">
-          <span class="sr-only">Creative design generalist</span>
+          <span class="sr-only">Creative designer</span>
 
           <span class="hero-word" aria-hidden="true">
             <!-- Invisible longest word ("Creative") reserves the slot so
-                 "Design generalist" stays put as the words cycle. -->
+                 "Designer" stays put as the words cycle. -->
             <span class="hero-word-sizer">Creative</span>
             <span class="hero-word-list" id="heroWords">
             <span class="hero-word-item is-active">Creative</span>
@@ -108,18 +113,12 @@
             </span>
           </span>
 
-          <span class="hero-title-static" aria-hidden="true">Design generalist</span>
+          <span class="hero-title-static" aria-hidden="true">Designer</span>
         </h1>
       </div>
 
       <div class="hero-bottom">
-        <p class="hero-role">Product and industrial designer · M.Des, IIT Roorkee</p>
         <p class="hero-statement">I design products, systems and the services that connect them.</p>
-        <ul class="hero-facts">
-          <li>Built a rideable pod rig for an autonomous campus service</li>
-          <li>Sole designer on H2o Connect for Dwaj-Tech, in six weeks</li>
-          <li>Two registered chess-piece designs, made with Etikoppaka artisans</li>
-        </ul>
         <div class="hero-proof">
           <a class="btn btn-primary" href="#work">
             <span class="dot" aria-hidden="true">
@@ -193,61 +192,38 @@
 
           <div class="as-body about-body">
             <p class="eyebrow as-item">About me</p>
-            <h2 class="about-statement as-item" id="aboutTitle"><span class="sr-only">I am Sthitapragna Kollepara. </span>My work runs from apps and vehicles to lamps and brand identities.</h2>
-            <p class="as-item">Applying hands-on prototyping and research-driven methods across systems, mobility, and UI/UX.</p>
-            <p class="as-item">Passionate about blending craft with function, and capturing narratives through photography.</p>
+            <h2 class="about-statement as-item" id="aboutTitle"><span class="sr-only">I am Sthitapragna Kollepara. </span>I work ideas out by building them.</h2>
+            <p class="as-item">Research comes first. Then I make something people can try, from a rough model to a working coded prototype.</p>
+            <p class="as-item">I want the craft to hold up in daily use. When I am not designing, I tell stories through photography.</p>
+            <p class="tools-label as-item">Education</p>
+            <p class="about-edu as-item">M.Des in Design, IIT Roorkee</p>
             <p class="tools-label as-item">Tools</p>
             <ul class="tools as-item">
-            <li class="tool">
-              <span class="tool-mark" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                  <path d="M12.00 10.40L12.00 2.40M12.87 10.65L16.27 5.35M13.46 11.34L20.37 8.18M13.58 12.23L20.12 13.17M13.21 13.05L19.26 18.29M12.45 13.54L14.25 19.68M11.55 13.54L9.35 21.02M10.79 13.05L5.73 17.44M10.42 12.23L2.50 13.37M10.54 11.34L4.90 8.76M11.13 10.65L7.08 4.34" />
-                </svg>
-              </span>
-              <span class="tool-name">Claude</span>
-            </li>
-            <li class="tool">
-              <span class="tool-mark" aria-hidden="true">
-                <!-- The Figma mark: five pieces. Separated by tone rather than
-                     by brand colour, so the row stays in the page palette. -->
-                <svg width="15" height="22" viewBox="0 0 38 57" fill="currentColor">
-                  <path d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5z" opacity="1" />
-                  <path d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0z" opacity=".72" />
-                  <path d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z" opacity=".55" />
-                  <path d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0z" opacity=".86" />
-                  <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" opacity=".4" />
-                </svg>
-              </span>
-              <span class="tool-name">Figma</span>
-            </li>
-            <li class="tool">
-              <span class="tool-mark tool-mark--type" aria-hidden="true">Ps</span>
-              <span class="tool-name">Photoshop</span>
-            </li>
-            <li class="tool">
-              <span class="tool-mark tool-mark--type" aria-hidden="true">Lr</span>
-              <span class="tool-name">Lightroom</span>
-            </li>
-            <li class="tool">
-              <span class="tool-mark" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7Z" />
-                  <path d="M3.6 7 12 11.6 20.4 7" />
-                  <path d="M12 11.6v9.8" />
-                </svg>
-              </span>
-              <span class="tool-name">Fusion 360</span>
-            </li>
-            <li class="tool">
-              <span class="tool-mark" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4.6 5.4 12 18.6l7.4-13.2" />
-                  <path d="M9.2 5.4 12 10.4l2.8-5" opacity=".45" />
-                </svg>
-              </span>
-              <span class="tool-name">Vizcom</span>
-            </li>
-          </ul>
+              <li class="tool">
+                <span class="tool-mark"><img src="assets/tools/claude.svg" width="34" height="34" alt="" decoding="async" /></span>
+                <span class="tool-name">Claude</span>
+              </li>
+              <li class="tool">
+                <span class="tool-mark"><img src="assets/tools/figma.svg" width="23" height="34" alt="" decoding="async" /></span>
+                <span class="tool-name">Figma</span>
+              </li>
+              <li class="tool">
+                <span class="tool-mark tool-mark--app"><img src="assets/tools/photoshop.svg" width="36" height="35" alt="" decoding="async" /></span>
+                <span class="tool-name">Photoshop</span>
+              </li>
+              <li class="tool">
+                <span class="tool-mark tool-mark--app"><img src="assets/tools/lightroom.svg" width="36" height="35" alt="" decoding="async" /></span>
+                <span class="tool-name">Lightroom</span>
+              </li>
+              <li class="tool">
+                <span class="tool-mark"><img src="assets/tools/fusion.webp" width="36" height="36" alt="" decoding="async" /></span>
+                <span class="tool-name">Fusion 360</span>
+              </li>
+              <li class="tool">
+                <span class="tool-mark tool-mark--app"><img src="assets/tools/vizcom.webp" width="36" height="36" alt="" decoding="async" /></span>
+                <span class="tool-name">Vizcom</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

@@ -281,8 +281,9 @@
         ni = out(seg(p, 0.16, 0.28));
         n1 = out(seg(p, 0.2, 0.34));
         n2 = out(seg(p, 0.25, 0.39));
-        // Six items; the last one lands exactly at the end of the track.
-        t = (i) => out(seg(p, 0.62 + i * 0.04, 0.8 + i * 0.04));
+        // However many items, the last one lands exactly at the end of the track.
+        const step = 0.2 / Math.max(1, items.length - 1);
+        t = (i) => out(seg(p, 0.62 + i * step, 0.8 + i * step));
       } else {
         // No pin: open from 72% to the full slot as it comes into view.
         const k = lerp(0.72, 1, out(p));
