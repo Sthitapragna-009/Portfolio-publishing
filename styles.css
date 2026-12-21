@@ -4901,12 +4901,12 @@ body.is-locked { overflow: hidden; }
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
 }
-.tool-mark--claude { --logo: url("assets/tool-logos/claude.svg"); }
-.tool-mark--figma { --logo: url("assets/tool-logos/figma.svg"); }
-.tool-mark--photoshop { --logo: url("assets/tool-logos/photoshop.svg"); }
-.tool-mark--lightroom { --logo: url("assets/tool-logos/lightroom.svg"); }
-.tool-mark--fusion { --logo: url("assets/tool-logos/fusion.webp"); }
-.tool-mark--vizcom { --logo: url("assets/tool-logos/vizcom.webp"); }
+.tool-mark--claude { --logo: url("assets/tool-logos/claude.svg?v=2"); }
+.tool-mark--figma { --logo: url("assets/tool-logos/figma.svg?v=2"); }
+.tool-mark--photoshop { --logo: url("assets/tool-logos/photoshop.svg?v=2"); }
+.tool-mark--lightroom { --logo: url("assets/tool-logos/lightroom.svg?v=2"); }
+.tool-mark--fusion { --logo: url("assets/tool-logos/fusion.webp?v=2"); }
+.tool-mark--vizcom { --logo: url("assets/tool-logos/vizcom.webp?v=2"); }
 
 .tool-name {
   font-size: 0.875rem;
