@@ -43,10 +43,10 @@ function problemLoop() {
     out += `<circle cx="${f(x)}" cy="${f(y)}" r="34" class="${tone === "alert" ? "node-alert" : i === 0 ? "node-acc" : "node"}"/>`;
     out += use(`i-${icon}`, x, y, 28, tone === "alert" || i === 0 ? "ico-on" : "ico");
     const [lx, ly] = pol(cx, cy, R + 56, a);
-    out += outsideLabel(lx, ly - (a === 0 ? 14 : a === 180 ? -6 : 8), cx, lines, tone === "alert" ? "t-org" : "t-ink", 17);
+    out += outsideLabel(lx, ly - (a === 0 ? 14 : a === 180 ? -6 : 8), cx, lines, tone === "alert" ? "t-org" : "t-ink", 20.5);
   });
   out += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" class="t-ink t-big" font-size="44">1 person</text>
-  <text x="${cx}" y="${cy + 26}" text-anchor="middle" class="t-dim" font-size="18">for every update</text></svg>`;
+  <text x="${cx}" y="${cy + 26}" text-anchor="middle" class="t-dim" font-size="20.5">for every update</text></svg>`;
   return out;
 }
 
@@ -86,54 +86,55 @@ function sitemap() {
       const rot = left ? norm + 90 : norm - 90;
       labels += `<text x="${f(tx)}" y="${f(ty)}" transform="rotate(${f(rot)} ${f(tx)} ${f(ty)})" text-anchor="${left ? "end" : "start"}" dominant-baseline="middle" font-size="17" class="${flag ? "t-org t-b" : "t-dim"}">${esc(leaf)}</text>`;
     });
-    nodes += `<circle cx="${f(gx)}" cy="${f(gy)}" r="46" class="${groupFlag ? "node-alert-ring" : "node-acc"}"/>
-      <text x="${f(gx)}" y="${f(gy - 4)}" text-anchor="middle" font-size="15.5" class="t-on t-b">${esc(name.length > 11 ? name.slice(0, 8) + "…" : name)}</text>
-      <text x="${f(gx)}" y="${f(gy + 16)}" text-anchor="middle" font-size="14" class="t-on-dim">${leaves.length} pages</text>`;
-    if (groupFlag) {
-      const [fx, fy] = pol(cx, cy, Rg - 70, mid);
-      labels += `<text x="${f(fx)}" y="${f(fy)}" text-anchor="middle" font-size="15" class="t-org t-b">${esc(groupFlag)}</text>`;
-    }
+    nodes += `<circle cx="${f(gx)}" cy="${f(gy)}" r="68" class="${groupFlag ? "node-alert-ring" : "node-acc"}"/>
+      <text x="${f(gx)}" y="${f(gy - 3)}" text-anchor="middle" font-size="17" class="t-on t-b">${esc(name)}</text>
+      <text x="${f(gx)}" y="${f(gy + 21)}" text-anchor="middle" font-size="17" class="t-on-dim">${leaves.length} pages</text>`;
     a0 += span + gap;
   });
   return `<svg class="ig ig-sitemap" viewBox="-90 -90 1180 1180" role="img" aria-labelledby="ig-map-t">
   <title id="ig-map-t">The centre's live menu: six groups and ${total} pages. Orange marks slips seen on the live site: the About Us menu opens About MoHUA.html, About IITR opens About CUPCB.html, and the Faculty page's file name contains a space.</title>
   ${lines}<circle cx="${cx}" cy="${cy}" r="92" class="node-hub"/>
   <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="22" class="t-on t-b">ACUPCB</text>
-  <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="16" class="t-on-dim">website menu</text>
+  <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="17" class="t-on-dim">website menu</text>
   ${nodes}${labels}</svg>`;
 }
 
 /* ---------------------------------------------------------------------------------------------
-   3. Stakeholder map: who touches a website update, from the centre outwards. */
+   3. Stakeholder map: a half-circle of bands around a website update. Each group is a filled
+   bubble with its name inside; the closer the band, the bigger the bubble. No outlines, no
+   floating labels: band names and counts sit on the base line. */
 function stakeholders() {
-  const W = 1000, cx = 500, cy = 500;
-  const rings = [
-    { r: 120, name: "Use it every week", cls: "node-acc", items: [["Editor", "office staff", 250], ["Reviewer", "coordinator or HoD", 70]] },
-    { r: 230, name: "Work with it", cls: "node-vio", items: [["Computer Centre", "gives access", 95], ["New editor", "takes the duty over", 155], ["Faculty", "own the content", 215], ["Centre office", "sends the circulars", 310]] },
-    { r: 340, name: "Read it", cls: "node-ink", items: [["Students", "", 45], ["Applicants", "jobs, internships", 125], ["City officials", "ULB trainees", 160], ["Researchers", "and peers", 220], ["The public", "", 275], ["Partners", "MoUs, institutes", 325]] },
-    { r: 440, name: "Set the rules", cls: "node-faint", items: [["GIGW 3.0", "88 guidelines", 0], ["MoHUA", "AMRUT 2.0", 72], ["NIC S3WaaS", "government sites", 144], ["Hindi Cell", "both languages", 216], ["IMG, IITR", "site templates", 288]] },
+  const W = 1200, cx = 600, base = 592;
+  // t = angle in degrees from the left end of the base line
+  const bands = [
+    { name: "Every week", count: "2 roles", outer: 238, R: 165, r: 70, cls: "sk-core", items: [["Editor", "office staff", 52], ["Reviewer", "coordinator or HoD", 128]] },
+    { name: "Work with it", count: "4 groups", outer: 360, R: 300, r: 58, cls: "sk-work", items: [["Computer|Centre", "gives access", 24], ["New editor", "takes over", 68], ["Faculty", "own content", 112], ["Centre|office", "sends notices", 156]] },
+    { name: "Read it", count: "6 audiences", outer: 470, R: 415, r: 58, cls: "sk-read", items: [["Students", "", 15], ["Applicants", "", 45], ["City|officials", "", 75], ["Researchers", "", 105], ["The public", "", 135], ["Partners", "", 165]] },
+    { name: "Set the rules", count: "5 bodies", outer: 585, R: 525, r: 52, cls: "sk-rule", items: [["GIGW 3.0", "", 13], ["MoHUA", "", 51], ["NIC|S3WaaS", "", 90], ["Hindi|Cell", "", 129], ["IMG, IITR", "", 167]] },
   ];
-  let out = `<svg class="ig ig-stake" viewBox="0 0 ${W} ${W}" role="img" aria-labelledby="ig-stake-t">
-  <title id="ig-stake-t">Stakeholder map. At the centre, a website update. Inner ring, using it every week: the editor and the reviewer. Next, working with it: the Computer Centre, a new editor, faculty and the centre office. Then reading it: students, applicants, city officials, researchers, the public and partners. Outer ring, setting the rules: GIGW 3.0, MoHUA, NIC S3WaaS, the Hindi Cell and IMG.</title>`;
-  rings.slice().reverse().forEach((ring, i) => {
-    out += `<circle cx="${cx}" cy="${cy}" r="${ring.r}" class="${i % 2 ? "ring-b" : "ring-a"}"/>`;
-  });
-  rings.forEach((ring) => {
-    out += `<text x="${cx}" y="${cy - ring.r + 22}" text-anchor="middle" font-size="14" class="t-faint t-caps">${esc(ring.name)}</text>`;
-  });
-  out += `<circle cx="${cx}" cy="${cy}" r="62" class="node-hub"/>
-  <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="18" class="t-on t-b">A website</text>
-  <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="18" class="t-on t-b">update</text>`;
-  rings.forEach((ring, ri) => {
-    ring.items.forEach(([name, sub, a]) => {
-      const [x, y] = pol(cx, cy, ring.r, a);
-      const big = ri === 0;
-      out += `<circle cx="${f(x)}" cy="${f(y)}" r="${big ? 15 : 10}" class="${ring.cls}"/>`;
-      const [lx, ly] = pol(cx, cy, ring.r + (big ? 30 : 22), a);
-      const anchor = Math.abs(lx - cx) < 40 ? "middle" : lx > cx ? "start" : "end";
-      const dy = Math.abs(lx - cx) < 40 ? (ly < cy ? -10 : 18) : 0;
-      out += `<text x="${f(lx)}" y="${f(ly + dy)}" text-anchor="${anchor}" font-size="${big ? 21 : 17}" class="t-ink t-b">${esc(name)}</text>`;
-      if (sub) out += `<text x="${f(lx)}" y="${f(ly + dy + (big ? 21 : 18))}" text-anchor="${anchor}" font-size="${big ? 16 : 14}" class="t-dim">${esc(sub)}</text>`;
+  const hub = 88;
+  const pt = (R, t) => [cx - R * Math.cos(rad(t)), base - R * Math.sin(rad(t))];
+  const half = (r) => `M${f(cx - r)} ${base} A${r} ${r} 0 0 1 ${f(cx + r)} ${base} Z`;
+  let out = `<svg class="ig ig-stake" viewBox="0 0 ${W} ${base + 56}" role="img" aria-labelledby="ig-stake-t">
+  <title id="ig-stake-t">Stakeholder map. At the centre, a website update. Using it every week: the editor and the reviewer. Working with it: the Computer Centre, a new editor, faculty and the centre office. Reading it: students, applicants, city officials, researchers, the public and partners. Setting the rules: GIGW 3.0, MoHUA, NIC S3WaaS, the Hindi Cell and IMG at IIT Roorkee.</title>`;
+  bands.slice().reverse().forEach((b, i) => { out += `<path d="${half(b.outer)}" class="sk-band sk-band${4 - i}"/>`; });
+  out += `<path d="${half(hub)}" class="sk-hub"/>
+  <text x="${cx}" y="${base - 42}" text-anchor="middle" font-size="20" class="sk-t-hub t-b">A website</text>
+  <text x="${cx}" y="${base - 17}" text-anchor="middle" font-size="20" class="sk-t-hub t-b">update</text>`;
+  bands.forEach((b, bi) => {
+    const inner = bi ? bands[bi - 1].outer : hub;
+    const mid = (inner + b.outer) / 2;
+    out += `<text x="${f(cx - mid)}" y="${base + 30}" text-anchor="middle" font-size="16" class="t-ink t-b">${esc(b.name)}</text>`;
+    out += `<text x="${f(cx + mid)}" y="${base + 30}" text-anchor="middle" font-size="16" class="t-dim">${esc(b.count)}</text>`;
+    b.items.forEach(([name, sub, t]) => {
+      const [x, y] = pt(b.R, t);
+      out += `<circle cx="${f(x)}" cy="${f(y)}" r="${b.r}" class="${b.cls}"/>`;
+      const fs = bi === 0 ? 21 : 17, ss = 14;
+      const rows = name.split("|").map((l) => [l, fs, `${b.cls}-t t-b`]);
+      if (sub) rows.push([sub, ss, `${b.cls}-t sk-sub`]);
+      const gap = 1.2, total = rows.reduce((h, [, z]) => h + z * gap, 0);
+      let yy = y - total / 2;
+      rows.forEach(([l, z, c]) => { yy += z * gap; out += `<text x="${f(x)}" y="${f(yy - z * 0.28)}" text-anchor="middle" font-size="${z}" class="${c}">${esc(l)}</text>`; });
     });
   });
   return out + `</svg>`;
@@ -163,13 +164,13 @@ function wheel() {
     out += `<path d="M${f(x1)} ${f(y1)} A${r1} ${r1} 0 0 1 ${f(x2)} ${f(y2)} L${f(x3)} ${f(y3)} A${r0} ${r0} 0 0 0 ${f(x4)} ${f(y4)} Z" class="${i % 2 ? "seg-b" : "seg-a"}"/>`;
     const a = i * step;
     const [nx, ny] = pol(cx, cy, (r0 + r1) / 2, a);
-    out += `<text x="${f(nx)}" y="${f(ny - 6)}" text-anchor="middle" font-size="15" class="t-on-dim t-mono">0${i + 1}</text>
-      <text x="${f(nx)}" y="${f(ny + 16)}" text-anchor="middle" font-size="${name.length > 12 ? 17 : 20}" class="t-on t-b">${esc(name)}</text>`;
+    out += `
+      <text x="${f(nx)}" y="${f(ny + 7)}" text-anchor="middle" font-size="20" class="t-on t-b">${esc(name)}</text>`;
     const [lx, ly] = pol(cx, cy, r1 + 34, a);
     const words = rule.split(" ");
     const half = Math.ceil(words.length / 2);
     const lines = words.length > 3 ? [words.slice(0, half).join(" "), words.slice(half).join(" ")] : [rule];
-    out += outsideLabel(lx, ly + (a === 0 ? -22 : a === 180 ? 10 : -4), cx, lines, "t-ink", 19);
+    out += outsideLabel(lx, ly + (a === 0 ? -22 : a === 180 ? 10 : -4), cx, lines, "t-ink", 20);
   });
   out += `<circle cx="${cx}" cy="${cy}" r="${r0 - 14}" class="node-hub"/>
   <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="27" class="t-on t-b">Calm</text>
@@ -195,7 +196,7 @@ function mindmap() {
     links += `<path d="M${cx} ${cy} C${f(cx + (bx - cx) * 0.5)} ${cy} ${f(cx + (bx - cx) * 0.5)} ${f(by)} ${f(bx)} ${f(by)}" class="ln-strong" fill="none"/>`;
     const right = bx >= cx - 5;
     const vertical = Math.abs(bx - cx) < 10;
-    nodes += `<rect x="${f(bx - 62)}" y="${f(by - 22)}" width="124" height="44" rx="22" class="node-acc"/>
+    nodes += `<rect x="${f(bx - 62)}" y="${f(by - 22)}" width="124" height="44" rx="10" class="mind-k"/>
       <text x="${f(bx)}" y="${f(by + 6)}" text-anchor="middle" font-size="18" class="t-on t-b">${esc(name)}</text>`;
     leaves.forEach(([leaf, chosen], i) => {
       const n = leaves.length;
@@ -216,16 +217,120 @@ function mindmap() {
       const ax = toRight ? x0 : x0 + w;
       const sx = bx + (toRight ? 62 : -62);
       links += `<path d="M${f(sx)} ${f(by)} C${f((sx + ax) / 2)} ${f(by)} ${f((sx + ax) / 2)} ${f(ly)} ${f(ax)} ${f(ly)}" class="ln" fill="none"/>`;
-      nodes += `<rect x="${f(x0)}" y="${f(ly - 18)}" width="${f(w)}" height="36" rx="18" class="${chosen ? "pill-on" : "pill-off"}"/>
+      nodes += `<rect x="${f(x0)}" y="${f(ly - 18)}" width="${f(w)}" height="36" rx="8" class="${chosen ? "pill-on" : "pill-off"}"/>
         <text x="${f(x0 + w / 2)}" y="${f(ly + 6)}" text-anchor="middle" font-size="16" class="${chosen ? "t-ink" : "t-faint"}">${esc(leaf)}</text>`;
     });
   });
   return `<svg class="ig ig-mind" viewBox="-50 105 ${W + 100} 650" role="img" aria-labelledby="ig-mind-t">
   <title id="ig-mind-t">Brainstorm around one idea, updating feels like filling a form. ${MIND.map(([n, , l]) => `${n}: ${l.map(([x, c]) => x + (c ? "" : " (parked)")).join(", ")}`).join(". ")}.</title>
-  ${links}<rect x="${cx - 150}" y="${cy - 46}" width="300" height="92" rx="46" class="node-hub"/>
+  ${links}<rect x="${cx - 150}" y="${cy - 46}" width="300" height="92" rx="16" class="node-hub"/>
   <text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="21" class="t-on t-b">Updating feels like</text>
   <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="21" class="t-on t-b">filling a form</text>
   ${nodes}</svg>`;
 }
 
-module.exports = { problemLoop, sitemap, stakeholders, wheel, mindmap, SITEMAP, PRINCIPLES, MIND };
+/* ---------------------------------------------------------------------------------------------
+   Publishing workflow as a state diagram: four states in a row, Sent back loops under
+   Waiting for review. Arrows carry the action that moves an update on. */
+function workflow() {
+  const W = 1200, w = 204, h = 112, top = 34, gap = (W - 4 * w) / 3;
+  const xs = [0, 1, 2, 3].map((i) => i * (w + gap));
+  const nodes = [
+    ["wf-draft", "Draft", "Editor writes,|saves as they type", xs[0], top],
+    ["wf-review", "Waiting for review", "The form locks,|the reviewer checks", xs[1], top],
+    ["wf-live", "Live", "Owner and date|in the footer", xs[2], top],
+    ["wf-expired", "Expired", "Archived on its|removal date", xs[3], top],
+    ["wf-back", "Sent back", "A one-line note|beside the field", xs[1], top + h + 104],
+  ];
+  const H = top + h + 104 + h + 6;
+  let out = `<svg class="ig ig-flow" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ig-wf-t">
+  <title id="ig-wf-t">Publishing workflow. Draft: the editor writes. Send for checking moves it to Waiting for review, where the form locks. The reviewer either approves and publishes, making it Live, or sends it back with a one-line note. A sent-back update is fixed and sent again to Waiting for review. A live update becomes Expired on its removal date and is archived.</title>
+  <defs><marker id="wf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="wf-ah"/></marker></defs>`;
+  const arrow = (x1, y1, x2, y2) => `<path d="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}" class="wf-edge" marker-end="url(#wf-ah)"/>`;
+  const mid = top + h / 2;
+  const labels = [["Send for", "checking"], ["Approve", "and publish"], ["On its", "removal date"]];
+  for (let i = 0; i < 3; i++) {
+    const x1 = xs[i] + w + 8, x2 = xs[i + 1] - 8;
+    out += arrow(x1, mid, x2, mid);
+    const cx = (x1 + x2) / 2;
+    out += `<text x="${f(cx)}" y="${f(mid - 30)}" text-anchor="middle" font-size="15" class="t-dim">${esc(labels[i][0])}</text><text x="${f(cx)}" y="${f(mid - 12)}" text-anchor="middle" font-size="15" class="t-dim">${esc(labels[i][1])}</text>`;
+  }
+  const bx = xs[1] + w / 2, y1 = top + h + 8, y2 = top + h + 104 - 8;
+  out += arrow(bx - 26, y1, bx - 26, y2) + arrow(bx + 26, y2, bx + 26, y1);
+  out += `<text x="${f(bx - 40)}" y="${f((y1 + y2) / 2 + 5)}" text-anchor="end" font-size="15" class="t-dim">Send back with a note</text>`;
+  out += `<text x="${f(bx + 40)}" y="${f((y1 + y2) / 2 + 5)}" font-size="15" class="t-dim">Fix and send again</text>`;
+  nodes.forEach(([cls, title, sub, x, y]) => {
+    out += `<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="14" class="${cls}"/>`;
+    out += `<text x="${f(x + 18)}" y="${f(y + 36)}" font-size="19" class="${cls}-t t-b">${esc(title)}</text>`;
+    sub.split("|").forEach((s, i) => { out += `<text x="${f(x + 18)}" y="${f(y + 66 + i * 21)}" font-size="15" class="${cls}-t wf-sub">${esc(s)}</text>`; });
+  });
+  return out + `</svg>`;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The helper's limits as a flow across two zones: what the helper may do (it only
+   suggests) and where people decide. The hand-off between the zones is the checkpoint. */
+function helperFlow() {
+  const W = 1200, w = 196, h = 124, gap = (W - 40 - 5 * w) / 4, x0 = 20, ny = 86;
+  const xs = [0, 1, 2, 3, 4].map((i) => x0 + i * (w + gap));
+  const nodes = [
+    ["hf-in", "Rough text", "An email, a WhatsApp|forward or a circular"],
+    ["hf-ai", "Helper suggests", "Fields, Hindi, alt|text and checks"],
+    ["hf-gate", "A person confirms", "Each marked field:|Looks right or Clear"],
+    ["hf-rev", "Reviewer approves", "Approve and publish,|or send it back"],
+    ["hf-live", "Live", "On the website, with|owner and date"],
+  ];
+  const zA = xs[1] + w + gap / 2, H = ny + h + 26;
+  let out = `<svg class="ig ig-flow" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ig-hf-t">
+  <title id="ig-hf-t">How the AI helper fits in. The helper's part: rough text, such as an email, a WhatsApp forward or a circular, goes in, and the helper suggests fields, a Hindi version, alt text and checks. People decide: a person confirms each marked field, the reviewer approves or sends it back, and only then is it live on the website.</title>
+  <defs><marker id="hf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="wf-ah"/></marker></defs>
+  <rect x="0" y="0" width="${f(zA - 6)}" height="${H}" rx="18" class="hf-zone-ai"/>
+  <rect x="${f(zA + 6)}" y="0" width="${f(W - zA - 6)}" height="${H}" rx="18" class="hf-zone-people"/>
+  <text x="${x0}" y="44" font-size="17" class="t-ink t-b">The helper only suggests</text>
+  <text x="${f(zA + 26)}" y="44" font-size="17" class="t-ink t-b">People decide; nothing goes live without them</text>`;
+  for (let i = 0; i < 4; i++) out += `<path d="M${f(xs[i] + w + 6)} ${f(ny + h / 2)} L${f(xs[i + 1] - 6)} ${f(ny + h / 2)}" class="wf-edge" marker-end="url(#hf-ah)"/>`;
+  nodes.forEach(([cls, title, sub], i) => {
+    const x = xs[i];
+    out += `<rect x="${f(x)}" y="${ny}" width="${w}" height="${h}" rx="14" class="${cls}"/>`;
+    out += `<text x="${f(x + 18)}" y="${ny + 40}" font-size="17.5" class="${cls}-t t-b">${esc(title)}</text>`;
+    sub.split("|").forEach((s, k) => { out += `<text x="${f(x + 18)}" y="${f(ny + 72 + k * 21)}" font-size="15" class="${cls}-t wf-sub">${esc(s)}</text>`; });
+  });
+  return out + `</svg>`;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Small screens: the same content as lists, because the diagrams' labels would shrink below
+   a readable size. CSS shows one or the other, never both. */
+const LOOP_STEPS = [["Chat", "A message arrives on WhatsApp or email"], ["Code", "One person rewrites it as HTML"], ["Globe", "It goes live at once, with no preview"], ["Eye", "A reader spots the mistake", "alert"], ["Phone2", "A phone call asks for a fix"], ["PencilLine", "The same person fixes it again"]];
+const icon = (n) => `<svg class="ec-i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const loopList = () => `<ol class="ec-alt ec-alt--loop">${LOOP_STEPS.map(([i, t, tone]) => `<li${tone ? ' class="is-alert"' : ""}>${icon(i)}<span>${esc(t)}</span></li>`).join("")}</ol>`;
+const groups = (rows, cls = "") => `<dl class="ec-alt ec-alt--groups${cls}">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+const sitemapList = () => groups(SITEMAP.map(([n, leaves, flags = {}, gf]) => [`${esc(n)} <small>${leaves.length} pages</small>`, leaves.map((l) => (flags[l] ? `<mark>${esc(l)}</mark>` : esc(l))).join(", ") + (gf ? `. <mark>The menu label ${esc(gf)}</mark>` : "")]));
+const stakeList = () => groups([
+  ["Every week", "Editor, office staff. Reviewer, coordinator or HoD."],
+  ["Work with it", "The Computer Centre, a new editor taking over, faculty and the centre office."],
+  ["Read it", "Students, applicants, city officials, researchers, the public and partners."],
+  ["Set the rules", "GIGW 3.0, MoHUA, NIC S3WaaS, the Hindi Cell and IMG at IIT Roorkee."],
+], " ec-alt--bands");
+const wheelList = () => groups(PRINCIPLES.map(([a, b]) => [esc(a), esc(b)]));
+const mindList = () => groups(MIND.map(([n, , l]) => {
+  const on = l.filter(([, c]) => c).map(([x]) => esc(x)), off = l.filter(([, c]) => !c).map(([x]) => esc(x));
+  return [esc(n), on.join(", ") + (off.length ? `<em>Parked: ${off.join(", ")}</em>` : "")];
+}));
+const flowList = (rows) => `<ol class="ec-alt ec-alt--flow">${rows.map(([cls, t, d, via]) => `${via ? `<li class="ec-via">${esc(via)}</li>` : ""}<li class="${cls}"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>`;
+const workflowList = () => flowList([
+  ["fl-plain", "Draft", "The editor writes; it saves as they type"],
+  ["fl-review", "Waiting for review", "The form locks and the reviewer checks", "Send for checking"],
+  ["fl-back", "Sent back", "A one-line note beside the field. Fixed, it goes back to Waiting for review", "Send back with a note"],
+  ["fl-live", "Live", "Owner and date in the footer", "Or approve and publish"],
+  ["fl-plain", "Expired", "Archived on its removal date", "On its removal date"],
+]);
+const helperList = () => flowList([
+  ["fl-plain", "Rough text", "An email, a WhatsApp forward or a circular"],
+  ["fl-ai", "Helper suggests", "Fields, Hindi, alt text and checks", "The helper only suggests"],
+  ["fl-plain", "A person confirms", "Each marked field: Looks right or Clear", "From here, people decide"],
+  ["fl-review", "Reviewer approves", "Approve and publish, or send it back", "Send for checking"],
+  ["fl-live", "Live", "On the website, with owner and date", "Approve and publish"],
+]);
+
+module.exports = { loopList, sitemapList, stakeList, wheelList, mindList, workflowList, helperList, problemLoop, sitemap, stakeholders, wheel, mindmap, workflow, helperFlow, SITEMAP, PRINCIPLES, MIND };

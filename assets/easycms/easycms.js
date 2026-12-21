@@ -50,7 +50,7 @@
   // Group every screen under the section head that comes before it, in document order.
   var groups = {};
   var current = "top";
-  document.querySelectorAll(".ec-head, .ec-col img, .ec-comp img, .ec-browser img, .ec-phone img").forEach(function (el) {
+  document.querySelectorAll(".ec-head, .ec-col img, .ec-stage img, .ec-shot img, .ec-comp img, .ec-browser img, .ec-phone img").forEach(function (el) {
     if (el.classList.contains("ec-head")) { current = el.id; return; }
     (groups[current] = groups[current] || []).push(el);
     el.dataset.group = current;
@@ -122,7 +122,7 @@
     (list.length > 1 ? next : shut).focus();
     document.addEventListener("keydown", onKey);
   }
-  document.querySelectorAll(".ec-col img, .ec-comp img, .ec-browser img, .ec-phone img").forEach(function (img) {
+  document.querySelectorAll(".ec-col img, .ec-stage img, .ec-shot img, .ec-comp img, .ec-browser img, .ec-phone img").forEach(function (img) {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
     img.setAttribute("aria-haspopup", "dialog");
