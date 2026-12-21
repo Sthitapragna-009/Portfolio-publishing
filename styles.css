@@ -538,13 +538,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav-links a:hover { color: var(--ink); }
 
 /* Small laptops: keep every label on one line by closing the gaps. */
-@media (min-width: 861px) and (max-width: 1080px) {
+@media (min-width: 860.02px) and (max-width: 1080px) {
   .nav-links { gap: 0.9rem; white-space: nowrap; }
   .nav-row { gap: 1rem; }
 }
 /* Project pages carry a fifth link, so the last stretch before the menu
    button takes over also needs smaller labels. */
-@media (min-width: 861px) and (max-width: 960px) {
+@media (min-width: 860.02px) and (max-width: 960px) {
   .nav-links { gap: 0.75rem; font-size: 0.84375rem; }
   .nav-links .nav-pill { padding-inline: 0.75rem; }
 }
@@ -2232,57 +2232,65 @@ html.theme-switching .theme-switch-knob {
    PROCESS
    ============================================================ */
 
+/* One joined band of four solid colours. Each step reads top to bottom: number
+   and icons on one line, then the name, then its text. The rows are shared
+   (subgrid), so names line up across the band whatever the text length.
+   White on all four colours is 5:1 or better. */
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 1.75rem);
+  border-radius: var(--r-lg);
+  overflow: hidden;
 }
 
-/* Flat colour blocks, one ink. The number, the figure and the words are all
-   the same black in both themes. The figures are one story told in four
-   parts: loose dots, some of them framed, arranged, then built. */
 .step {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  border-radius: var(--r-lg);
-  background: var(--step);
-  color: #0d0d0e;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-items: center;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  /* Print grain under the words. Dark specks only, so it can never lower the
+     contrast of the white text. */
+  background: var(--step) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 3.2 0 0 -1.35'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+  color: #fff;
 }
-.step:nth-child(1) { --step: #ff7f45; }
-.step:nth-child(2) { --step: #f6c10e; }
-.step:nth-child(3) { --step: #8ea6ff; }
-.step:nth-child(4) { --step: #7ccf98; }
+.step:nth-child(1) { --step: #cc3b10; }
+.step:nth-child(2) { --step: #c2185b; }
+.step:nth-child(3) { --step: #7b2cbf; }
+.step:nth-child(4) { --step: #2a3fc9; }
 
 .step-index {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.5rem, 6.4vw, 6rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.step-fig {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1.75rem, 3vw, 2.5rem);
-}
+.step-icons { display: flex; gap: 0.875rem; }
+.step-icons svg { width: 1.75rem; height: 1.75rem; }
 
 .step-name {
+  grid-column: 1 / -1;
+  margin-top: clamp(4rem, 7vw, 6.5rem);
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
 }
 
 .step-copy {
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-top: 0.875rem;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 
@@ -2731,6 +2739,7 @@ html.theme-switching .theme-switch-knob {
 
 @media (max-width: 1024px) {
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-name { margin-top: 4rem; font-size: 2.75rem; }
 }
 
 @media (max-width: 860px) {
@@ -2790,12 +2799,11 @@ html.theme-switching .theme-switch-knob {
   .hero-bottom { margin-top: 1.75rem; }
 }
 
-@media (max-width: 720px) {
+/* The full menu needs about 860px before its labels start to wrap. */
+@media (max-width: 860px) {
   .nav-links { display: none; }
 
-  .wordmark-name { font-size: 0.85rem; }
-  .wordmark .glyph { height: 1.75rem; padding-inline: 0.7rem; font-size: 0.8125rem; }
-
+  .theme-switch { margin-left: auto; margin-right: -0.5rem; }
   .nav-toggle { display: block; }
 
   .nav.is-open { background: var(--nav-bg-solid); }
@@ -2816,9 +2824,15 @@ html.theme-switching .theme-switch-knob {
        background — it needs its own or the links sit on the hero photo. */
     background: var(--nav-bg-solid);
   }
+}
+
+@media (max-width: 720px) {
+  .wordmark-name { font-size: 0.85rem; }
+  .wordmark .glyph { height: 1.75rem; padding-inline: 0.7rem; font-size: 0.8125rem; }
 
   .hero-band { aspect-ratio: 5 / 4; }
   .process-grid { grid-template-columns: 1fr; }
+  .step-name { margin-top: 2.5rem; font-size: 2.5rem; }
   /* A narrower number column, and the text under the title, not the number. */
   .cap-trigger { gap: 0.75rem; }
   .cap-index { width: 1.75rem; }
