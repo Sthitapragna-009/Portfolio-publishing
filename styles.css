@@ -3228,6 +3228,11 @@ html.theme-switching .theme-switch-knob {
 
 /* ---- Tail ---- */
 
+/* Case studies with their own link colours (Khatiq, PAX) must not recolour
+   the shared footer: the card keeps the site ink, the button its chalk. */
+main .case-next .next-project { color: var(--ink); }
+main .case-next .btn-primary { color: var(--chalk); }
+
 .next-project {
   position: relative;
   display: grid;

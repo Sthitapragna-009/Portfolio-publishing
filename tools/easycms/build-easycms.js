@@ -548,16 +548,13 @@ ${head2("s-19", "Test", "What to measure", "Before and after: the same three tas
     <section class="section case-next">
       <div class="wrap">
         <p class="eyebrow">Next project</p>
-        <a class="next-project" href="paraga-mitra.html">
+        <a class="next-project" href="saaf-safar.html">
           <div class="next-project-media">
-            <img src="../assets/parag/card.jpg" alt="Paraga Mitra title card" width="1600" height="1000" loading="lazy" decoding="async" />
+            <img src="../assets/saafsafar/card.jpg" alt="Saaf Safar title card" width="1600" height="1000" loading="lazy" decoding="async" />
           </div>
           <div class="next-project-body">
-            <h2 class="display next-project-title">Paraga Mitra</h2>
-            <p class="next-project-desc">
-              Pollination as a service for India&rsquo;s farmers and migratory beekeepers:
-              a service blueprint, the system under it, and both apps.
-            </p>
+            <h2 class="display next-project-title">Saaf Safar</h2>
+            <p class="next-project-desc">Airport washrooms that call for help: sensors tell the cleaning crew where to go, in pictures and spoken Hindi.</p>
             <span class="project-arrow" aria-hidden="true">
               <svg width="13" height="13" viewBox="3.43 3.43 17.14 17.14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.29" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </span>

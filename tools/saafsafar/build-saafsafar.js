@@ -470,14 +470,15 @@ ${head2("s-11", "Test", "How it gets tested, and next", "Planned, not yet run. W
     <section class="section case-next">
       <div class="wrap">
         <p class="eyebrow">Next project</p>
-        <a class="next-project" href="easy-cms.html">
+        <a class="next-project" href="paraga-mitra.html">
           <div class="next-project-media">
-            <img src="../assets/easycms/card.jpg" alt="Easy CMS title card" width="1600" height="1000" loading="lazy" decoding="async" />
+            <img src="../assets/parag/card.jpg" alt="Paraga Mitra title card" width="1600" height="1000" loading="lazy" decoding="async" />
           </div>
           <div class="next-project-body">
-            <h2 class="display next-project-title">Easy CMS</h2>
+            <h2 class="display next-project-title">Paraga Mitra</h2>
             <p class="next-project-desc">
-              A simpler way for institute staff to update a heavy-information website, with a true preview and a review before anything goes live.
+              Pollination as a service for India&rsquo;s farmers and migratory beekeepers:
+              a service blueprint, the system under it, and both apps.
             </p>
             <span class="project-arrow" aria-hidden="true">
               <svg width="13" height="13" viewBox="3.43 3.43 17.14 17.14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.29" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
