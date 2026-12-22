@@ -980,6 +980,18 @@
         if (!card) return;
         open(list, [...track.children].indexOf(card), false);
       });
+      // The same from the keyboard. The picture is the button, named by its alt text.
+      track.querySelectorAll(".shot-card img").forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-haspopup", "dialog");
+        img.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          event.stopPropagation();
+          img.click();
+        });
+      });
     });
 
     /* The collection grid. */
@@ -1043,7 +1055,18 @@
       if (event.key === "Escape") { close(); return; }
       if (event.key === "ArrowLeft") step(-1);
       if (event.key === "ArrowRight") step(1);
-      if (event.key === " " || event.code === "Space") {
+      // Tab stays inside the viewer while it is open.
+      if (event.key === "Tab") {
+        const stops = [...lightbox.querySelectorAll("button")];
+        const at = stops.indexOf(document.activeElement);
+        const edge = event.shiftKey ? 0 : stops.length - 1;
+        if (at === -1 || at === edge) {
+          event.preventDefault();
+          stops[event.shiftKey ? stops.length - 1 : 0].focus();
+        }
+      }
+      // Space plays and pauses, unless a button has focus and wants it.
+      if (event.key === " " && !event.target.closest("button")) {
         event.preventDefault();
         setPlaying(!timer);
       }
@@ -1303,6 +1326,12 @@
       const ox = getComputedStyle(el).overflowX;
       if ((ox !== "auto" && ox !== "scroll") || el.scrollWidth <= el.clientWidth + 8) return;
       el.classList.add("is-wide");
+      // Reachable and scrollable from a keyboard when nothing inside takes focus.
+      if (el.tagName === "DIV" && !el.hasAttribute("role") && !el.querySelector("a[href], button, [tabindex]")) {
+        el.tabIndex = 0;
+        el.setAttribute("role", "group");
+        el.setAttribute("aria-label", "Scrolls sideways");
+      }
       // A chip row, or a row of cards or screens where the next one already
       // peeks in, reads as swipeable from its fade alone. The words are for
       // one wide chart or blueprint, which gives no such clue.

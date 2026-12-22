@@ -7451,7 +7451,7 @@ body.is-locked { overflow: hidden; }
 
 .case-h2o {
   --h2-lime:  #cbf848;
-  --h2-water: #2f6bff;
+  --h2-water: #2f6aff;
   --h2-low:   #ffa53d;
   --h2-crit:  #ff4d5e;
 
@@ -9670,7 +9670,7 @@ body.is-locked { overflow: hidden; }
 .pal-v dd { margin: 0; font: 500 0.78rem/1.35 var(--font-body); }
 .pal--lime  { --c: #cbf848; grid-column: 1 / 7; grid-row: span 2; }
 .pal--lime .pal-n { font-size: clamp(1.4rem, 2.6vw, 2.2rem); }
-.pal--water { --c: #2f6bff; --t: #fff; grid-column: 7 / 10; grid-row: span 2; }
+.pal--water { --c: #2f6aff; --t: #fff; grid-column: 7 / 10; grid-row: span 2; }
 .pal--white { --c: #ffffff; grid-column: 10 / 13; }
 .pal--low   { --c: #ffa53d; grid-column: 10 / 13; }
 .pal--crit  { --c: #ff4d5e; grid-column: span 4; }
@@ -10114,7 +10114,7 @@ body.is-locked { overflow: hidden; }
 .dj-title { margin: 0; font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.05 "Archivo", var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
 .dj-line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .dj-stop { position: relative; --line: #cbf848; --line-ink: #0d0e11; }
-.dj-stop--kit { --line: #2f6bff; --line-ink: #f4f2ec; }
+.dj-stop--kit { --line: #2f6aff; --line-ink: #ffffff; }
 .dj-stop--design { --line: #f4f2ec; --line-ink: #0d0e11; }
 .dj-stop--install { --line: #ffa53d; --line-ink: #0d0e11; }
 .dj-stop--review { --line: #ff4d5e; --line-ink: #0d0e11; }
@@ -10217,3 +10217,143 @@ body.is-locked { overflow: hidden; }
 :root :is(.ds2-name span, .pg-phase, .pg-line, .pg-lab-dl dt, .ap-plan-lab, .pg-process-tools span, .pg-cluster h3 small, .pg-metrics small, .ads-t-h4u, .ads-card-foot .ads-what, .ads-stats span, .ec-step-n, .ec-kit-k, .ec-metric small, .ec-flags-k, .mg-k, .mg-co-k) { text-transform: none; letter-spacing: 0; font-family: var(--font-body); }
 :root .ec-j-decision::before { text-transform: none; letter-spacing: 0; }
 :root .pg-metrics li + li { border-left: 0; }
+
+/* ---- H2O v6: one story ----
+   The stops of the journey are the chapters. Each chapter opens with its lettered dot in the
+   line's colour; parts inside a chapter get a smaller head. */
+.dj--six .dj-line { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dj-stop--final { --line: #8fb0ff; --line-ink: #0d0e11; }
+@media (max-width: 1000px) {
+  .dj--six .dj-line { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .dj--six .dj-stop::before { top: 1.6rem; bottom: calc(-1.4rem - 1px); left: calc(1.6rem - 6px); right: auto; width: 12px; height: auto; }
+  .dj--six .dj-stop:last-child::before { height: 0; bottom: auto; }
+  .dj--six .dj-stop a { grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 1rem; padding-right: 0; }
+  .dj--six .dj-stop a > :not(.dj-dot) { grid-column: 2; }
+  .dj--six .dj-dot { grid-row: 1 / span 3; }
+}
+.ch { --line: #cbf848; --line-ink: #0d0e11; display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.1rem; font: 600 1.125rem/1 "Archivo", var(--font-display); color: var(--ink); }
+.ch i { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--line); color: var(--line-ink); font: 700 1.05rem/1 "Archivo", var(--font-display); }
+.ch--kit { --line: #2f6aff; --line-ink: #ffffff; }
+.ch--design { --line: #f4f2ec; }
+.ch--install { --line: #ffa53d; }
+.ch--review { --line: #ff4d5e; }
+.ch--final { --line: #8fb0ff; }
+[data-theme="light"] .ch--design { --line: #0d0e11; --line-ink: #f4f2ec; }
+.case-h2o [id^="s-"] { scroll-margin-top: 6rem; }
+.h2-part { margin-top: clamp(0.5rem, 2vw, 1.5rem); }
+.h2-part h3 { margin: 0; max-width: 26ch; font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.12 "Archivo", var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.h2-part p { margin: 0.7rem 0 0; max-width: 60ch; font-size: clamp(0.98rem, 1.2vw, 1.0625rem); line-height: 1.6; color: var(--ink-dim); }
+.h2-hero-go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.8rem 0 0; }
+.h2-hero-go .btn { min-height: 48px; padding-inline: 1.5rem; }
+.h2-hero-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.h2-hero-link:hover { text-decoration-color: currentColor; }
+
+/* The live prototype. It sets its own height from inside. */
+.lp iframe { display: block; width: 100%; height: 875px; border: 0; border-radius: 26px; background: #002fa7; }
+@media (max-width: 767px) { .lp iframe { height: 1330px; } }
+.lp-open { margin: 0.5rem 0 0; }
+.lp-open a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-underline-offset: 0.25em; }
+
+/* Kit: the working unit and its three parts. */
+.p--kit { justify-content: space-between; }
+.p--kit .h2-proto-photo { box-shadow: none; }
+@media (min-width: 1000px) { .p--flat > .hw-steps { flex: 1; grid-auto-rows: 1fr; } }
+.p--flat > .hw-steps li { align-content: center; }
+.p--flat > .hw-steps li + li::before { display: none; }
+.kp { list-style: none; counter-reset: k; margin: 0; padding: 0 1.4rem 1.4rem; display: grid; gap: 0.6rem; }
+.kp li { counter-increment: k; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: center; font: 500 0.9375rem/1.4 var(--font-body); color: #15171c; }
+.kp li::before { content: counter(k); display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #002fa7; color: #fff; font: 700 0.8rem/1 "Archivo", var(--font-display); }
+
+/* One decision: the claim and its drawing beside the screen it became. */
+.dc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.25rem, 3.4vw, 2.75rem); border-radius: 26px; background: #101216; color-scheme: dark; --ink: #f9f9f9; --ink-dim: #a9abb0; }
+.dc-t { display: grid; gap: 1rem; }
+.dc-t > h3 { margin: 0; max-width: 20ch; font: 700 clamp(1.5rem, 2.6vw, 2.2rem)/1.1 "Archivo", var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+.dc-t > p { margin: 0; max-width: 52ch; font: 400 1rem/1.55 var(--font-body); color: var(--ink-dim); }
+.dc-c b { display: block; margin-bottom: 0.15rem; font: 700 0.9375rem/1.4 "Archivo", var(--font-display); color: var(--ink); }
+.dc .ss { margin: 0.6rem 0; gap: 1.2rem; }
+.dc .ss-r { grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 0.8rem; align-items: baseline; }
+.dc .ss-x { text-align: left; font-size: 0.9375rem; }
+.dc .ss-t { grid-column: 1 / -1; grid-row: 2; }
+.dc .vz-tank { margin: 0; max-width: 30rem; }
+.case-h2o .ev-sheet { padding: 0.75rem 0.75rem 0.4rem; background: #e8eaef; }
+.ev-phone:not(.is-now) + .ev-phone.is-now figcaption, .ev-phone.is-now figcaption { color: #f9f9f9; font-weight: 700; }
+.case-h2o .ev-step { --ink: #f9f9f9; }
+
+/* The final screens: one board, one switch for the theme. */
+.fs { padding: clamp(1.1rem, 2.6vw, 2rem); border-radius: 26px; background: #101216; color-scheme: dark; }
+.fs-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.2rem, 2.6vw, 2rem); }
+.fs-bar p { margin: 0; font: 400 0.9375rem/1.4 var(--font-body); color: #a9abb0; }
+.fs-tg { flex: none; display: flex; padding: 4px; border-radius: 26px; background: #23272e; }
+.fs-tg button { min-height: 44px; padding: 0 1.4rem; border: 0; border-radius: 22px; background: none; font: 600 0.9375rem/1 "Archivo", var(--font-display); color: #c3c6cc; cursor: pointer; }
+.fs-tg button[aria-pressed="true"] { background: #f4f2ec; color: #0a0b0d; }
+.fs-tg button:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+.fs-g { margin: 0; }
+.fs-g .shots-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.4rem) clamp(0.8rem, 1.6vw, 1.3rem); overflow: visible; scroll-snap-type: none; padding: 0; }
+.fs-g .shot-card { height: auto; }
+.fs-g figcaption { margin-top: 0.8rem; cursor: auto; }
+.fs h3, .dv-g h4, .di-c h4 { margin: 0; font: 700 1rem/1.3 "Archivo", var(--font-display); color: #f9f9f9; }
+.fs figcaption p, .dv-g figcaption p, .di-c figcaption p { margin: 0.2rem 0 0; font: 400 0.875rem/1.45 var(--font-body); color: #a9abb0; }
+.dv-g h4 { color: var(--ink); }
+.dv-g figcaption p { color: var(--ink-dim); }
+.dv-g .h2-credit { font-size: 0.75rem; }
+.dv-g .shots-track { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.case-h2o .dv-g .shot-card img { aspect-ratio: 4 / 5; object-fit: cover; background: #fff; box-shadow: none; border-radius: 20px; }
+.case-h2o .dv-g .shot-card:nth-child(n + 4) img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 1100px) { .fs-g .shots-track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .fs-g .shots-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dv-g .shots-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.8rem; }
+  .dc { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Pictures that open the viewer show their focus on the whole card. */
+@supports selector(:has(a)) {
+  [data-shots] .shot-card img:focus-visible { outline: none; }
+  [data-shots] .shot-card:has(img:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 14px; }
+}
+.fs { --focus: #8fb0ff; }
+.fs-g .shot-card:has(img:focus-visible), .dv-g .shot-card:has(img:focus-visible) { outline-offset: 5px; }
+
+/* Lock screen and Dynamic Island, on the wallpaper they were drawn on. */
+.di-w { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; justify-content: center; padding: clamp(1.25rem, 4vw, 3rem); border-radius: 26px; background: #0b1d52; color-scheme: dark; }
+.di-l { display: grid; gap: 1.6rem; }
+.di-c { margin: 0; }
+.di-l .di-c { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0.5rem 2rem; align-items: center; }
+.di-c > img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 202; object-fit: cover; object-position: top; }
+.di-c--s > img { aspect-ratio: 360 / 58; }
+.di-c figcaption p { color: #c3cdec; }
+@media (max-width: 760px) { .di-w { grid-template-columns: minmax(0, 1fr); } .di-c--lock { max-width: 13rem; margin: 0 auto; } .di-l .di-c { grid-template-columns: minmax(0, 1fr); } }
+
+/* Colours, and what each may be used for. */
+.pal--h2o .pal--lime { grid-column: 1 / 6; }
+.pal--h2o .pal--water { grid-column: 6 / 9; }
+.pal--h2o .pal--chalk { --c: #f4f2ec; grid-column: 9 / 13; }
+.pal--h2o .pal--low { grid-column: 9 / 13; }
+.pal--h2o .pal--crit, .pal--h2o .pal--ground, .pal--h2o .pal--pale { grid-column: span 4; }
+.pal--h2o .pal--ground { --c: #15171c; --t: #f4f2ec; }
+.pal--h2o .pal--pale { --c: #eff1f5; }
+.pal-u { margin: 0; font: 400 0.875rem/1.4 var(--font-body); }
+.pal-u b { display: block; font: 600 0.875rem/1.4 "Archivo", var(--font-display); }
+@media (max-width: 760px) {
+  .pal.pal--h2o { grid-auto-rows: minmax(8rem, auto); }
+  .pal--h2o .pal-b.pal-b { grid-column: span 6; grid-row: auto; }
+  .pal--h2o .pal-b.pal--lime { grid-column: 1 / -1; }
+}
+.p--ds { min-height: 0; background: #0a0b0d; }
+.ds-img { display: block; width: 100%; min-width: 58rem; height: auto; }
+
+/* Targets: a number and what it measures. */
+.tg-l { display: grid; gap: 6px; margin: 0; padding: 6px; border-radius: 26px; background: #08090b; color-scheme: dark; }
+.tg-l > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.3rem 1.5rem; align-items: baseline; padding: 1rem 1.4rem; border-radius: 18px; background: #15171c; }
+.tg-l dt { font: 700 1.75rem/1.1 "Archivo", var(--font-display); letter-spacing: -0.03em; color: #f9f9f9; }
+.tg-l dd { margin: 0; font: 400 1rem/1.45 var(--font-body); color: #c3c6cc; }
+@media (max-width: 560px) { .tg-l > div { grid-template-columns: minmax(0, 1fr); } }
+
+.pl.pl--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+@media (max-width: 900px) { .pl.pl--two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .case-h2o .p-strip > div:last-child { margin-left: 0; padding-left: 0; flex-basis: 100%; }
+  .case-h2o .ev-row--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-h2o .ev-row--two .ev-phone { width: auto; max-width: none; }
+}
+@media (max-width: 1000px) { .di-l .di-c { grid-template-columns: minmax(0, 20rem); } }

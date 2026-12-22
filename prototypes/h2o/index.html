@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>H2o Connect, live prototype</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../../assets/h2o/app-icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="stage.css" />
+</head>
+<body>
+<main class="st">
+  <h1 class="sr">H2o Connect, live prototype</h1>
+  <div class="st-phone"><div class="bezel"><div id="app"></div><i class="cam" aria-hidden="true"></i></div></div>
+  <div class="st-side">
+    <section aria-labelledby="t-try">
+      <h2 id="t-try">Try this on the phone</h2>
+      <ol class="tasks">
+        <li data-task="stop">Stop the motor</li>
+        <li data-task="sump">Switch to the sump</li>
+        <li data-task="range">Drag the fill range and save it</li>
+        <li data-task="leak">Open the bell and answer the leak alert</li>
+      </ol>
+    </section>
+    <section aria-labelledby="t-what">
+      <h2 id="t-what">Or change the situation</h2>
+      <div class="sits">
+        <button type="button" data-sit="low">Water runs low</button>
+        <button type="button" data-sit="stale">Sensor goes silent</button>
+        <button type="button" data-sit="offline">Internet drops</button>
+        <button type="button" data-sit="lock">Phone is locked</button>
+      </div>
+    </section>
+    <div class="st-foot">
+      <div class="looks" role="group" aria-label="App theme"><button type="button" data-look="Dark" aria-pressed="true">Dark</button><button type="button" data-look="Light" aria-pressed="false">Light</button></div>
+      <button type="button" class="reset" data-sit="reset">Start over</button>
+    </div>
+    <p class="st-note">Sample data. The motor runs ten times faster than a real one.</p>
+  </div>
+</main>
+<p class="sr" id="say" role="status"></p>
+<script src="app-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
