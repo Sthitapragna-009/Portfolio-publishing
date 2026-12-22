@@ -2069,6 +2069,10 @@ html.theme-switching .theme-switch-knob {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-auto-flow: row dense;
 }
+/* The full list keeps strict page order, so a lone featured card leaves its
+   half row empty rather than a later card jumping up beside it. Filters keep
+   the dense packing. */
+.work-grid:is(:not([data-filter]), [data-filter="all"]) { grid-auto-flow: row; }
 .work-grid > .project { grid-column: span 6; }
 .work-grid > .project:not([data-featured]) { grid-column: span 4; }
 .work-grid > .project:not([data-featured]) .project-desc { display: none; }

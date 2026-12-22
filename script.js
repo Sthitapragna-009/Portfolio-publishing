@@ -1244,13 +1244,11 @@
      Under a discipline filter the two mix, so the heading steps aside. */
   const workGrid = document.querySelector(".work-grid");
   // Cards marked data-wide run the full row. The other featured cards pair
-  // up, and an odd one out runs the full row too instead of leaving half
-  // of it empty. The compact cards come three to a row; a last row of two
-  // shares the width rather than leaving a gap.
+  // up and keep their size, even an odd one out. The compact cards come
+  // three to a row; a last row of two shares the width rather than leaving
+  // a gap.
   const inGrid = (sel) => (workGrid ? [...workGrid.querySelectorAll(":scope > " + sel)] : []);
   inGrid(".project[data-wide]").forEach((c) => c.classList.add("is-feature-wide"));
-  const paired = inGrid(".project[data-featured]:not([data-wide]):not([data-skill])");
-  if (paired.length % 2) paired[paired.length - 1].classList.add("is-feature-wide");
   const compact = inGrid(".project:not([data-featured])");
   if (compact.length % 3 === 2) compact.slice(-2).forEach((c) => c.classList.add("is-compact-half"));
   const firstMore = workGrid && workGrid.querySelector(":scope > .project:not([data-featured])");
