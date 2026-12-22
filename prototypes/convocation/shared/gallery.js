@@ -1,0 +1,6 @@
+/* Event photographs. Used only by the Gallery on the website and in the app. */
+window.SHOTS=[
+["ceremony","The hall during the ceremony","c"],["handover","On stage during the ceremony","c"],["hall","Graduates in the Convocation Hall","c"],["address","The dais","c"],["chief-guest","The Chief Guest, Shri Ajit Kumar Doval","c","60% 40%"],["podium","At the podium","c","50% 70%"],["robe","In ceremonial robes on stage","c","60% 40%"],["folder-robe","A degree folder, carried on stage","c"],["emptyhall","The hall, before the doors open","c"],
+["banners","Programme banners on the lawn","p"],["lawn","The walk to the hall","p","50% 70%"],["entry","Registration at the A.P.J. Abdul Kalam Block","p","60% 70%"],["arrival","By the banners","p"],["boards","The guests board on campus","p","60% 60%"],["chairs","Reports on every chair","p"],["backdrop","Unrolling the stage backdrop","p"],
+["folders","Degree folders","d"],["folder","A degree folder","d"],["report","The Director’s Report","d"],["invites","Invitations for the three programmes","d"],["invites-campus","Invitations at the main building","d","50% 80%"],["pass","Security pass","d","50% 70%"],["parking","Vehicle passes","d"]];
+window.SHOT_SETS=[["","All"],["c","Ceremony"],["p","Campus"],["d","Print"]];

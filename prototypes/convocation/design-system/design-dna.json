@@ -1,0 +1,217 @@
+{
+  "name": "Convocation 2026, IIT Roorkee",
+  "intent": "Very modern, still formal: an institution's printed programme, not an event-tech landing page.",
+  "references": [
+    {
+      "what": "University of Oxford website concept, Olga Potlova",
+      "url": "https://in.pinterest.com/pin/494833077831076179/",
+      "took": "Pale neutral ground, large medium-weight type, one strong picture"
+    },
+    {
+      "what": "Stanford University page, Khazar University events",
+      "took": "Information in ruled tables, dates as the biggest thing on the page"
+    },
+    {
+      "what": "Garage Museum calendar, Rijksmuseum-style gallery page",
+      "took": "Huge date numerals, square edges"
+    },
+    {
+      "what": "Annual Gala and Emircom Gala Dinner invitations",
+      "took": "Pattern in one dense zone with a clean edge, never under text"
+    },
+    {
+      "what": "Year-end music recap stories and share cards, seen on Pinterest",
+      "took": "one fact per screen in very large type, a change of ground on each screen, a last card with facts to share"
+    }
+  ],
+  "avoid": "Neon purple conference pages: glows, gradient text, bold type everywhere, pattern behind words.",
+  "design_system": {
+    "color": {
+      "measured_palette": {
+        "Modern Art ground": "#ECECEC",
+        "Garage and Oxford ground": "#F5F5F5",
+        "Stanford ground": "#E8E9EA",
+        "invitation paper": "#EBEBE9",
+        "ticket paper": "#C6BBAA",
+        "gala indigo": "#1D1F4F"
+      },
+      "measurement": "Average of a flat area in each captured pin (ffmpeg). The skill's own measuring script is not included in the installed plugin.",
+      "surface": {
+        "background": "#FBFAFD",
+        "quiet": "#F1EEF9",
+        "panel": "#E6E0F6",
+        "line": "#D5CEE5"
+      },
+      "text": {
+        "ink": "#18102B",
+        "secondary": "#5E5673"
+      },
+      "primary": {
+        "hex": "#834DFB",
+        "role": "Bachelor's, the opening cover, the schedule field, selected states"
+      },
+      "secondary": {
+        "hex": "#18102B",
+        "role": "Doctoral, text, primary buttons"
+      },
+      "accent": {
+        "hex": "#F0E100",
+        "role": "Master's, lit hours. Never text on a light ground."
+      },
+      "proportion": {
+        "paper": 0.75,
+        "violet": 0.12,
+        "ink": 0.09,
+        "yellow": 0.04
+      }
+    },
+    "typography": {
+      "family": "Montserrat with Mukta for Devanagari",
+      "display_weight": 500,
+      "tracking_display": "-0.045em",
+      "scale_px": {
+        "numeral": 200,
+        "display": 72,
+        "title": 28,
+        "body": 18,
+        "small": 15
+      }
+    },
+    "spacing": {
+      "base": 8,
+      "scale": [
+        8,
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128,
+        160
+      ]
+    },
+    "layout": {
+      "desktop": "1440 x 900, 12 columns, 48 margin, 24 gutter",
+      "android": "412 x 915, 4 columns, 16 margin, 16 gutter"
+    },
+    "shape": {
+      "radius": 0,
+      "lines": "1 px, only inside real tables and lists"
+    },
+    "elevation": "None. Tone steps separate surfaces.",
+    "motion": {
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "durations_ms": [
+        160,
+        420,
+        1500
+      ],
+      "reduced_motion": "The dome is drawn complete and nothing travels"
+    }
+  },
+  "design_style": {
+    "mood": [
+      "ceremonial",
+      "calm",
+      "exact"
+    ],
+    "composition": "One dominant thing per screen: the dome on its violet cover, a numeral, a guest, a coloured field.",
+    "imagery": "Guest portraits on one flat ground. Event photographs appear only in the Gallery.",
+    "pattern_rule": "Only the identity's own artwork, scaled, cropped or recoloured. Nothing new is drawn. No text sits on pattern.",
+    "voice": "Says what to do, where and when."
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "low",
+      "performance_tier": "light"
+    },
+    "canvas_2d": {
+      "enabled": true,
+      "what": "The final dome opens leaf by leaf from its clock. Leaves near the pointer turn yellow."
+    },
+    "webgl": {
+      "enabled": false
+    },
+    "particles": {
+      "enabled": false
+    },
+    "glass": {
+      "enabled": false
+    },
+    "composite_notes": "The footer uses flower wave final at its own colours."
+  },
+  "identity_finals": {
+    "dome": "Main Building final.svg",
+    "flowers": "the three flowers final.svg (4-fold Bachelor's, 5-fold Master's, 6-fold Doctoral)",
+    "wave": "flower wave final.svg",
+    "wordmark_flower": "The 17-petal flower",
+    "checked_against": "Photographs of the printed folders, report, passes, invites, banners and stage backdrop",
+    "not_used": "Asset 3 dome, Frames 38 to 40, Asset 8 wreath, the earlier 3 flowers and the Convooo line flower do not appear on any photographed piece"
+  },
+  "identity_gradients": {
+    "source": "read from the user's own SVG files",
+    "main": "linear #834DFB to #170F2A (Asset 3, Frames 38-40)",
+    "board": "linear #683EC6 to #452982 (visible range of the awardee boards)",
+    "wave": "linear #834DFB, #F5F3FF 46%, #834DFB (flower wave final)",
+    "clock_rule": "the clock is an opening; it always shows the background"
+  },
+  "date_card": {
+    "order": [
+      "day number",
+      "month",
+      "weekday",
+      "ceremony",
+      "degrees and door time"
+    ],
+    "rule": "number, month and weekday are one unit; everything else is smaller and set apart"
+  },
+  "section_border": {
+    "rule": "where two sections meet, the leaf lattice in the next section's colour fades up into the one before; under the building and the phones it fades down, as a floor",
+    "height": "112px, 72px on phones",
+    "tile": "40px, 28px on phones"
+  },
+  "dress_illustrations": {
+    "rule": "flat garments on hangers, no people; white and cream cloth on lilac, one shade for folds, and the leaf lattice in gold as the only pattern",
+    "process_line": "one violet line runs through the steps: clothes rail, floor, clock"
+  },
+  "schedule_clock": {
+    "rule": "the clock's own markers light for each hour covered; a line outside them runs from the exact start to the exact end, half hours included; a single dot marks a start with no stated end",
+    "centre": "start and end time in words"
+  },
+  "programme_days": {
+    "rule": "one box per ceremony day with its date; Master's and Doctoral share the 20 September box"
+  },
+  "round_portrait": {
+    "rule": "head fills about two thirds of the circle, shoulders run off its lower edge; pale lilac ground, 4px white ring, 2px violet ring"
+  },
+  "hero_building": {
+    "rule": "cut straight across the middle of the second-last row of flowers, exactly where the next section starts"
+  },
+  "header": {
+    "rule": "on scroll the hero wordmark shrinks into the header beside the logo and replaces IIT Roorkee"
+  },
+  "bloom": {
+    "rule": "the degree's own printed flower, unchanged, flat, in one colour; each of the five steps fills a fifth of its petals, clockwise from the top",
+    "story": "three screens: degrees given that day, the graduate's seat, the graduate's name on a card; the flower moves from corner to corner while the ground changes",
+    "colours": "bachelor's: turbo on violet; master's: night on turbo; doctoral: turbo on night",
+    "motion": "4.8 s a screen; hold to pause, tap either side to move; with reduced motion it waits for a tap"
+  },
+  "progress": {
+    "steps": [
+      "account",
+      "registration",
+      "rehearsal",
+      "entry to the hall",
+      "degree on stage"
+    ],
+    "rule": "done is a filled violet node, next is a violet outline with a turbo label, later is pale; registration reads 'Process complete'"
+  },
+  "sign_in": {
+    "rule": "enrolment number and email ID, then a 6-digit code; the number decides the programme, so nobody chooses it; schedule and guide always show both days"
+  },
+  "guest_portrait": {
+    "rule": "round frame, pale lilac ground, 4px white ring, violet ring; the two guests of a day sit on one board with a dividing line"
+  },
+  "app_map": "../app/map.html"
+}

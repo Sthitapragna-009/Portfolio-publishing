@@ -1,0 +1,20 @@
+/* Convocation 2026 case study: the app screens and links to the live concept. */
+.cv-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2.5vw, 2rem); padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem) 0; border-radius: var(--r-md, 20px); overflow: hidden; background: linear-gradient(0deg, #834dfb, #170f2a); }
+.cv-phones img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 780; object-fit: cover; object-position: top; border: solid #0c0817; border-width: 6px 6px 0; border-radius: 28px 28px 0 0; }
+.cv-open { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+@media (max-width: 760px) {
+  .cv-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 1rem; }
+  .cv-phones img { aspect-ratio: 412 / 915; border-width: 4px; border-radius: 20px; }
+}
+.cv-phones--six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.25rem); background: linear-gradient(180deg, #834dfb, #170f2a); padding-bottom: clamp(1.5rem, 5vw, 4rem); }
+.cv-phones--six img { aspect-ratio: 412 / 915; border-width: 4px; border-radius: 20px; }
+.cv-part { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.cv-part h3 { margin: 0; max-width: 26ch; font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.12 "Archivo", var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.cv-part p { margin: 0.7rem 0 0; max-width: 60ch; font-size: clamp(0.98rem, 1.2vw, 1.0625rem); line-height: 1.6; color: var(--ink-dim); }
+.cv-map { margin: 0; border-radius: var(--r-md, 20px); overflow: hidden; background: #fbfafd; }
+.cv-map img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .cv-phones--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-map--wide { overflow-x: auto; }
+  .cv-map--wide img { width: 960px; max-width: none; }
+}
