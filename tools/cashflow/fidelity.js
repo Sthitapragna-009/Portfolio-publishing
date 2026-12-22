@@ -94,14 +94,14 @@ function fidelity(img) {
     step(
       1,
       "Sketch",
-      sk.pill("RENT TOMORROW!!") + sk.box(sk.t("Khatiq · 7:00") + sk.t("₹1,059 short, fix now")) + sk.box(sk.t("Khatiq · 9:00") + sk.t("still short!")) + sk.box(sk.t("Khatiq · 9:45") + sk.t("last chance")) + sk.note("amounts on the lock screen??"),
+      sk.pill("RENT TOMORROW!!") + sk.box(sk.t("7:00") + sk.t("₹1,059 short, fix now")) + sk.box(sk.t("9:00") + sk.t("still short!")) + sk.box(sk.t("9:45") + sk.t("last chance")) + sk.note("amounts on the lock screen??"),
       "First idea: a push alert every few hours. Noisy, and the amount was there for anyone nearby.",
       { sketch: true },
     ),
     step(
       2,
       "Wireframe",
-      wf.island("Rent  ·  Short") + wf.l(40, "is-mid") + wf.l(70, "is-clock") + wf.box(wf.l(50, "is-soft") + wf.l(60, "is-redact") + wf.l(40, "is-soft") + wf.cta("Fix now"), "is-lock"),
+      wf.island("Rent short") + wf.l(40, "is-mid") + wf.l(70, "is-clock") + wf.box(wf.l(50, "is-soft") + wf.l(60, "is-redact") + wf.l(40, "is-soft") + wf.cta("Fix now"), "is-lock"),
       "One Live Activity for the day: compact in the Island, one button when it’s needed, amounts hidden.",
     ),
     step(3, "Final", "", "Starts when the autopay is queued, ends when the landlord is paid.", {
@@ -115,24 +115,14 @@ function fidelity(img) {
 /* ---------- heuristics and principles, pinned on the screens ---------- */
 /** pins: [y%, kind ("H5" heuristic number, or a principle), title, line] */
 function pinned(file, alt, title, pins, img) {
-  // notes on the left, grouped under two small headers; the screen on the right.
-  // A script draws a dotted line from the end of each name to its spot, with a dot at both ends.
-  const group = (label, list) =>
-    list.length
-      ? `<p class="kqan-k">${label}</p><ul class="kqan-list">${list
-          .map(([y, , name, line]) => `<li data-y="${y}"><p><b>${e(name)}</b><span>${e(line)}</span></p></li>`)
-          .join("")}</ul>`
-      : "";
-  const principles = pins.filter(([, kind]) => !kind.startsWith("H"));
-  const heuristics = pins.filter(([, kind]) => kind.startsWith("H"));
+  // notes on the left, the screen on the right; the same number marks the note and its spot, top to bottom.
+  const list = [...pins].sort((p, q) => p[0] - q[0]);
   return `<article class="kqan-card">
     <div class="kqan-text">
       <h4 class="kqan-title">${e(title)}</h4>
-      ${group("Design principles", principles)}
-      ${group("Heuristics", heuristics)}
+      <ol class="kqan-list">${list.map(([, , name, line], i) => `<li><i aria-hidden="true">${i + 1}</i><p><b>${e(name)}</b><span>${e(line)}</span></p></li>`).join("")}</ol>
     </div>
-    <div class="kqan-shot">${img(file, alt)}</div>
-    <svg class="kqan-arrows" aria-hidden="true"></svg>
+    <div class="kqan-shot">${img(file, alt)}${list.map(([y], i) => `<i style="top:${y}%" aria-hidden="true">${i + 1}</i>`).join("")}</div>
   </article>`;
 }
 
@@ -197,58 +187,7 @@ function heuristics(img) {
       img,
     ),
   ];
-  const rows = [
-    ["1", "Visibility of system status", "The Live Activity’s steps: queued, debited, paid. A move shows named steps and a time, never a spinner."],
-    ["2", "Match between the app and the real world", "“Rent leaves 1 Nov” instead of “NACH mandate”. Rupees in lakh grouping. Bank words, explained."],
-    ["3", "User control and freedom", "Move it back to savings. Keep rent on 1 Nov. Talk to a person from any card."],
-    ["4", "Consistency and standards", "One button style, one chart language, each colour one meaning, familiar tab bar and lists."],
-    ["5", "Error prevention", "Confirm shows the result first. A passkey above ₹25,000. Pay warns if it would leave rent short."],
-    ["6", "Recognition rather than recall", "The card says what Fix now does. The next three dates sit on Home."],
-    ["7", "Flexibility and efficiency", "Fix now for the quick path, other ways for choice. The watch and Lock Screen act without opening the app."],
-    ["8", "Aesthetic and minimalist design", "Each fact once. No gauge, no rings, no decoration on the ending."],
-    ["9", "Recognise, diagnose and recover from errors", "“Couldn’t move the money. Another way still works.” A wrong PIN says how many tries are left."],
-    ["10", "Help and documentation", "“Why am I seeing this?” on the card. The assistant’s answers name their sources."],
-  ];
-  return `<div class="kqan reveal">${cards.join("")}</div><script>
-(function () {
-  var n = 0;
-  function draw(card) {
-    var svg = card.querySelector(".kqan-arrows");
-    var img = card.querySelector(".kqan-shot img");
-    if (!svg || !img || !img.naturalWidth) return;
-    var c = card.getBoundingClientRect();
-    var s = img.getBoundingClientRect();
-    if (!c.width || !s.width) return;
-    var id = card.dataset.ah || (card.dataset.ah = "kqan-ah-" + ++n);
-    var out = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
-    card.querySelectorAll(".kqan-list li").forEach(function (li) {
-      var b = li.querySelector("b").getBoundingClientRect();
-      var l = li.getBoundingClientRect();
-      var sx = b.right - c.left + 10;
-      var sy = b.top + b.height / 2 - c.top;
-      var ex = s.left - c.left + s.width * 0.085;
-      var ey = s.top - c.top + (s.height * parseFloat(li.dataset.y)) / 100;
-      var cx = l.right - c.left + 8;
-      var mx = (ex - cx) * 0.55;
-      out += '<circle cx="' + sx + '" cy="' + sy + '" r="3.5" fill="currentColor"/><circle cx="' + ex + '" cy="' + ey + '" r="3.5" fill="currentColor"/>';
-      out += '<path d="M' + sx + "," + sy + " H" + cx + " C" + (cx + mx) + "," + sy + " " + (ex - mx) + "," + ey + " " + ex + "," + ey + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 6"/>';
-    });
-    svg.setAttribute("viewBox", "0 0 " + c.width + " " + c.height);
-    svg.innerHTML = out;
-  }
-  function all() { document.querySelectorAll(".kqan-card").forEach(draw); }
-  document.querySelectorAll(".kqan-shot img").forEach(function (i) { i.addEventListener("load", all); });
-  if ("ResizeObserver" in window) { var ro = new ResizeObserver(all); document.querySelectorAll(".kqan-card").forEach(function (c) { ro.observe(c); }); }
-  window.addEventListener("load", all);
-  window.addEventListener("resize", all);
-  all();
-})();
-</script>
-        <div class="kq-panel kq-table-wrap reveal"><table class="kq-table kqan-table">
-          <caption class="sr-only">Nielsen’s usability heuristics and where each shows up in Khatiq</caption>
-          <thead><tr><th scope="col">Heuristic</th><th scope="col">Where it shows up in Khatiq</th></tr></thead>
-          <tbody>${rows.map(([n, h, w]) => `<tr><td>${e(h)}</td><td>${e(w)}</td></tr>`).join("")}</tbody>
-        </table></div>`;
+  return `<div class="kqan reveal">${cards.join("")}</div>`;
 }
 
 module.exports = { fidelity, heuristics };

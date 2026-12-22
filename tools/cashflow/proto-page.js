@@ -21,6 +21,26 @@ function protoPage() {
     }
     .back:hover, .back:focus-visible { color: #fff; background: #1c1c1e; outline: none; }
   </style>
+  <!-- Analytics: Microsoft Clarity + Vercel Web Analytics.
+       Visit any page with ?notrack once to stop tracking in that browser; ?track turns it back on. -->
+  <script>
+    (function () {
+      try {
+        var q = location.search;
+        if (/[?&]notrack\\b/.test(q)) localStorage.setItem("ksp-notrack", "1");
+        if (/[?&]track\\b/.test(q)) localStorage.removeItem("ksp-notrack");
+        if (localStorage.getItem("ksp-notrack")) return;
+      } catch (e) {}
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zsifii6hj7");
+      var v = document.createElement("script");
+      v.defer = true; v.src = "/_vercel/insights/script.js";
+      document.head.appendChild(v);
+    })();
+  </script>
 </head>
 <body>
   <a class="back" href="cash-flow-gap.html"><span aria-hidden="true">&larr;</span> Case study</a>

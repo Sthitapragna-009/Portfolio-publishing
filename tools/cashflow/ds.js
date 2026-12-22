@@ -65,7 +65,6 @@ function designSystem(banks) {
     ["#c8f06e", "Lime", "paying"],
   ];
   const BANKS = `<section class="ds-tile ds-w12" aria-label="Bank palettes">
-      <p class="ds-k">Six banks, one system</p>
       <ul class="ds-banks">${order
         .map((id) => {
           const b = banks[id];
@@ -75,7 +74,6 @@ function designSystem(banks) {
         .join("")}</ul>
     </section>`;
   const SPACE = `<section class="ds-tile ds-w12" aria-label="Space and shape">
-      <p class="ds-k">Tokens</p>
       <div class="ds-tokens">
         <span><i style="width:16px"></i>16 margin</span>
         <span><i style="width:12px"></i>12 tiles</span>
@@ -85,14 +83,13 @@ function designSystem(banks) {
         <span><i class="ds-rad" style="border-radius:34px"></i>34 sheets</span>
         <span><i class="ds-rad" style="border-radius:999px"></i>Capsule controls</span>
         <span><i class="ds-rad is-target"></i>44 pt targets</span>
-        <span><i class="ds-rad is-spring"></i>Springs, 0.3 s</span>
       </div>
     </section>`;
   /* Laid out as a spec document: each row has its number, name and one line on the left and the live
      specimens on the right, with a hairline and generous space between rows. */
   const row = (n, name, note) => `
     <section class="ds-sec" aria-labelledby="ds-${n}">
-      <header class="ds-sec-k"><span class="ds-sec-n">${n}</span><h4 id="ds-${n}">${e(name)}</h4><p>${e(note)}</p></header>
+      <header class="ds-sec-k"><h4 id="ds-${n}">${e(name)}</h4><p>${e(note)}</p></header>
       <div class="ds-grid">`;
   const end = `
       </div>
@@ -100,26 +97,23 @@ function designSystem(banks) {
   return `<div class="ds ds-doc reveal">
     ${row("01", "Colour", "Black and graphite carry the screen. Colour is kept for meaning, and lavender for the one thing to act on.")}
     <section class="ds-tile ds-w12" aria-label="60, 30, 10">
-      <p class="ds-k">60 / 30 / 10</p>
-      <div class="ds-6030"><span style="flex:60;background:#000">60 · black #000000</span><span style="flex:30;background:#1c1c1e">30 · graphite #1C1C1E</span><span style="flex:10;background:#4b3fc4">10 · #4B3FC4</span></div>
+      <div class="ds-6030"><span style="flex:60;background:#000">60% #000000</span><span style="flex:30;background:#1c1c1e">30% #1C1C1E</span><span style="flex:10;background:#4b3fc4">10% #4B3FC4</span></div>
     </section>
     <ul class="ds-swatches ds-w12" aria-label="Meaning colours">${hues.map(([c, n, u]) => `<li><i style="background:${c}"></i><b>${n}</b><span>${u}</span><code>${c.toUpperCase()}</code></li>`).join("")}</ul>
     ${end}
 
     ${row("02", "Type", "One family, the system sans. Bold for titles and money, regular for reading. Sizes follow the platform.")}
     <section class="ds-tile ds-w5 ds-aa" aria-label="Typeface">
-      <p class="ds-k">Typeface</p>
       <span class="ds-aa-glyph" aria-hidden="true">Aa</span>
-      <p class="ds-aa-name">System sans<small>Regular · Semibold · Bold</small></p>
+      <p class="ds-aa-name">System sans<small>Regular, Semibold, Bold</small></p>
     </section>
     <section class="ds-tile ds-w7" aria-label="Type scale">
-      <p class="ds-k">Scale</p>
       <div class="ds-type">
         <p><small>Large title 34</small><span class="ds-app" style="font-size:34px;font-weight:700;letter-spacing:-0.02em">Ways to cover rent</span></p>
         <p><small>Balance 46</small><span class="ds-app" style="font-size:44px;font-weight:700;letter-spacing:-0.02em"><span class="ds-sym">₹</span>31,240<span class="ds-dim">.50</span></span></p>
         <p><small>Headline 17</small><span style="font-size:17px;font-weight:600">Rent leaves 1 Nov.</span></p>
         <p><small>Body 17</small><span style="font-size:17px">You’ll be ₹1,059 short for 2 days.</span></p>
-        <p><small>Footnote 13</small><span style="font-size:13px;color:var(--ds-dim)">Salary 3 Nov · No fee</span></p>
+        <p><small>Footnote 13</small><span style="font-size:13px;color:var(--ds-dim)">Salary on 3 Nov</span></p>
       </div>
     </section>
     ${end}
@@ -132,7 +126,7 @@ function designSystem(banks) {
     ${BANKS}
     ${end}
 
-    ${row("05", "Components", "Built once in the prototype and drawn here from the same values.")}
+    ${row("05", "Components", "")}
     <section class="ds-tile ds-w4" aria-label="Buttons">
       <p class="ds-k">Buttons</p>
       <div class="ds-stack">
@@ -165,7 +159,7 @@ function designSystem(banks) {
     <section class="ds-tile ds-w6" aria-label="Lists">
       <p class="ds-k">Inset grouped list</p>
       <ul class="ds-list">
-        <li><i class="ds-ring">${ico("out", 15)}</i><span><b>Rent (UPI autopay)</b><small>1 Nov · may fail</small></span><em class="is-out">−₹32,000</em></li>
+        <li><i class="ds-ring">${ico("out", 15)}</i><span><b>Rent (UPI autopay)</b><small>1 Nov, may fail</small></span><em class="is-out">−₹32,000</em></li>
         <li><i class="ds-ring">${ico("in", 15)}</i><span><b>Salary from Kite Labs</b><small>3 Nov</small></span><em class="is-in">+₹68,500</em></li>
         <li><i class="ds-ring">${ico("repeat", 15)}</i><span><b>Autopays</b><small>4 active</small></span>${ico("chev", 16)}</li>
       </ul>
@@ -174,7 +168,7 @@ function designSystem(banks) {
     <section class="ds-tile ds-w6" aria-label="Alert card">
       <p class="ds-k">The alert card</p>
       <div class="ds-card">
-        <p class="ds-card-k"><i class="ds-mark" style="background:${banks.northgate.palette.brand}">${e(banks.northgate.mark)}</i>${e(banks.northgate.short)} · one thing to sort</p>
+        <p class="ds-card-k"><i class="ds-mark" style="background:${banks.northgate.palette.brand}">${e(banks.northgate.mark)}</i>${e(banks.northgate.short)}, one thing to sort</p>
         <div class="ds-card-main"><p>Rent leaves 1 Nov. You’ll be ₹1,059 short for 2 days.</p></div>
         <p class="ds-card-fix">Move ₹1,500 from your savings pot. No fee.</p>
         <span class="ds-row-inline"><span class="ds-pill is-lav">Fix now</span><span class="ds-link">Other ways ${ico("chev", 15)}</span></span>
@@ -184,15 +178,14 @@ function designSystem(banks) {
 
     ${row("06", "States and fields", "An icon and a title every time, never colour alone. Errors say what still works.")}
     <section class="ds-tile ds-w12" aria-label="States">
-      <p class="ds-k">Error · warning · success · info</p>
       <div class="ds-states">
-        <div><small>Error · something failed, and what still works</small>${notice("stop", "xcircle", "No answer from Vindhya", "Nothing was shared. Your other banks still work.")}</div>
-        <div><small>Warning · what goes wrong if nothing changes</small>${notice("warn", "triangle", "Rent will be ₹3,059 short", "Rent leaves by autopay on 1 Nov. You can still pay.", "See ways to cover rent")}</div>
-        <div><small>Success · what finished</small>${notice("good", "check", "Rent is covered", "₹1,500 moved from your savings pot.")}</div>
-        <div><small>Info · a fact that changes what you’d do</small>${notice("info", "info", "Read-only account", "To move money here, use Narmada’s app.")}</div>
+        <div>${notice("stop", "xcircle", "No answer from Vindhya", "Nothing was shared. Your other banks still work.")}</div>
+        <div>${notice("warn", "triangle", "Rent will be ₹3,059 short", "Rent leaves by autopay on 1 Nov. You can still pay.", "See ways to cover rent")}</div>
+        <div>${notice("good", "check", "Rent is covered", "₹1,500 moved from your savings pot.")}</div>
+        <div>${notice("info", "info", "Read-only account", "To move money here, use Narmada’s app.")}</div>
       </div>
       <div class="ds-fields">
-        <div><small>Field</small><span class="ds-field-in"><i>₹</i>2,000</span><span class="ds-help">From Main account · ₹31,240.50 available</span></div>
+        <div><small>Field</small><span class="ds-field-in"><i>₹</i>2,000</span><span class="ds-help">₹31,240.50 available</span></div>
         <div><small>Field, error</small><span class="ds-field-in is-error"><i>₹</i>99,999</span><span class="ds-help is-error">${ico("alert", 14)} That’s more than your main account has.</span></div>
         <div><small>PIN, wrong</small><span class="ds-pin">${"<i></i>".repeat(4)}</span><span class="ds-help is-error is-center">Wrong PIN. 2 tries left.</span></div>
       </div>
@@ -201,16 +194,14 @@ function designSystem(banks) {
 
     ${row("07", "Data and the wrist", "One chart language: bars. On the watch only the number and the date survive.")}
     <section class="ds-tile ds-w8" aria-label="Data">
-      <p class="ds-k">Data at a glance</p>
       <div class="ds-data">
-        <div class="ds-wide">${hist()}<small>Bars over time · mint money in, coral short</small></div>
-        <div class="ds-wide"><span class="ds-cap"><i style="width:67%"></i></span><small>Progress · one colour per kind</small></div>
-        <div class="ds-wide"><span class="ds-cap is-steps"><i style="width:33%"></i></span><small>Steps · queued, debited, paid</small></div>
+        <div class="ds-wide">${hist()}<small>Mint is money in, coral is short</small></div>
+        <div class="ds-wide"><span class="ds-cap"><i style="width:67%"></i></span><small>Progress</small></div>
+        <div class="ds-wide"><span class="ds-cap is-steps"><i style="width:33%"></i></span><small>Queued, debited, paid</small></div>
       </div>
     </section>
 
     <section class="ds-tile ds-w4" aria-label="Watch">
-      <p class="ds-k">Watch complications</p>
       <div class="ds-watch">
         <div class="ds-comp-c">${gauge(0.97, "#ff8f78", "97", "RENT", 54)}</div>
         <div class="ds-comp-r"><b>RENT 1 NOV <em>₹1,059 SHORT</em></b>${hist()}</div>

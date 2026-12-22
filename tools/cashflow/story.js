@@ -29,15 +29,15 @@ function gapChart() {
   const zero = 390;
   const left = 70;
   const step = (W - left - 30) / DAYS.length;
-  const bw = step * 0.62;
+  const bw = step * 0.9;
   const max = 70000;
   const bars = DAYS.map(([d, v], i) => {
     const x = left + i * step + (step - bw) / 2;
     const neg = v < 0;
-    const h = neg ? 44 : Math.max(6, ((zero - top) * v) / max);
+    const h = neg ? 40 : Math.max(6, ((zero - top) * v) / max);
     const y = neg ? zero + 4 : zero - h;
     const cls = neg ? "is-short" : i === 5 ? "is-pay" : i === 0 ? "is-today" : "";
-    return `<rect class="cf-gc-bar ${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${(bw / 2.6).toFixed(1)}" />
+    return `<rect class="cf-gc-bar ${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" />
       <text class="cf-gc-day" x="${(x + bw / 2).toFixed(1)}" y="${H - 18}">${e(d.split(" ")[0])}</text>`;
   }).join("");
   const xAt = (i) => left + i * step + step / 2;
@@ -45,7 +45,7 @@ function gapChart() {
     .concat([left + DAYS.length * step])
     .map((x) => `<line class="cf-gc-guide" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 30}" y2="${H - 40}" />`)
     .join("");
-  return `<svg class="cf-gc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Balance over the next 14 days. ₹31,241 today. Rent of ₹32,000 leaves on 1 November, so the account is ₹1,058 short on 1 and 2 November. Salary of ₹68,500 lands on 3 November and the balance recovers to about ₹67,000.">
+  return `<svg class="cf-gc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Balance over the next 14 days. ₹31,241 today. Rent of ₹32,000 leaves on 1 November, so the account is ₹1,059 short on 1 and 2 November. Salary of ₹68,500 lands on 3 November and the balance recovers to about ₹67,000.">
     <rect class="cf-gc-band" x="${(xAt(3) - step / 2).toFixed(1)}" y="${top - 20}" width="${(step * 2).toFixed(1)}" height="${zero - top + 140}" rx="18" />
     ${guides}
     <line class="cf-gc-zero" x1="${left - 10}" x2="${W - 20}" y1="${zero + 2}" y2="${zero + 2}" />
@@ -53,7 +53,7 @@ function gapChart() {
     <text class="cf-gc-axis" x="${left - 18}" y="${top + 6}" text-anchor="end">₹70k</text>
     ${bars}
     <g class="cf-gc-note is-today"><text x="${xAt(0)}" y="${zero - (zero - top) * (31241 / max) - 16}">₹31,241 today</text></g>
-    <g class="cf-gc-note is-short"><text x="${(xAt(3) + step / 2).toFixed(1)}" y="${zero + 90}">₹1,058 short</text><text class="cf-gc-sub" x="${(xAt(3) + step / 2).toFixed(1)}" y="${zero + 112}">for 2 days</text></g>
+    <g class="cf-gc-note is-short"><text x="${(xAt(3) + step / 2).toFixed(1)}" y="${zero + 90}">₹1,059 short</text><text class="cf-gc-sub" x="${(xAt(3) + step / 2).toFixed(1)}" y="${zero + 112}">for 2 days</text></g>
     <g class="cf-gc-note is-pay"><text x="${xAt(5) - step * 0.2}" y="${top - 62}" text-anchor="start">Salary lands</text><text class="cf-gc-sub" x="${xAt(5) - step * 0.2}" y="${top - 40}" text-anchor="start">+₹68,500 on 3 Nov</text></g>
     <text class="cf-gc-month" x="${left}" y="${H - 2}">Oct</text>
     <text class="cf-gc-month" x="${xAt(3) - step / 2}" y="${H - 2}">Nov</text>
@@ -147,12 +147,12 @@ function targets(rows) {
 function beforeAfter(cardImg) {
   return `<div class="cf-ba">
     <figure class="cf-ba-col is-before">
-      <div class="cf-sms"><span class="cf-sms-from">AD-KONKAN · 1 Nov, 7:02 am</span><p>Dear Customer, NACH mandate debit of INR 32,000.00 returned unpaid due to insufficient funds. Return charges of INR 500 + GST applicable. -Konkan Bank</p></div>
-      <figcaption><b>Today.</b> It arrives after the payment has already failed, in bank words, with nowhere to go next.</figcaption>
+      <div class="cf-sms"><span class="cf-sms-from">AD-KONKAN, 1 Nov, 10:04 am</span><p>Dear Customer, NACH mandate debit of INR 32,000.00 returned unpaid due to insufficient funds. Return charges of INR 500 + GST applicable. -Konkan Bank</p></div>
+      <figcaption><b>Today,</b> after the payment has failed, in bank words.</figcaption>
     </figure>
     <figure class="cf-ba-col is-after">
       <div class="cf-ba-shot">${cardImg}</div>
-      <figcaption><b>With Khatiq.</b> Three days earlier, one sentence, and a way out you can tap.</figcaption>
+      <figcaption><b>With Khatiq,</b> three days earlier, with a way out.</figcaption>
     </figure>
   </div>`;
 }
