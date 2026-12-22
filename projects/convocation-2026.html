@@ -40,7 +40,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/convocation/screens.css?v=6" />
+  <link rel="stylesheet" href="../assets/convocation/screens.css?v=7" />
   <!-- Analytics: Microsoft Clarity + Vercel Web Analytics.
        Visit any page with ?notrack once to stop tracking in that browser; ?track turns it back on. -->
   <script>
@@ -423,14 +423,39 @@
           <img src="../assets/convocation/card-d.webp" alt="Doctoral card: the yellow flower on near-black" width="1080" height="1350" loading="lazy" decoding="async" />
         </div>
 
-        <details class="cv-dia reveal">
-          <summary class="cv-words">
+        <div class="cv-dia reveal">
+          <div class="cv-words">
             <h3>Information architecture</h3>
             <p>Today and Pass belong to the graduate. Schedule, Guide and Gallery are open to everyone.</p>
-            <i aria-hidden="true"></i>
-          </summary>
+          </div>
           <div class="cv-map cv-map--wide" tabindex="0" role="region" aria-label="Information architecture, scrolls sideways on small screens"><img src="../assets/convocation/map-ia.webp" alt="Information architecture. Welcome, sign in and code lead to the programme found. From there, five tabs: Today, with progress and the bloom; Schedule; Guide; Pass, with the seat; and Gallery" width="1890" height="969" loading="lazy" decoding="async" /></div>
-        </details>
+          <details class="cv-flow">
+            <summary class="cv-words">
+              <h3>User flow</h3>
+              <p>From the first sign-in to the degree on stage, in ten steps.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div class="cv-flow-in">
+              <h4>Signing in</h4>
+              <ol class="cv-fl">
+                <li><img src="../prototypes/convocation/app/map/welcome.webp" alt="Welcome screen" width="412" height="915" loading="lazy" decoding="async" /><div><b>Welcome</b><p>One action: sign in.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/signin.webp" alt="Sign in screen" width="412" height="915" loading="lazy" decoding="async" /><div><b>Number and email</b><p>Both are checked together.</p><p class="cv-no"><b>No match</b>The field says what to fix. Nothing typed is lost.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/code.webp" alt="Code screen" width="412" height="915" loading="lazy" decoding="async" /><div><b>Code</b><p>Arrives by email. Confirms itself on the sixth digit.</p><p class="cv-no"><b>Wrong code</b>Try again, or ask for a new one after 30 seconds.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/hello.webp" alt="Bachelor&rsquo;s ceremony welcome" width="412" height="915" loading="lazy" decoding="async" /><div><b>Programme found</b><p>The number decides the programme. There is nothing to choose.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/b1.webp" alt="Today screen for a Bachelor&rsquo;s graduate" width="412" height="915" loading="lazy" decoding="async" /><div><b>Today</b><p>In the colour and flower of the degree: violet for Bachelor&rsquo;s, yellow for Master&rsquo;s, night for Doctoral.</p></div></li>
+              </ol>
+              <p class="cv-any"><b>Open at any time</b>Schedule, Guide and Gallery. Schedule and Guide show both days, so anyone can look up a friend&rsquo;s ceremony.</p>
+              <h4>From registration to the stage</h4>
+              <ol class="cv-fl">
+                <li><img src="../prototypes/convocation/app/map/p1.webp" alt="Progress, 1 of 5" width="412" height="915" loading="lazy" decoding="async" /><div><b>Account confirmed</b><p>First petals. Registration is next.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/p2.webp" alt="Progress, 2 of 5" width="412" height="915" loading="lazy" decoding="async" /><div><b>Registration</b><p>The desk marks it: process complete.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/p3.webp" alt="Progress, 3 of 5" width="412" height="915" loading="lazy" decoding="async" /><div><b>Rehearsal</b><p>Attendance is marked in the hall.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/p4.webp" alt="Progress, 4 of 5" width="412" height="915" loading="lazy" decoding="async" /><div><b>Entry to the hall</b><p>The pass is scanned at the door.</p></div></li>
+                <li><img src="../prototypes/convocation/app/map/bloom.webp" alt="Bloom, last screen: the card to save or share" width="412" height="915" loading="lazy" decoding="async" /><div><b>Degree on stage</b><p>The flower is complete. The bloom plays as three screens and ends on this card.</p></div></li>
+              </ol>
+            </div>
+          </details>
+        </div>
 
         <!-- ---------- Design system ---------- -->
         <div class="plate-head">
