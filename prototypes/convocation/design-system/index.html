@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design system, Convocation 2026</title><link rel="icon" href="../shared/flower-sdg.svg">
-<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../website/site.css"><link rel="stylesheet" href="system.css"></head>
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../website/site.css"><link rel="stylesheet" href="../shared/loader.css"><link rel="stylesheet" href="system.css"></head>
 <body>
 <main>
 <header class="grid top"><h1>Convocation design system</h1><p class="lead">One system for the website and the Android app. It uses only the final artwork that was printed for the event.</p><p class="go"><a class="btn" href="../website/index.html">Website</a><a class="btn alt" href="../app/index.html">App</a><a class="btn alt" href="../app/map.html">App map</a></p></header>
@@ -15,6 +15,15 @@
   <figure class="t gr4" style="--b:var(--g-main)"><figcaption><b>Main</b>#834DFB to #170F2A. Asset 3, Frames 38 to 40</figcaption></figure><figure class="t gr4" style="--b:var(--g-board)"><figcaption><b>Board</b>#683EC6 to #452982. Awardee boards</figcaption></figure><figure class="t gr4" style="--b:var(--g-wave)"><figcaption><b>Wave</b>#834DFB, #F5F3FF, #834DFB. Flower wave final</figcaption></figure>
   <figure class="t t12"><img src="../shared/pattern-band.webp" alt=""><figcaption><b>Lattice</b>#540095 to #804BF9. At 14% it is the faint border above the website’s opening screen.</figcaption></figure>
   <figure class="t t12 n"><img src="../shared/wave.webp" alt=""><figcaption><b>Wave</b>Flower wave final</figcaption></figure>
+</section>
+
+<section class="grid blk-s" id="icon" aria-labelledby="ic"><h2 id="ic">App icon</h2>
+  <figure class="t t6 icb"><img class="sq" src="../shared/img/app-icon.webp" alt="App icon: the main building’s dome in white leaves on a grainy violet gradient, with a yellow clock" width="800" height="800"><figcaption><b>Main building</b>The final artwork, cropped at the base</figcaption></figure>
+  <div class="t6 icr">
+    <figure class="t"><div class="ics"><img class="sq a" src="../shared/img/app-icon.webp" alt="" width="800" height="800"><img class="sq b" src="../shared/img/app-icon.webp" alt="" width="800" height="800"><img class="sq c" src="../shared/img/app-icon.webp" alt="" width="800" height="800"><img class="sq d" src="../shared/img/app-icon.webp" alt="" width="800" height="800"></div><figcaption><b>Sizes</b>192, 96, 48 and 32 pixels</figcaption></figure>
+    <figure class="t"><div class="ics ics-dk"><img class="ci e" src="../shared/img/app-icon.webp" alt="" width="800" height="800"><img class="rs e" src="../shared/img/app-icon.webp" alt="" width="800" height="800"><img class="sq e" src="../shared/img/app-icon.webp" alt="" width="800" height="800"></div><figcaption><b>Shapes</b>Android crops the icon to a circle or a rounded square. The dome and clock stay inside both.</figcaption></figure>
+    <p class="nt">The gradient runs #9A66FF, #683EC6, #34206B, #170F2A from the top. Fine grain is strongest where the violet turns dark, and lightest on the dome. The clock is open, so the background shows through it.</p>
+  </div>
 </section>
 
 <section class="grid blk-s" aria-labelledby="c"><h2 id="c">Colour</h2>
@@ -40,14 +49,37 @@
   <div class="k k6"><h3>Section border</h3><div class="bord"><span></span><span class="band" style="--sep:#170F2A"></span></div></div>
   <div class="k k6"><h3>Programmes by day</h3><div class="plan dsp" data-p="b"><div class="tabs"><div class="set"><p><b>19 September</b> Saturday</p><div><button aria-selected="true" role="tab"><i style="--g:url(../shared/flower-bachelors.svg)"></i>Bachelor’s</button></div></div><div class="set"><p><b>20 September</b> Sunday</p><div><button role="tab" aria-selected="false"><i style="--g:url(../shared/flower-masters.svg)"></i>Master’s</button><button role="tab" aria-selected="false"><i style="--g:url(../shared/flower-doctoral.svg)"></i>Doctoral</button></div></div></div></div></div>
   <div class="k k6"><h3>Clock with a time span</h3><div class="plan dsp rows" data-p="b"><div class="ring"><div id="span1"></div><p><b>10 am</b> to <b>3:30 pm</b></p></div><div class="ring"><div id="span2"></div><p>from <b>5:30 pm</b></p></div></div></div>
-  <div class="k k6"><h3>Round portrait</h3><div class="hosts dsh"><figure><div class="ph"><img src="../shared/img/g1d.webp" alt="Portrait of Professor Kamal Kishore Pant" style="--w:89.5%;--y:1.3%"></div><figcaption><b>Prof. Kamal Kishore Pant</b>Director, IIT Roorkee</figcaption></figure></div></div>
+  <div class="k k6"><h3>Portrait</h3><div class="hosts dsh"><figure><div class="ph"><img src="../shared/img/g1d.webp" alt="Portrait of Professor Kamal Kishore Pant" style="--w:102.5%;--x:-1.2%;--y:-1%"></div><figcaption><b>Prof. Kamal Kishore Pant</b>Director, IIT Roorkee</figcaption></figure></div></div>
   <div class="k k6 wearset"><h3>Dress code illustrations</h3><div><img src="../shared/wear-kurta.svg" alt="White kurta and pyjama" width="300" height="540"><img src="../shared/wear-saree.svg" alt="Cream saree, golden border" width="300" height="540"><img src="../shared/wear-shoes.svg" alt="Closed shoes" width="300" height="112"></div></div>
   <div class="k full gap"><h3>Bloom</h3><ol class="fifths"><li><div data-bloom="1"></div>Signed in</li><li><div data-bloom="2"></div>Registered</li><li><div data-bloom="3"></div>Rehearsed</li><li><div data-bloom="4"></div>In the hall</li><li><div data-bloom="5"></div>Degree received</li></ol><p class="nt">Each degree keeps its own printed flower, flat and in one colour. Every step fills a fifth of it. Nothing is added to the drawing.</p></div>
   <div class="k k6"><h3>Progress</h3><ol class="trk"><li class="ok"><b>Registration<em>Process complete</em></b>Your uttariya is collected.</li><li class="nx"><b>Rehearsal<em>Next</em></b>Friday 18 September, 5:30 pm</li><li><b>Entry to the hall<em>Later</em></b>Show your pass at the door.</li></ol></div>
   <div class="k k6"><h3>Sign in</h3><div class="sgn"><label for="dsn">Enrolment number</label><input id="dsn" value="2200010" inputmode="numeric" aria-describedby="dse"><p id="dse">Enter all 8 digits of your number.</p><p class="lb">Code from your email</p><div class="cel" role="img" aria-label="Code field with three of six digits filled"><span>4</span><span>8</span><span>2</span><span class="at"></span><span></span><span></span></div></div></div>
   <div class="k k4 gap"><h3>Seating block</h3><div class="blocks" id="blo"><button aria-pressed="false"><span>L2</span></button><button aria-pressed="true"><span>L1</span></button></div></div>
   <div class="k k6"><h3>Table row</h3><dl class="table full"><div><dt>Shoes</dt><dd style="grid-column:span 6">Proper footwear. Slippers are not allowed in the hall.</dd></div></dl></div>
-  <div class="k k6 faq"><h3>Question</h3><details open><summary>What if I cannot attend?</summary><p>Your degree can be sent by post for ₹1,500.</p></details></div>
+  <div class="k k6 faq"><h3>FAQ</h3><details open><summary>What if I cannot attend?</summary><p>Your degree can be sent by post for ₹1,500.</p></details></div>
+</section>
+
+<section class="grid blk-s" id="loading" aria-labelledby="lo"><h2 id="lo">Loading</h2>
+  <figure class="ph3"><div class="scn open"><div><span data-loader></span><b>Opening the app</b></div></div><figcaption><b>Opening</b>Shown only after 1 second</figcaption></figure>
+  <figure class="ph3"><div class="scn wait"><div class="weave"></div><div class="ln"><i style="width:64%"></i><i style="width:40%"></i></div><div class="ln sq"><p><i></i><i></i></p><div class="weave"></div></div><p class="say"><span data-loader></span>Loading your pass</p></div><figcaption><b>Content on its way</b>The lattice keeps its place</figcaption></figure>
+  <div class="sts">
+    <div class="full"><h3>Loader</h3><div class="ldrs"><div><span data-loader></span></div><div><span data-loader></span></div><div><span data-loader></span></div></div><p class="nt">One flower from the lattice in the section borders. Its four petals fill clockwise, then empty, every 2 seconds. White on violet, night on Turbo, violet on paper.</p></div>
+    <div><h3>Button</h3><button class="btn busy" aria-disabled="true"><span data-loader></span>Sending code</button><p class="nt">The label says what is happening. A second press does nothing.</p></div>
+    <div><h3>Photographs</h3><div class="phs"><div class="weave"></div><img src="../shared/gallery/address-s.webp" alt="" loading="lazy"><div class="weave"></div></div><p class="nt">Each photograph replaces its tile as it arrives.</p></div>
+  </div>
+</section>
+
+<section class="grid blk-s" id="errors" aria-labelledby="er"><h2 id="er">Errors</h2>
+  <figure class="ph3"><div class="scn off"><div><span data-loader="2"></span><b>No connection</b><p>Your pass is saved on this phone. You can still show it at the door.</p></div><div class="acts"><span class="btn">Show my pass</span><span class="btn alt">Try again</span></div></div><figcaption><b>Offline</b>The pass comes first</figcaption></figure>
+  <figure class="ph3"><div class="scn miss"><div><span data-loader="1"></span><b>We could not find this page</b><p>The link may be old. Start from the home page.</p></div><div class="acts"><span class="btn">Go to home page</span></div></div><figcaption><b>Wrong link</b>One way forward</figcaption></figure>
+  <div class="sts">
+    <div class="sgn"><h3>Field</h3><label for="es1">Email ID</label><input id="es1" value="meera.joshi@" inputmode="email" aria-invalid="true" aria-describedby="es1e"><p class="em" id="es1e">Enter your full email, like name@example.com.</p></div>
+    <div class="sgn"><h3>Code</h3><p class="lb0">Code from your email</p><div class="cel wrong" role="img" aria-label="Code field with six wrong digits"><span>4</span><span>8</span><span>2</span><span>0</span><span>1</span><span>7</span></div><p class="em">This code does not match. Check the latest email.</p></div>
+    <div class="full"><h3>Part of a page</h3><div class="part" id="part"><div class="p-er"><span data-loader="2"></span><p><b>The schedule did not load</b>Check your connection, then try again.</p><button class="btn">Try again</button></div><div class="p-lo" hidden><div class="weave"></div><p role="status">Loading the schedule</p></div><div class="p-ok" hidden><p><b>8:45 to 9:45 am</b>Doors open, Convocation Hall</p><button class="btn alt">Show the error again</button></div></div></div>
+    <div><h3>Photograph</h3><div class="phs"><img src="../shared/gallery/address.webp" alt="" loading="lazy"><button class="lost"><span data-loader="1"></span><span>Try again</span></button><img src="../shared/gallery/arrival-s.webp" alt="" loading="lazy"></div></div>
+    <div><h3>Message</h3><p class="msg">Could not save the picture. Try again.</p></div>
+    <p class="nt full">The flower stops at the petal it had reached. Every error says what happened and what to do next. Red marks only a field that needs correcting, always with words.</p>
+  </div>
 </section>
 
 <section class="quiet"><div class="grid blk-s" style="padding-block:0"><h2>App screens</h2><div class="phones p5">
@@ -72,6 +104,9 @@
   <p class="full"><a href="design-dna.json">Open the full DNA file</a></p>
 </section>
 </main>
-<script src="../shared/dome-data.js"></script><script src="../shared/ring-data.js"></script><script src="../shared/dome.js"></script><script src="../shared/bloom-data.js"></script><script src="../shared/bloom.js"></script>
-<script>document.querySelectorAll(".fifths [data-bloom]").forEach((e,i)=>mountBloom(e,"b",i+1));mountRing(document.getElementById("ring"),[9]);mountRing(document.getElementById("span1"),[10,11,12,1,2,3],10,15.5);mountRing(document.getElementById("span2"),[5],5.5);document.querySelector(".sp").innerHTML=[8,16,24,32,48,64,96,128,160].map(n=>`<span>${n}<i style="width:${n}px"></i></span>`).join("");["fil","blo"].forEach(id=>{const e=document.getElementById(id);e.onclick=v=>{const b=v.target.closest("button");if(b)[...e.children].forEach(x=>x.setAttribute("aria-pressed",x===b))}})</script>
+<script src="../shared/dome-data.js"></script><script src="../shared/ring-data.js"></script><script src="../shared/dome.js"></script><script src="../shared/bloom-data.js"></script><script src="../shared/bloom.js"></script><script src="../shared/loader.js"></script>
+<script>document.querySelectorAll(".fifths [data-bloom]").forEach((e,i)=>mountBloom(e,"b",i+1));mountRing(document.getElementById("ring"),[9]);mountRing(document.getElementById("span1"),[10,11,12,1,2,3],10,15.5);mountRing(document.getElementById("span2"),[5],5.5);document.querySelector(".sp").innerHTML=[8,16,24,32,48,64,96,128,160].map(n=>`<span>${n}<i style="width:${n}px"></i></span>`).join("");["fil","blo"].forEach(id=>{const e=document.getElementById(id);e.onclick=v=>{const b=v.target.closest("button");if(b)[...e.children].forEach(x=>x.setAttribute("aria-pressed",x===b))}});
+/* the error can be tried: it loads, then arrives */
+{const p=document.getElementById("part"),[er,lo,ok]=p.children,show=e=>[er,lo,ok].forEach(x=>x.hidden=x!==e);er.querySelector("button").onclick=()=>{show(lo);setTimeout(()=>{show(ok);ok.querySelector("button").focus({preventScroll:true})},2400)};ok.querySelector("button").onclick=()=>{show(er);er.querySelector("button").focus({preventScroll:true})}
+const q=document.querySelector(".lost");q.onclick=()=>{q.className="weave";q.innerHTML="";q.setAttribute("aria-label","Loading photograph");setTimeout(()=>{q.outerHTML='<img src="../shared/gallery/arrival.webp" alt="">'},2000)}}</script>
 </body></html>

@@ -41,7 +41,7 @@ function goal(i){cur=i;const n=pts.length;pts.forEach((p,k)=>{const d=Math.min((
   $("b",lab).textContent=G[i];$("span",lab).textContent="Goal "+(i+1)}
 pts.forEach((p,i)=>{p.onpointerenter=e=>e.pointerType==="mouse"&&wide.matches&&goal(i);p.onfocus=p.onclick=()=>goal(i);p.onkeydown=e=>{const k={ArrowRight:-1,ArrowDown:-1,ArrowLeft:1,ArrowUp:1}[e.key];if(k){e.preventDefault();pts[(i+k+17)%17].focus()}}});wide.onchange=()=>goal(cur);goal(3);
 mountRing($("#by>div"),[9]);
-/* questions */
+/* FAQ */
 $("#faq").innerHTML=[["Is registration still open?","Online registration closed on 7 September at 5 pm. If you registered online, you still need to register in person before your ceremony."],["Do I have to attend the rehearsal?","Yes. Both the in-person registration and the rehearsal are compulsory if you are attending."],["What does it cost?","₹1,000 to attend in person, or ₹1,500 to get your degree by post if you cannot attend."],["Can my parents stay on campus?","Student rooms are limited, so parents book their own stay."],["I missed collecting my certificate. What now?","Go to the Academic Affairs Office between 3:30 and 5:30 pm after your ceremony."],["Who do I ask?",'Call <a href="tel:+911332284289">+91 1332 284289</a> or write to <a href="mailto:aciitr@iitr.ac.in">aciitr@iitr.ac.in</a>.']].map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
 /* entrances */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.06});$$("[data-r]").forEach(e=>io.observe(e));

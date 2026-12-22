@@ -1,20 +1,87 @@
-/* Convocation 2026 case study: the app screens and links to the live concept. */
-.cv-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2.5vw, 2rem); padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem) 0; border-radius: var(--r-md, 20px); overflow: hidden; background: linear-gradient(0deg, #834dfb, #170f2a); }
-.cv-phones img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 780; object-fit: cover; object-position: top; border: solid #0c0817; border-width: 6px 6px 0; border-radius: 28px 28px 0 0; }
-.cv-open { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-@media (max-width: 760px) {
-  .cv-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 1rem; }
-  .cv-phones img { aspect-ratio: 412 / 915; border-width: 4px; border-radius: 20px; }
-}
-.cv-phones--six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.25rem); background: linear-gradient(180deg, #834dfb, #170f2a); padding-bottom: clamp(1.5rem, 5vw, 4rem); }
-.cv-phones--six img { aspect-ratio: 412 / 915; border-width: 4px; border-radius: 20px; }
-.cv-part { margin-top: clamp(1.5rem, 4vw, 3rem); }
-.cv-part h3 { margin: 0; max-width: 26ch; font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.12 "Archivo", var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
-.cv-part p { margin: 0.7rem 0 0; max-width: 60ch; font-size: clamp(0.98rem, 1.2vw, 1.0625rem); line-height: 1.6; color: var(--ink-dim); }
-.cv-map { margin: 0; border-radius: var(--r-md, 20px); overflow: hidden; background: #fbfafd; }
+/* Convocation 2026 case study: walkthroughs of the website and the app, the photo gallery and the design system. */
+
+/* no black frames on this page: tiles stand apart on the page's own ground */
+.bx, .pal, .mosaic .shots-track, [data-theme] :is(.bx, .pal), [data-theme] .mosaic .shots-track { background: none; padding: 0; gap: 12px; border-radius: 0; box-shadow: none; }
+
+/* a mockup beside its words */
+.cv-lead { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4.5rem); align-items: center; }
+.cv-lead--flip .cv-shot { order: 2; }
+.cv-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; object-position: 50% 8%; border-radius: 20px; }
+.cv-lead--flip .cv-shot img { object-position: 50% 0; }
+.cv-words h3 { margin: 0; max-width: 15ch; font: 700 clamp(1.6rem, 3vw, 2.6rem)/1.05 "Archivo", var(--font-display); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.cv-words p { margin: 0.9rem 0 0; max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.55; color: color-mix(in srgb, var(--ink) 80%, transparent); text-wrap: pretty; }
+.cv-words .cv-go { margin-top: 1.5rem; }
+
+/* walkthrough: numbered screens, press one to enlarge */
+.cv-walk { margin: 0; }
+.cv-walk .shots-track { display: grid; gap: clamp(1.75rem, 3vw, 2.5rem) clamp(0.9rem, 2vw, 1.5rem); overflow: visible; padding: 0; }
+.cv-walk--web .shots-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cv-walk--app .shots-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cv-walk .shot-card { height: auto; min-width: 0; }
+.cv-walk .shot-card img { width: 100%; height: auto; box-shadow: none; background: #f1eef9; }
+.cv-win { padding: 0 6px 6px; border-radius: 14px; background: #dcd3f7; }
+.cv-win i { display: block; width: 7px; height: 7px; margin: 0 0 0 5px; border-radius: 50%; background: #9d86dd; box-shadow: 12px 0 #9d86dd, 24px 0 #9d86dd; transform: translateY(9px); }
+.cv-win img { margin-top: 18px; border-radius: 9px; }
+.cv-walk--app .shot-card img { border-radius: 22px; outline: 5px solid #dcd3f7; outline-offset: -1px; }
+.cv-walk figcaption { display: flex; gap: 0.6rem; margin-top: 1rem; font-size: 0.9375rem; line-height: 1.4; color: color-mix(in srgb, var(--ink) 76%, transparent); }
+.cv-walk figcaption b { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #834dfb; color: #fff; font: 700 0.8125rem/1 "Archivo", var(--font-display); }
+.cv-walk figcaption strong { display: block; font: 600 1.0625rem/1.5 "Archivo", var(--font-display); color: var(--ink); }
+
+/* the app's three stages */
+.cv-stages { display: grid; gap: clamp(2.5rem, 4.5vw, 4rem); }
+.cv-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.cv-stage .cv-words h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
+.cv-stage .cv-words p { font-size: 1rem; }
+
+/* one card per degree */
+.cv-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.5rem); align-items: center; }
+.cv-cards img { display: block; width: 100%; height: auto; border-radius: 20px; }
+
+/* structure */
+.cv-dia { padding: clamp(1.25rem, 4vw, 3.5rem); border-radius: 20px; background: #fbfafd; --ink: #18102b; }
+.cv-dia h3 { max-width: 24ch; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.cv-dia .cv-words p { max-width: 60ch; }
+.cv-map { margin-top: clamp(1rem, 2.4vw, 2rem); }
 .cv-map img { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) {
-  .cv-phones--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cv-map--wide { overflow-x: auto; }
-  .cv-map--wide img { width: 960px; max-width: none; }
+.cv-dia .cv-go { margin: 1.75rem 0 0; }
+
+/* event photographs: rows of equal height, nothing cropped */
+.cv-gallery { margin: 0; }
+.cv-gallery .shots-track { flex-wrap: wrap; gap: 12px; overflow: visible; padding: 0; }
+.cv-gallery .shot-card { flex: none; width: calc((100% - 24.2px) * var(--ar) / var(--row)); height: auto; }
+.cv-gallery .shot-card img { width: 100%; height: auto; border-radius: 16px; box-shadow: none; }
+
+/* design system tiles */
+.cv-board { background: linear-gradient(0deg, #683ec6, #452982); color: #fff; --ink: #fff; }
+.cv-ds { padding: clamp(1.25rem, 2.6vw, 2rem); gap: 1.25rem; }
+.cv-ds img { display: block; width: 100%; height: auto; margin-block: auto; }
+.cv-end { padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 14rem; }
+.cv-end h3 { margin: 0; max-width: 20ch; font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.08 "Archivo", var(--font-display); letter-spacing: -0.03em; color: inherit; text-wrap: balance; }
+.cv-end .cv-go { margin: auto 0 0; padding-top: 1rem; }
+
+@media (max-width: 1000px) {
+  .cv-stage { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 760px) {
+  .cv-lead { grid-template-columns: minmax(0, 1fr); }
+  .cv-lead--flip .cv-shot { order: 0; }
+  /* walkthroughs become strips to swipe, so the page stays short */
+  .cv-walk .shots-track { display: flex; gap: 14px; overflow-x: auto; margin-inline: calc(var(--cv-edge, 1.25rem) * -1); padding: 5px var(--cv-edge, 1.25rem); scroll-padding-inline: var(--cv-edge, 1.25rem); }
+  .cv-walk--web .shot-card { width: 84%; }
+  .cv-walk--app .shot-card { width: 56%; }
+  .cv-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cv-cards .cv-words { grid-column: 1 / -1; }
+  .cv-cards img { border-radius: 12px; }
+  .cv-map--wide { overflow-x: auto; }
+  .cv-map--wide img { width: 900px; max-width: none; }
+  .cv-gallery .shots-track { gap: 8px; }
+  .cv-gallery .shot-card { width: calc((100% - 8px * var(--gapm) - 0.2px) * var(--ar) / var(--rowm)); }
+  .cv-gallery .shot-card img { border-radius: 12px; }
+}
+@media (min-width: 761px) {
+  .cv-lead--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+}
+.plate img { box-shadow: 0 0 0 1px var(--hairline); }
+
+/* app icon beside the app's introduction */
+.cv-icon { display: block; width: clamp(72px, 7vw, 104px); height: auto; margin-bottom: 1.5rem; border-radius: 22.5%; }

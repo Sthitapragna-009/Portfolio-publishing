@@ -182,8 +182,8 @@
   "programme_days": {
     "rule": "one box per ceremony day with its date; Master's and Doctoral share the 20 September box"
   },
-  "round_portrait": {
-    "rule": "head fills about two thirds of the circle, shoulders run off its lower edge; pale lilac ground, 4px white ring, 2px violet ring"
+  "portrait": {
+    "rule": "square; head fills about two thirds of the height, shoulders run off the lower edge; pale lilac ground, 4px white edge"
   },
   "hero_building": {
     "rule": "cut straight across the middle of the second-last row of flowers, exactly where the next section starts"
@@ -210,8 +210,17 @@
   "sign_in": {
     "rule": "enrolment number and email ID, then a 6-digit code; the number decides the programme, so nobody chooses it; schedule and guide always show both days"
   },
+  "app_icon": {
+    "rule": "the main building in white leaves, cropped at the base, on a violet gradient (#9A66FF, #683EC6, #34206B, #170F2A, top to bottom) with fine grain; open clock with #F0E100 marks; readable at 32 pixels"
+  },
+  "loading": {
+    "rule": "one flower of the border lattice; its four petals fill clockwise, then empty, every 2 seconds; the lattice itself holds the place of photographs and passes, with a band of light moving over it; both hold still with reduced motion"
+  },
+  "errors": {
+    "rule": "the same flower, stopped at the petal it had reached; the text says what happened, then what to do next; #A8003A marks only a field that needs correcting, always with words"
+  },
   "guest_portrait": {
-    "rule": "round frame, pale lilac ground, 4px white ring, violet ring; the two guests of a day sit on one board with a dividing line"
+    "rule": "full-width portrait, 1:1 on the website and 4:5 in the app; pale lilac ground; 4px white line between people and above the name; the photo's own cut edges stay outside the frame"
   },
   "app_map": "../app/map.html"
 }

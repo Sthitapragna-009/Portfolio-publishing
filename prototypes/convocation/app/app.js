@@ -6,8 +6,8 @@ const P={b:{n:"Bachelor’s",f:"bachelors",who:"Meera Joshi",hi:"Meera",deg:"B.T
  d:{n:"Doctoral",f:"doctoral",who:"Dr. Nisha Pillai",hi:"Dr. Pillai",deg:"Ph.D. Earth Sciences",no:"21000303",em:"nisha.pillai@example.com",seat:["L2",3,11],d:20,of:"518"}};
 const DAY={19:{day:"Saturday 19 September",short:"Sat 19 Sept",who:"Bachelor’s",reg:"17 and 18 Sept",by:18,byd:"Friday",reh:"Fri 18 Sept",rehL:"Friday 18 September"},
  20:{day:"Sunday 20 September",short:"Sun 20 Sept",who:"Master’s, Doctoral",reg:"17 to 19 Sept",by:19,byd:"Saturday",reh:"Sat 19 Sept",rehL:"Saturday 19 September"}};
-const GUESTS={19:[["doval","Shri Ajit Kumar Doval, KC","National Security Advisor of India","Chief Guest","--w:116%;--y:-16.5%"],["g1b","Gen. N. S. Raja Subramani","Chief of Defence Staff","Guest of Honour","--w:118%;--y:-1.5%;--x:-47%"]],
- 20:[["g2a","Shri Harshavardhan Chitale","CEO, Hero MotoCorp","Chief Guest","--w:124%;--y:-6%"],["g2b","Dr. Kapil Garg","Founder and MD, Oilmax Energy","Guest of Honour","--w:136%;--y:3%;--x:-46%"]]};
+const GUESTS={19:[["doval","Shri Ajit Kumar Doval, KC","National Security Advisor of India","Chief Guest","--w:104%;--x:0%;--y:-15.7%"],["g1b","Gen. N. S. Raja Subramani","Chief of Defence Staff","Guest of Honour","--w:123.5%;--x:-6.7%;--y:-2.8%"]],
+ 20:[["g2a","Shri Harshavardhan Chitale","CEO, Hero MotoCorp","Chief Guest","--w:141%;--x:-14.4%;--y:-6.6%"],["g2b","Dr. Kapil Garg","Founder and MD, Oilmax Energy","Guest of Honour","--w:135.5%;--x:-8.3%;--y:1%"]]};
 const way={L1:"First block on your left as you walk to the stage.",L2:"Turn left at the door. It is the far block, past L1.",R1:"First block on your right as you walk to the stage.",R2:"Turn right at the door. It is the far block, past R1."};
 /* p: whose account. n: steps finished, 1 (signed in) to 5 (degree received). v: the day being looked at in Schedule and Guide */
 /* beat: 0 to 2, the part of the bloom story on screen */
