@@ -978,7 +978,9 @@
       track.addEventListener("click", (event) => {
         const card = event.target.closest(".shot-card");
         if (!card) return;
-        open(list, [...track.children].indexOf(card), false);
+        // Cards can sit inside groups, so count the pictures, not the row's children.
+        const img = card.querySelector("img");
+        open(list, Math.max(0, [...track.querySelectorAll("img")].indexOf(img)), false);
       });
       // The same from the keyboard. The picture is the button, named by its alt text.
       track.querySelectorAll(".shot-card img").forEach((img) => {
